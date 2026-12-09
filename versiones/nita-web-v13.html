@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NITA · Objetos de diseño</title>
+<meta name="description" content="NITA: lámparas y objetos de diseño con actitud, hechos en Buenos Aires. Envío gratis en AMBA desde $100.000 y 10% off pagando por transferencia.">
+<meta name="theme-color" content="#650D25">
+<link rel="canonical" href="https://www.nitancaro.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NITA">
+<meta property="og:title" content="NITA · Prendé tu estilo">
+<meta property="og:description" content="Lámparas y objetos de diseño que no pasan desapercibidos. No seguimos tendencias: las encendemos.">
+<meta property="og:url" content="https://www.nitancaro.com/">
+<meta property="og:image" content="img/hero-magenta.webp">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Londrina+Solid:wght@400&family=Delius+Unicase:wght@700&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: boutique de diseño experimental, canchera y provocadora
+   IDEA   galería + revista editorial + escritorio Windows 98 / MSN como guiño
+   PICTURE las lámparas reales en composición editorial asimétrica; la Fiaca de mascota secundaria
+   COLOUR crema #FDF0D8, negro cálido #1B1416, borgoña #650D25, rojo #C8161D, rosa #F5B3DD
+   TYPE   Chinchilla (editorial) · Oliver (secundario) · DM Sans (funcional) · VT323 (solo retro)
+   LAYOUT mobile-first: título, lámparas, acciones; en compu 5/7 asimétrico con mucho aire */
+@font-face{font-family:"Chinchilla";src:local("Chinchilla Black"),local("Chinchilla-Black"),local("FSP DEMO - Chinchilla Black Regular"),local("FONTSPRINGDEMO-ChinchillaBlackRegular"),local("Chinchilla"),local("Chinchilla Regular");font-display:swap}
+@font-face{font-family:"Oliver";src:local("Oliver Regular"),local("Oliver"),local("Oliver-Regular");font-display:swap}
+:root{color-scheme:light;
+ --crema:#FDF0D8;--paper:#FFF8EC;--ink:#1B1416;--bord:#650D25;--rojo:#C8161D;--rosa:#F5B3DD;--muted:#5b4a4e;--line:rgba(27,20,22,.16);
+ --fd:"Chinchilla","Londrina Solid",cursive;--fo:"Oliver","Delius Unicase",cursive;--fs:"DM Sans",system-ui,sans-serif;--fr:"VT323",ui-monospace,monospace;
+ --r:4px;--gut:max(5vw,16px);--max:1280px;--ease:cubic-bezier(.2,.8,.2,1)}
+html.off{--crema:#12070A;--paper:#1C0B10;--ink:#F6E7D2;--muted:#c9b4b9;--line:rgba(253,240,216,.16);color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
+body{margin:0;background:var(--crema);color:var(--ink);font:16px/1.6 var(--fs);overflow-x:clip;transition:background-color .8s var(--ease),color .8s var(--ease)}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rojo);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:var(--crema);padding:10px 14px;border-radius:var(--r)}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gut)}
+.sec{padding-block:clamp(64px,10vw,128px)}
+.kicker{margin:0 0 14px;font:600 12px/1 var(--fs);letter-spacing:.2em;text-transform:uppercase;color:var(--rojo)}
+html.off .kicker{color:var(--rosa)}
+h1,h2,.disp{font-family:var(--fd);font-weight:400;line-height:.9;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(44px,6.4vw,92px)}
+h3,.sub{font-family:var(--fo);font-weight:700;line-height:1.15;margin:0}
+p{margin:0}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:42ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--r);border:1px solid var(--ink);background:var(--ink);color:var(--crema);font:600 15px/1 var(--fs);text-decoration:none;transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+.btn:hover{background:var(--bord);border-color:var(--bord);color:#FDF0D8}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--crema)}
+.btn.rosa{background:var(--rosa);border-color:var(--rosa);color:#1B1416}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.iconbtn{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:var(--r);position:relative}
+.iconbtn:hover{background:var(--line)}
+.iconbtn svg{width:22px;height:22px}
+.chip{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;font:600 14px var(--fs);transition:background .2s,color .2s,border-color .2s}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--ink);color:var(--crema);border-color:var(--ink)}
+.retro{font-family:var(--fr)}
+/* barra de envíos */
+.top{background:var(--bord);color:#FDF0D8;text-align:center;font-size:13px;padding:8px 16px}
+.top b{font-weight:600}
+/* encabezado */
+header.hd{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--crema) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:background-color .8s}
+.hd .wrap{display:flex;align-items:center;gap:12px;min-height:68px}
+.logo{display:block;width:96px;height:28px;margin-right:auto}
+.mainnav{display:none;gap:4px;align-items:center}
+.mainnav>a,.mainnav>.dd>button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;background:none;text-decoration:none;font:700 15px var(--fo);border-radius:var(--r)}
+.mainnav>a:hover,.mainnav>.dd>button:hover,.mainnav>.dd>button[aria-expanded=true]{background:var(--line)}
+.dd{position:relative}
+.ddp{position:absolute;top:calc(100% + 8px);left:0;min-width:260px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:8px;box-shadow:0 24px 48px -24px rgba(0,0,0,.35);display:none}
+.dd>button[aria-expanded=true]+.ddp{display:grid}
+.ddp a{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:var(--r);text-decoration:none;font-size:15px}
+.ddp a:hover{background:var(--line)}
+.ddp a small{color:var(--muted)}
+.count{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--rojo);color:#fff;font:600 11px/18px var(--fs);text-align:center}
+.count:empty{display:none}
+/* menú móvil */
+.sheet{position:fixed;inset:0;z-index:120;background:var(--bord);color:#FDF0D8;display:flex;flex-direction:column;padding:16px var(--gut) 28px;transform:translateY(-100%);transition:transform .5s var(--ease);visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+.sheet .row{display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.sheet nav{display:grid;gap:4px;margin-top:24px}
+.sheet nav a{font:400 clamp(44px,13vw,64px)/1 var(--fd);text-decoration:none;padding:8px 0;color:#FDF0D8}
+.sheet .cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.sheet .cats a{border:1px solid rgba(253,240,216,.35);border-radius:99px;padding:10px 16px;text-decoration:none;font-weight:600}
+.sheet .foot{margin-top:auto;display:flex;gap:16px;font-size:14px;opacity:.85}
+/* héroe */
+.hero{position:relative;padding:clamp(28px,5vw,64px) 0 clamp(48px,7vw,96px);overflow:hidden}
+.hero .wrap{display:grid;gap:clamp(28px,4vw,56px)}
+.hero h1{font-size:clamp(64px,13vw,168px);margin-top:4px}
+@media(min-width:1020px){.hero h1{font-size:clamp(84px,8.4vw,132px)}}
+.hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.switch{display:inline-flex;align-items:center;gap:12px;margin-top:28px;min-height:48px;padding:0 16px 0 8px;border:1px solid var(--line);border-radius:99px;background:transparent;font:600 14px var(--fs)}
+.switch .tg{width:44px;height:26px;border-radius:99px;background:var(--ink);position:relative;transition:background .4s}
+.switch .tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFE9A8;box-shadow:0 0 12px 2px #FFE9A8;transition:left .4s var(--ease),background .4s,box-shadow .4s}
+html.off .switch .tg{background:#3a1a22}
+html.off .switch .tg::after{left:21px;background:#8a6f75;box-shadow:none}
+.gallery{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:start}
+.ph{position:relative;margin:0}
+.ph .fr{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:var(--r);background:#e9d6c4;transition:box-shadow .8s var(--ease),filter .8s}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ph:hover img{transform:scale(1.04)}
+.ph figcaption{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:13px;color:var(--muted)}
+.ph figcaption b{font-family:var(--fo);color:var(--ink);font-size:14px}
+.ph.a{grid-column:1/5;grid-row:1/3;padding-bottom:64px}
+.ph.b{grid-column:5/7;margin-top:28%}
+.ph.c{grid-column:5/7}
+html.off .ph .fr{box-shadow:0 0 0 1px rgba(245,179,221,.3),0 0 60px 6px rgba(229,23,127,.35);filter:brightness(1.08) saturate(1.15)}
+.hero .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 50% at 70% 45%,rgba(229,23,127,.28),transparent 70%);opacity:0;transition:opacity 1s}
+html.off .hero .glow{opacity:1}
+.fiaca{position:absolute;right:-2%;bottom:-18px;width:min(40%,200px);z-index:3;cursor:pointer;border:0;background:none;padding:0}
+.fiaca svg{width:100%;height:auto;display:block;transform-origin:50% 100%;transition:transform .5s var(--ease)}
+.fiaca:hover svg,.fiaca:focus-visible svg{transform:rotate(-3deg) scale(1.04)}
+.fiaca path{fill:var(--ink);transition:fill .8s}
+.bubble{position:absolute;right:30%;bottom:100%;margin-bottom:6px;white-space:nowrap;background:var(--paper);border:1px solid var(--ink);border-radius:var(--r);padding:8px 12px;font:600 14px var(--fs);box-shadow:4px 4px 0 var(--bord);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
+.bubble.show{opacity:1;transform:none}
+/* ventanita Windows 98 (una sola, arrastrable) */
+.w98{position:absolute;z-index:4;width:min(270px,70%);background:#c0c0c0;border:2px solid;border-color:#fff #808080 #808080 #fff;box-shadow:1px 1px 0 #000;font:13px Tahoma,Arial,sans-serif;color:#000;touch-action:none;user-select:none}
+.w98 .tb{display:flex;justify-content:space-between;align-items:center;padding:3px 3px 3px 8px;background:linear-gradient(90deg,var(--bord),#a2335a);color:#fff;font-weight:700;cursor:grab}
+.w98 .x{width:22px;height:20px;padding:0;background:#c0c0c0;border:2px solid;border-color:#fff #808080 #808080 #fff;font:700 12px/1 Tahoma,sans-serif;color:#000}
+.w98 .bd{display:flex;gap:12px;align-items:center;padding:14px}
+.w98 .bd span{font:22px/1 var(--fr)}
+.w98.gone{display:none}
+/* separador ondulado estático */
+.wave{display:block;width:100%;height:clamp(36px,5vw,72px)}
+/* tienda */
+.shop-hd{display:grid;gap:20px;margin-bottom:28px}
+.shop-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.shop-tools .grow{flex:1 1 220px}
+.field{width:100%;min-height:44px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);padding:0 14px;font:16px var(--fs)}
+select.field{width:auto;padding-right:32px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+.card{position:relative}
+.cw{position:relative}
+.card .fr{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:var(--r);background:#e9d6c4;cursor:pointer;border:0;padding:0;width:100%;display:block}
+.card .fr img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.card:hover .fr img{transform:scale(1.04)}
+.tag{position:absolute;left:10px;top:10px;z-index:2;background:var(--crema);color:var(--rojo);font:600 11px/1 var(--fs);letter-spacing:.06em;text-transform:uppercase;padding:7px 9px;border-radius:2px;max-width:calc(100% - 20px)}
+.quick{position:absolute;right:10px;bottom:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--crema);font-size:22px;line-height:1;display:grid;place-items:center;transition:transform .25s var(--ease),background .25s}
+.quick:hover{background:var(--bord);transform:scale(1.06)}
+.card .info{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px}
+.card h3{font-size:16px}
+.pr{white-space:nowrap;font-weight:600;font-size:15px;text-align:right}
+.pr s{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.pr .now{color:var(--rojo)}
+html.off .pr .now{color:var(--rosa)}
+.ed{grid-column:1/-1;margin:0;position:relative}
+.ed img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.ed figcaption{position:absolute;left:14px;bottom:14px;right:14px;color:#FDF0D8;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.ed figcaption .disp{font-size:clamp(34px,5vw,60px);display:block}
+.ed figcaption small{font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:var(--r);padding:clamp(28px,5vw,56px);display:grid;gap:14px;justify-items:start}
+.empty .disp{font-size:clamp(36px,5vw,56px)}
+.note{font-size:13px;color:var(--muted)}
+/* ficha de producto */
+dialog{border:0;padding:0;background:transparent;color:inherit;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(18,7,10,.6);backdrop-filter:blur(4px)}
+.pd{width:min(1040px,100vw);max-height:100svh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:var(--r);display:grid}
+.pd .gal{position:relative;background:#e9d6c4}
+.pd .gal img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.pd .thumbs{display:flex;gap:8px;padding:10px;background:var(--paper)}
+.pd .thumbs button{width:64px;aspect-ratio:3/4;padding:0;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:none}
+.pd .thumbs button[aria-current=true]{border-color:var(--ink)}
+.pd .thumbs img{width:100%;height:100%;object-fit:cover}
+.pd .body{padding:clamp(20px,4vw,44px);display:grid;gap:18px;align-content:start}
+.pd .disp{font-size:clamp(40px,5vw,64px)}
+.pd .price{font-size:22px;font-weight:600}
+.pd .price s{font-size:15px;color:var(--muted);font-weight:400;margin-right:8px}
+.specs{display:grid;border-top:1px solid var(--line)}
+.specs div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.specs dt{color:var(--muted)}
+.specs dd{margin:0}
+.tbc{display:inline-block;font-size:12px;font-weight:600;color:var(--bord);background:color-mix(in srgb,var(--rosa) 55%,transparent);padding:2px 8px;border-radius:2px}
+html.off .tbc{color:#FDF0D8;background:rgba(245,179,221,.18)}
+.close{position:absolute;right:10px;top:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:var(--crema);color:var(--ink);font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+/* universo */
+.uni{background:var(--bord);color:#FDF0D8}
+.uni .kicker{color:var(--rosa)}
+.mani{font-size:clamp(48px,9vw,132px);text-align:center;color:#FDF0D8}
+.mani .ml{display:block;will-change:transform}
+.mani .ml2{color:var(--rosa)}
+.facts{display:grid;gap:18px;margin-top:clamp(40px,6vw,72px)}
+.facts div{border-top:1px solid rgba(253,240,216,.25);padding-top:14px}
+.facts b{display:block;font:700 18px var(--fo);margin-bottom:4px}
+.strip-hd{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:clamp(56px,8vw,104px) 0 20px}
+.strip-hd .disp{font-size:clamp(40px,5vw,64px)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(253,240,216,.4);background:transparent;color:#FDF0D8;font-size:18px}
+.arrows button:hover{background:#FDF0D8;color:var(--bord)}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 8px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.frame{flex:none;width:min(300px,72vw);margin:0;scroll-snap-align:start}
+.frame.w{width:min(560px,86vw)}
+.frame img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r)}
+.frame.w img{aspect-ratio:3/2}
+.frame figcaption{margin-top:10px;font-size:13px;opacity:.85}
+.frame figcaption b{font-family:var(--fo);margin-right:8px}
+/* playground: identidad común */
+.pg-hd{display:grid;gap:16px;margin-bottom:28px}
+.pg{background:var(--paper);border:1px solid var(--ink);border-radius:var(--r);box-shadow:8px 8px 0 var(--bord);overflow:hidden}
+.pg .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 6px 14px;background:var(--ink);color:var(--crema);font:20px/1 var(--fr)}
+.pg .bar i{display:inline-block;width:14px;height:14px;border:1px solid var(--crema);margin-left:4px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--ink);overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;min-height:48px;padding:0 18px;border:0;border-right:1px solid var(--ink);background:transparent;font:700 15px var(--fo)}
+.tabs button[aria-selected=true]{background:var(--rosa);color:#1B1416}
+.panel{padding:clamp(18px,4vw,40px);display:grid;gap:24px}
+.panel[hidden]{display:none}
+.panel .disp{font-size:clamp(36px,4.6vw,56px)}
+.two{display:grid;gap:28px;align-items:start}
+.opt{display:grid;gap:8px}
+.opt button{text-align:left;min-height:52px;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r);background:transparent;font:16px var(--fs);transition:background .2s,border-color .2s,transform .2s var(--ease)}
+.opt button:hover{border-color:var(--ink);transform:translateX(4px)}
+.steps{display:flex;gap:6px}
+.steps i{flex:1;height:3px;background:var(--line)}
+.steps i.on{background:var(--rojo)}
+.q{font:700 clamp(20px,2.4vw,26px)/1.2 var(--fo)}
+.result{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:18px;align-items:start}
+.result img{aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);width:100%}
+.result .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.screen{background:#000;color:#FFE9A8;font:22px/1.1 var(--fr);padding:12px 14px;border-radius:2px;min-height:52px}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--ink);padding:8px;border-radius:var(--r)}
+.reel{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:2px;background:#2a1418}
+.strip3{position:absolute;inset:0 0 auto 0;will-change:transform}
+.strip3 img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.reel.win{outline:3px solid #FFE9A8;outline-offset:-3px}
+.prizes{list-style:none;margin:0;padding:0;display:grid;font-size:14px}
+.prizes li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prizes b{white-space:nowrap;color:var(--bord)}
+html.off .prizes b{color:var(--rosa)}
+.code{display:grid;gap:10px;padding:14px;border:1px dashed var(--ink);border-radius:var(--r)}
+.code b{font:28px/1 var(--fr)}
+.signs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.signs button{min-height:52px;border:1px solid var(--line);border-radius:var(--r);background:transparent;font-size:13px;display:grid;place-items:center;line-height:1.1}
+.signs button b{font-size:18px;font-weight:400}
+.signs button[aria-pressed=true]{background:var(--ink);color:var(--crema);border-color:var(--ink)}
+.deck{position:relative;height:clamp(300px,36vw,380px)}
+.tc{position:absolute;left:50%;top:0;width:clamp(150px,17vw,200px);aspect-ratio:7/11;margin-left:calc(clamp(150px,17vw,200px)/-2);perspective:1000px;border:0;background:none;padding:0;transition:transform .6s var(--ease),opacity .4s}
+.tc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+.tc.flip .in{transform:rotateY(180deg)}
+.tc .bk,.tc .fc{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.tc .bk{background:var(--bord);border:5px solid var(--rosa);display:grid;place-items:center;box-shadow:0 14px 28px rgba(0,0,0,.25)}
+.tc .bk svg{width:60%;color:var(--rosa)}
+.tc .fc{transform:rotateY(180deg);background:var(--rosa);border:5px solid var(--bord);display:grid;grid-template-rows:auto 1fr auto;color:#1B1416;box-shadow:0 14px 28px rgba(0,0,0,.25)}
+.tc .n{font:700 15px/1 Georgia,serif;text-align:center;padding:7px 0 5px}
+.tc .pic{position:relative;margin:0 7px;border:2px solid #1B1416;border-radius:4px;overflow:hidden;background:linear-gradient(#ffe3f1,#f2b6d9)}
+.tc .pic img{position:absolute;left:16%;width:68%;bottom:0;height:76%;object-fit:cover;border-radius:50% 50% 3px 3px;border:2px solid #1B1416}
+.tc .pic .sun{position:absolute;right:7%;top:7%;width:20%;aspect-ratio:1;border-radius:50%;background:#e9902f}
+.tc .pic .moon{position:absolute;left:7%;top:7%;width:14%;aspect-ratio:1;border-radius:50%;box-shadow:inset -5px 0 0 var(--bord)}
+.tc .pic .cl,.tc .pic .cr{position:absolute;top:0;bottom:0;width:13%;background:repeating-linear-gradient(90deg,var(--bord) 0 5px,#8a1d3d 5px 10px)}
+.tc .pic .cl{left:0;border-radius:0 0 60% 0}.tc .pic .cr{right:0;border-radius:0 0 0 60%}
+.tc .t{margin:6px 7px 7px;background:#FDF0D8;border:2px solid #1B1416;border-radius:3px;padding:4px 3px;text-align:center;display:grid;line-height:1.05}
+.tc .t b{font:700 clamp(10px,1.1vw,12px) Georgia,serif;text-transform:uppercase}
+.tc .t small{font-size:clamp(9px,.9vw,11px)}
+.deck.picked .tc:not(.flip){opacity:.2;pointer-events:none}
+.cookie{width:min(280px,72vw);aspect-ratio:200/160;border:0;background:none;padding:0;position:relative;justify-self:center}
+.cookie svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .7s var(--ease)}
+.cookie.open .l{transform:translate(-30%,8%) rotate(-24deg)}
+.cookie.open .r{transform:translate(30%,8%) rotate(24deg)}
+.slip{background:#fff;color:#1B1416;border:1px solid #1B1416;border-radius:2px;padding:16px 18px;text-align:center;font:700 19px/1.3 var(--fo);box-shadow:5px 5px 0 var(--bord);transform:scaleX(0);transition:transform .5s var(--ease) .2s;justify-self:center;max-width:460px}
+.slip.show{transform:none}
+.slip small{display:block;margin-top:10px;font:14px var(--fs)}
+/* historias para Instagram */
+.story{width:min(420px,92vw);background:var(--paper);color:var(--ink);border-radius:var(--r);padding:16px;display:grid;gap:12px;position:relative}
+.story img{width:100%;border-radius:2px;aspect-ratio:9/16;object-fit:cover;background:#2a1418}
+/* faq */
+.faq{display:grid;gap:0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font:700 18px var(--fo)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 28px/1 var(--fs);color:var(--rojo);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 0 22px;max-width:64ch;color:var(--muted)}
+/* contacto + messenger compacto */
+.contact{position:relative;background:var(--rosa);color:#1B1416}
+.contact .lead{color:#3d2a2f}
+.contact .wrap{display:grid;gap:32px;align-items:start}
+.msn{width:100%;max-width:440px;justify-self:end;background:#fff;border:1px solid #1B1416;border-radius:var(--r);box-shadow:8px 8px 0 var(--bord);overflow:hidden;font-size:14px}
+.msn .mt{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:linear-gradient(#fbe0ee,#f5b3dd);border-bottom:1px solid #1B1416;font-weight:600}
+.msn .who{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid #f0d4e2}
+.msn .who svg{width:56px;height:18px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fb33a;margin-left:4px}
+.log{height:150px;overflow-y:auto;padding:12px 14px;background:#fff;border-bottom:1px solid #f0d4e2}
+.log p{margin:0 0 6px}
+.log .w{font-weight:600;color:var(--bord)}
+.log .bz{color:var(--rojo);font-weight:600}
+.msn .cmp{padding:10px 14px;display:grid;gap:8px}
+.msn select,.msn textarea{width:100%;border:1px solid #e3bfd2;border-radius:2px;padding:10px;font:16px var(--fs);background:#fff;color:#1B1416}
+.msn textarea{min-height:84px;resize:vertical}
+.msn .tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.msn .tools button{min-height:40px;padding:0 12px;border:1px solid #e3bfd2;border-radius:2px;background:#fff6fa;font-size:14px;color:#1B1416}
+.emo{display:flex;flex-wrap:wrap;gap:2px}
+.emo[hidden]{display:none}
+.emo button{width:40px;height:40px;border:0;background:none;font-size:22px;border-radius:2px}
+.emo button:hover{background:#fde6f2}
+.msn .send{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.msn .send a{min-height:44px}
+.msn.shake{animation:shake .45s linear 2}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* pie */
+footer{padding:max(3vw,12px)}
+.fc2{max-width:1320px;margin:0 auto;background:#1B1416;color:#FDF0D8;border-radius:var(--r);padding:clamp(28px,5vw,64px);display:grid;gap:clamp(28px,5vw,56px)}
+.fc2 .h{font:400 clamp(40px,7vw,96px)/1 var(--fd);text-decoration:none;display:inline-block;margin:6px 0 20px}
+.fc2 .h:hover{color:var(--rosa)}
+.soc{display:flex;flex-wrap:wrap;gap:8px}
+.soc a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 12px;border-radius:99px;border:1px solid rgba(253,240,216,.25);text-decoration:none;font-weight:600;font-size:14px;transition:background .2s,color .2s}
+.soc a:hover,.soc a.ig{background:var(--rosa);color:#1B1416;border-color:var(--rosa)}
+.soc svg{width:22px;height:22px}
+.fl{display:flex;flex-wrap:wrap;gap:8px 22px}
+.fl a{text-decoration:none;opacity:.85;padding:6px 0}
+.fl a:hover{opacity:1;color:var(--rosa)}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(253,240,216,.14);padding-top:18px;font-size:13px;opacity:.65}
+/* carrito */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(440px,100%);z-index:130;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .45s var(--ease);border-left:1px solid var(--line);visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.drawer .dh .disp{font-size:40px}
+.drawer .db{flex:1;overflow:auto;padding:8px 18px}
+.li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.li img{width:64px;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--r);margin-top:6px}
+.qty button{width:36px;height:36px;border:0;background:none;font-size:18px}
+.qty span{min-width:24px;text-align:center}
+.df{padding:16px 18px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.bar2{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--rojo);transition:width .4s}
+.tot{display:flex;justify-content:space-between;font-weight:600;font-size:18px}
+.scrim{position:fixed;inset:0;z-index:110;background:rgba(18,7,10,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:20px;z-index:150;transform:translate(-50%,180%);background:var(--ink);color:var(--crema);padding:12px 18px;border-radius:var(--r);font-weight:600;font-size:14px;transition:transform .35s var(--ease)}
+.toast.show{transform:translate(-50%,0)}
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--crema);border-radius:var(--r);padding:8px 8px 8px 16px;box-shadow:0 12px 30px rgba(0,0,0,.3);transform:translateY(160%);transition:transform .4s var(--ease)}
+.mbar.show{transform:none}
+.mbar .btn{background:var(--rosa);border-color:var(--rosa);color:#1B1416;min-height:44px}
+.wa{position:fixed;right:16px;bottom:16px;z-index:55;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--crema);display:none;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.wa svg{width:26px;height:26px}
+/* búsqueda */
+.srch{width:min(640px,94vw);background:var(--paper);color:var(--ink);border-radius:var(--r);padding:16px;display:grid;gap:12px}
+.srch ul{list-style:none;margin:0;padding:0;display:grid;max-height:60svh;overflow:auto}
+.srch li button{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:8px;border:0;background:none;text-align:left;border-radius:var(--r)}
+.srch li button:hover{background:var(--line)}
+.srch li img{width:48px;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+/* carga retro, solo primera visita */
+.boot{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#008080;transition:opacity .4s,visibility .4s}
+.boot.done{opacity:0;visibility:hidden}
+.boot .bx{width:min(320px,86vw);background:#c0c0c0;border:2px solid;border-color:#fff #808080 #808080 #fff;font:13px Tahoma,sans-serif}
+.boot .tb{background:#000080;color:#fff;padding:4px 8px;font-weight:700}
+.boot .in{padding:14px;display:grid;gap:10px}
+.boot .pb{height:16px;border:2px solid;border-color:#808080 #fff #fff #808080;background:#fff}
+.boot .pb i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#000080 0 10px,transparent 10px 12px);transition:width .2s linear}
+.rv{transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv:not(.in){opacity:0;transform:translateY(24px)}
+/* desde tablet */
+@media(min-width:760px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 20px}
+ .ed{grid-column:span 2;grid-row:span 2}
+ .ed img{aspect-ratio:auto;height:100%;min-height:100%}
+ .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .two{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+ .pg-hd{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+ .shop-hd{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+ .contact .wrap{grid-template-columns:minmax(0,1fr) minmax(0,440px)}
+ .fc2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+ .fb{grid-column:1/-1}
+ .pd{grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-height:92svh}
+ .pd .gal{position:sticky;top:0;align-self:start}
+ .wa{display:grid}
+ .mbar{display:none}
+}
+@media(min-width:1020px){
+ .mainnav{display:flex}
+ .menubtn{display:none}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
+ .fiaca{right:-4%}
+}
+@media(max-width:600px){.hero h1{font-size:clamp(64px,19vw,96px)}.signs{grid-template-columns:repeat(4,minmax(0,1fr))}.result{grid-template-columns:96px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv:not(.in){opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<!--
+DATOS A CONFIRMAR POR NITA (no se inventaron):
+- Variantes, dimensiones, materiales, cuidados, disponibilidad y tiempo de fabricación de cada lámpara.
+- Catálogo, fotos y precios de perchas y objetos.
+- Premios reales del tragamonedas (los códigos son de ejemplo y deben validarse del lado del servidor o a mano por WhatsApp).
+- og:image debe apuntar a una URL absoluta cuando se publique en el dominio final.
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="nitaG"><path d="M19 230V96A75 75 0 0 1 169 96V230" fill="none" stroke-width="22"/><path d="M244 226L390 14" fill="none" stroke-width="22"/><rect x="527" y="10" width="22" height="220" stroke="none"/><rect x="450" y="208" width="173" height="22" stroke="none"/><path d="M675 230 758 10 845 230H822L758.6 69.4 698 230Z" stroke="none"/></g>
+<symbol id="nitaLogo" viewBox="0 0 870 248"><use href="#nitaG" transform="translate(12 10)" fill="#F1BFCE" stroke="#F1BFCE"/><use href="#nitaG" fill="#C21717" stroke="#C21717"/></symbol>
+<symbol id="nitaMono" viewBox="0 0 870 248"><use href="#nitaG" fill="currentColor" stroke="currentColor"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="boot" id="boot" hidden><div class="bx"><div class="tb">nita.exe</div><div class="in"><span class="retro" style="font-size:22px">Prendiendo lámparas...</span><div class="pb"><i id="bootbar"></i></div><button class="btn sm ghost" id="bootskip" style="justify-self:end;color:#000;border-color:#000">Saltar</button></div></div></div>
+
+<p class="top">Envío gratis en AMBA desde <b>$100.000</b> · <b>10% off</b> pagando por transferencia</p>
+<header class="hd">
+ <div class="wrap">
+  <a href="#inicio" aria-label="NITA, inicio"><svg class="logo" viewBox="0 0 870 248" role="img" aria-label="NITA"><use href="#nitaLogo"/></svg></a>
+  <nav class="mainnav" aria-label="Principal">
+   <div class="dd"><button aria-expanded="false" aria-controls="dd-shop">Tienda <span aria-hidden="true">▾</span></button>
+    <div class="ddp" id="dd-shop"><a href="#tienda" data-cat="todo">Todo <small>7</small></a><a href="#tienda" data-cat="lamparas">Lámparas <small>7</small></a><a href="#tienda" data-cat="perchas">Perchas <small>pronto</small></a><a href="#tienda" data-cat="objetos">Objetos <small>pronto</small></a></div></div>
+   <div class="dd"><button aria-expanded="false" aria-controls="dd-uni">Universo NITA <span aria-hidden="true">▾</span></button>
+    <div class="ddp" id="dd-uni"><a href="#universo">Manifiesto</a><a href="#escenas">Escenas</a><a href="#playground">NITA Playground <small>juegos</small></a><a href="#faq">Preguntas frecuentes</a></div></div>
+   <a href="#contacto">Contacto</a>
+  </nav>
+  <button class="iconbtn" id="openSearch" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="iconbtn" id="openCart" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1 13H6Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count" id="count"></span></button>
+  <button class="iconbtn menubtn" id="openMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16M4 16h16"/></svg></button>
+ </div>
+</header>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menú">
+ <div class="row"><svg viewBox="0 0 870 248" width="96" height="28" style="color:#FDF0D8"><use href="#nitaMono"/></svg><button class="iconbtn" id="closeMenu" aria-label="Cerrar menú" style="color:#FDF0D8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <nav aria-label="Menú móvil"><a href="#tienda">Tienda</a><a href="#universo">Universo NITA</a><a href="#playground">Playground</a><a href="#contacto">Contacto</a></nav>
+ <div class="cats"><a href="#tienda" data-cat="lamparas">Lámparas</a><a href="#tienda" data-cat="perchas">Perchas</a><a href="#tienda" data-cat="objetos">Objetos</a><a href="#faq">Preguntas</a></div>
+ <div class="foot"><a href="https://www.instagram.com/nitaestudio">Instagram</a><a href="https://wa.me/5491173560686">WhatsApp</a><a href="mailto:hola@nitancaro.com">Mail</a></div>
+</div>
+
+<main id="main">
+<section class="hero" id="inicio" aria-labelledby="h1">
+ <div class="glow" aria-hidden="true"></div>
+ <div class="wrap">
+  <div>
+   <p class="kicker">N°01 · Colección luz propia</p>
+   <h1 id="h1">Prendé tu estilo.</h1>
+   <p class="lead" style="margin-top:20px">Lámparas y objetos de diseño que no pasan desapercibidos. Para gente que se aburre de lo beige.</p>
+   <div class="actions"><a class="btn" href="#tienda">Ver la tienda</a><a class="btn ghost" href="#universo">Universo NITA</a></div>
+   <button class="switch" id="sw" aria-pressed="false"><span class="tg" aria-hidden="true"></span><span id="swl">Apagar la sala</span></button>
+  </div>
+  <div class="gallery" id="gallery">
+   <figure class="ph a"><div class="fr"><img src="img/amante.webp" alt="Lámpara Amante Roja, un tubo de luz vertical rojo, en un living" width="640" height="640" fetchpriority="high"></div><figcaption><b>Amante Roja</b><span>AR$165.000</span></figcaption></figure>
+   <figure class="ph b"><div class="fr"><img src="img/fiaca.webp" alt="Lámpara Fiaca, pantalla rosa sobre un cuerpo rechoncho" width="640" height="640"></div><figcaption><b>Fiaca</b><span>AR$60.000</span></figcaption></figure>
+   <figure class="ph c"><div class="fr"><img src="img/aura.webp" alt="Lámpara Aura, pantalla blanca retorcida y encendida" width="640" height="640"></div><figcaption><b>Aura</b><span>AR$43.500</span></figcaption></figure>
+   <button class="fiaca" id="fiaca" aria-label="La Fiaca, mascota de NITA: tocala y te habla"><span class="bubble" id="bubble" aria-live="polite"></span><svg viewBox="0 0 623 406" aria-hidden="true"><path d="M311.5 395.9 C282.6 394.0 263.8 391.4 254.6 387.9 C243.0 383.6 230.3 373.6 220.5 361.2 C217.8 357.7 214.4 354.2 213.0 353.5 L210.5 352.2L210.5 359.4 C210.4 365.5 209.8 367.9 206.3 376.0 C204.0 381.2 201.5 387.2 200.6 389.2 C199.2 392.8 198.9 393.0 194.6 393.0 C192.1 393.0 189.8 392.4 189.3 391.8 C188.9 391.1 188.7 387.1 188.8 382.9 C189.1 376.9 188.9 375.1 187.6 374.1 C184.8 371.7 177.7 375.3 169.7 383.2 C165.8 387.0 161.6 390.6 160.3 391.1 C158.9 391.6 149.4 392.0 139.2 392.0 C118.4 392.0 116.0 391.4 116.0 386.1 C116.0 382.8 117.7 381.2 129.3 373.6 C135.6 369.5 140.7 364.9 147.3 357.6 C165.3 337.7 167.3 336.6 188.4 336.2 C196.6 336.1 203.5 335.8 203.7 335.6 C204.0 335.4 202.9 332.8 201.4 329.8 C197.5 322.2 186.1 293.6 181.5 279.8 C179.3 273.3 177.3 268.0 177.0 268.0 C176.7 268.0 175.6 269.5 174.6 271.4 C172.0 276.2 164.1 284.1 154.6 291.3 C133.8 306.9 118.2 321.0 115.1 326.8 C114.1 328.7 114.3 330.1 116.6 335.7 C120.5 345.7 119.9 350.6 111.7 371.5 C102.5 394.7 103.3 393.4 97.7 393.8 C94.0 394.0 92.8 393.7 92.3 392.4 C92.0 391.5 92.6 384.9 93.8 377.7 C95.0 370.6 95.7 364.3 95.4 363.9 C93.2 360.4 86.3 366.1 75.5 380.3 C71.1 386.1 66.4 391.4 65.0 392.1 C59.4 394.9 23.2 394.0 14.0 390.9 C12.4 390.3 10.8 389.0 10.5 388.0 C9.3 384.2 11.8 382.2 22.7 378.0 C28.7 375.7 35.3 372.8 37.6 371.5 C43.9 367.8 53.8 356.6 63.1 342.5 C71.7 329.5 76.2 321.8 94.5 289.0 C105.8 268.8 121.3 241.9 127.8 231.0 C146.5 199.9 156.1 191.8 174.5 191.6 C193.6 191.4 211.2 202.4 243.5 234.5 C261.5 252.4 273.7 266.6 285.8 283.3 C289.8 288.9 293.5 294.1 293.9 294.8 C294.5 295.9 297.2 295.7 308.1 294.0 C343.0 288.3 354.5 279.8 359.6 255.8 C361.1 249.0 362.1 227.6 361.0 226.8 C360.7 226.5 355.3 226.7 349.0 227.2 C331.7 228.4 280.0 228.3 267.5 227.0 C244.8 224.7 230.7 220.2 227.6 214.2 C223.4 206.1 221.4 179.9 223.9 166.0 C226.4 152.3 233.0 135.8 241.4 122.6 C248.3 111.9 257.5 101.5 278.9 80.2 C295.4 63.7 303.1 55.2 310.9 44.8 C317.4 36.0 322.7 30.0 325.6 27.9 C340.0 18.0 364.3 12.1 385.5 13.3 C400.6 14.2 404.0 15.6 415.5 25.6 C428.0 36.3 434.5 40.2 454.6 48.9 C482.4 60.8 497.1 69.3 513.1 82.6 C537.7 103.1 554.2 130.6 559.6 160.0 C561.2 168.8 561.2 168.9 559.0 173.4 C553.7 184.5 525.1 196.7 479.3 207.6 C465.3 211.0 463.0 211.8 463.0 213.4 C463.0 219.3 494.3 335.1 500.1 350.5 C501.2 353.5 502.9 356.4 503.8 356.9 C504.7 357.4 510.0 358.1 515.5 358.5 C526.0 359.3 537.8 361.8 542.9 364.5 C545.7 365.9 546.0 366.5 546.0 370.6 C546.0 374.8 545.9 375.0 543.9 373.9 C537.6 370.6 526.5 367.8 514.3 366.6 C499.5 365.1 497.1 364.1 494.1 358.2 C490.4 350.8 470.7 281.2 458.4 231.7 C455.1 218.6 453.4 213.0 452.5 213.4 C451.8 213.6 442.5 215.3 431.9 217.0 C421.2 218.8 412.4 220.3 412.3 220.4 C412.2 220.5 411.4 228.4 410.5 238.0 C408.5 260.4 405.2 279.1 399.4 301.0 C396.8 310.6 394.5 319.5 394.3 320.8 C393.8 322.7 394.6 323.4 399.5 325.5 C422.7 335.8 440.4 355.6 446.1 377.7 C448.2 385.9 447.6 390.2 444.3 391.4 C441.3 392.6 419.9 395.0 403.5 396.0 C384.2 397.1 329.5 397.1 311.5 395.9 Z M484.9 391.7 C479.3 389.6 475.3 386.3 472.5 381.6 C467.0 372.2 455.7 343.3 437.1 290.7 C432.0 276.5 425.7 259.0 422.9 251.8 C417.7 237.8 417.2 234.7 419.6 231.5 C420.7 230.0 421.4 229.8 422.7 230.6 C424.2 231.5 436.2 262.7 446.9 293.5 C459.8 330.6 472.0 362.5 477.3 372.9 C480.9 380.1 483.8 382.7 489.6 384.0 C494.1 385.1 511.7 385.3 517.3 384.4 L521.1 383.7L517.0 381.9 C512.9 380.1 512.1 378.3 514.2 376.2 C516.1 374.3 519.4 374.8 527.7 378.4 C537.7 382.8 541.5 383.7 552.2 384.6 C558.2 385.1 561.0 384.9 561.0 384.2 C561.0 383.6 560.4 382.9 559.8 382.6 C559.1 382.3 561.2 382.2 564.5 382.3 L570.5 382.5L570.5 386.0 C570.5 389.0 570.0 389.7 567.0 391.2 C562.4 393.5 548.9 393.6 537.8 391.3 C531.0 390.0 529.1 389.9 526.6 391.0 C522.0 392.9 489.6 393.4 484.9 391.7 Z M286.3 381.6 C295.2 378.4 301.8 371.5 304.7 362.3 C306.7 355.9 306.6 344.0 304.6 336.0 C296.9 305.4 248.6 244.8 207.5 214.0 C181.5 194.6 163.5 195.2 147.9 216.2 C140.6 226.0 104.0 287.5 101.5 294.2 C100.8 295.9 102.0 296.0 118.0 296.0 L135.1 296.0L147.1 286.9 C153.6 281.9 161.0 275.4 163.5 272.6 C169.5 265.5 173.4 256.9 173.5 250.4 C173.6 242.7 177.2 239.5 180.4 244.2 C181.3 245.4 182.0 248.3 182.0 250.6 C182.0 253.0 184.6 262.5 188.4 273.6 C211.3 341.4 232.0 371.5 262.0 381.1 C268.6 383.2 280.9 383.5 286.3 381.6 Z M417.8 377.6 C431.8 375.9 436.0 375.1 436.0 374.2 C436.0 373.9 434.3 370.2 432.3 366.1 C429.5 360.4 426.5 356.5 420.5 350.5 C412.0 342.0 405.8 337.9 393.9 332.7 C389.8 330.9 385.9 329.1 385.2 328.6 C383.3 327.5 383.9 324.1 388.9 307.6 C395.6 285.0 400.7 257.1 403.5 227.9 L404.1 221.3L394.8 222.5 C389.7 223.2 382.1 224.1 377.9 224.5 L370.3 225.1L369.7 239.8 C368.7 263.3 365.1 273.9 354.5 284.6 C345.2 294.1 335.3 298.2 313.1 302.0 C306.6 303.1 301.1 304.0 300.8 304.0 C300.5 304.0 302.7 308.8 305.7 314.8 C308.6 320.7 311.9 329.1 313.0 333.4 C316.5 347.4 315.2 362.5 309.6 372.5 C308.2 375.1 307.2 377.6 307.6 377.9 C310.0 380.3 397.0 380.1 417.8 377.6 Z M335.0 219.0 C378.9 216.5 415.3 211.8 459.0 203.0 C507.6 193.2 550.0 177.8 550.0 170.0 C550.0 166.4 534.6 162.5 514.0 161.0 C494.6 159.6 496.5 159.1 492.9 166.2 C484.3 183.2 465.8 193.1 448.3 190.1 C439.7 188.6 432.4 185.3 427.1 180.5 L422.9 176.7L421.3 179.1 C418.2 183.7 410.2 190.6 404.9 193.2 C396.6 197.2 388.4 198.5 379.8 197.1 C365.9 194.8 355.6 187.5 347.6 174.3 C347.2 173.8 316.8 180.2 302.1 183.9 C266.9 192.8 238.0 204.3 238.0 209.5 C238.0 217.2 285.1 221.7 335.0 219.0 Z M247.5 192.4 C278.1 178.5 342.2 163.7 403.0 156.6 C438.3 152.5 452.0 151.6 484.0 151.6 C515.7 151.5 528.7 152.5 542.3 156.0 C546.3 157.0 549.7 157.6 549.9 157.4 C550.7 156.7 547.0 145.0 543.1 136.1 C534.9 117.0 519.6 98.4 500.5 84.1 C486.4 73.5 473.7 66.5 452.1 57.3 C430.2 48.0 421.7 42.9 409.3 31.7 C405.4 28.1 400.4 24.6 398.3 23.9 C395.7 22.9 389.6 22.5 379.5 22.5 C362.5 22.6 352.2 24.6 339.5 30.4 C330.4 34.6 327.1 37.5 319.0 48.5 C307.4 64.2 297.7 75.0 280.1 91.8 C269.1 102.4 260.2 111.8 255.2 118.5 C242.6 135.3 234.5 153.7 231.9 171.1 C230.8 179.0 231.1 195.6 232.5 199.2 C233.1 200.8 233.5 200.7 236.4 198.5 C238.2 197.2 243.2 194.4 247.5 192.4 Z M400.5 185.8 C403.3 184.4 406.6 182.4 407.9 181.3 L410.2 179.4L403.8 179.8 C398.7 180.1 396.5 179.8 393.3 178.1 C389.3 176.1 385.0 171.4 385.0 169.0 C385.0 167.7 384.0 167.8 366.8 170.7 C361.4 171.6 357.0 172.7 357.0 173.1 C357.0 176.2 367.7 184.7 375.0 187.4 C381.8 189.9 394.0 189.1 400.5 185.8 Z M465.1 180.5 C467.5 179.6 471.3 177.7 473.5 176.2 L477.5 173.5L470.0 173.0 C461.2 172.3 456.7 169.8 454.3 164.3 L452.9 160.8L445.7 161.4 C429.3 162.9 429.2 162.9 428.1 166.3 C427.1 168.9 427.3 169.7 429.2 171.8 C431.9 174.7 438.8 178.8 443.8 180.6 C448.9 182.4 459.8 182.3 465.1 180.5 Z M567.8 106.9 C566.8 106.4 566.0 104.8 566.0 103.5 C566.0 102.2 566.8 100.7 567.8 100.2 C568.7 99.7 577.6 98.7 587.5 98.1 C597.4 97.4 606.6 96.7 608.0 96.5 C609.4 96.3 611.3 96.6 612.2 97.1 C614.3 98.3 614.6 102.3 612.6 103.9 C611.8 104.6 604.7 105.5 596.4 106.0 C588.2 106.5 578.8 107.2 575.5 107.5 C572.2 107.7 568.7 107.5 567.8 106.9 Z M549.0 75.2 C547.4 73.9 546.9 72.8 547.4 71.4 C548.3 68.5 590.2 39.0 593.4 39.0 C596.2 39.0 598.3 41.9 597.4 44.4 C596.9 45.8 559.0 72.8 553.3 75.8 C551.6 76.8 550.8 76.6 549.0 75.2 Z M521.7 52.8 C520.8 52.3 520.0 50.9 520.0 49.7 C520.1 48.5 524.2 39.2 529.3 29.0 C536.9 13.8 538.9 10.4 540.8 10.2 C543.5 9.8 546.0 11.6 546.0 13.9 C546.0 14.8 541.8 23.8 536.6 33.9 C527.2 52.4 525.3 54.9 521.7 52.8 Z" fill-rule="evenodd"/></svg></button>
+   <div class="w98" id="w98" style="left:-4%;top:58%"><div class="tb" id="w98bar"><span>nita.exe</span><button class="x" id="w98x" aria-label="Cerrar ventana">×</button></div><div class="bd"><svg width="34" height="30" viewBox="0 0 44 40" aria-hidden="true"><path d="M22 3 42 37H2Z" fill="#ffd400" stroke="#000" stroke-width="2" stroke-linejoin="round"/><path d="M22 14v11" stroke="#000" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="31" r="2.4"/></svg><span>life is too short to buy boring shit</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="tienda" aria-labelledby="t-shop" style="padding-top:clamp(40px,6vw,80px)">
+ <div class="wrap">
+  <div class="shop-hd rv">
+   <div><p class="kicker">Tienda</p><h2 id="t-shop">Objetos que te vuelan la cabeza</h2></div>
+   <div class="shop-tools" role="group" aria-label="Filtrar">
+    <span id="cats" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+   </div>
+  </div>
+  <div class="shop-tools" style="margin-bottom:28px">
+   <label class="grow"><span class="sr">Buscar en la tienda</span><input class="field" id="q" type="search" placeholder="Buscar lámparas…" autocomplete="off"></label>
+   <label><span class="sr">Ordenar</span><select class="field" id="sort"><option value="d">Destacados</option><option value="n">Lo nuevo</option><option value="o">Ofertas</option><option value="a">Precio: menor a mayor</option><option value="z">Precio: mayor a menor</option></select></label>
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <p class="note" style="margin-top:24px">Precios en pesos argentinos. Pagando por transferencia tenés 10% off.</p>
+ </div>
+</section>
+
+<section class="sec uni" id="universo" aria-labelledby="t-mani">
+ <div class="wrap">
+  <p class="kicker" style="text-align:center">Universo NITA</p>
+  <h2 class="mani" id="t-mani" aria-label="No seguimos tendencias. Las encendemos."><span class="ml" data-d="-1" aria-hidden="true">No seguimos tendencias.</span><span class="ml ml2" data-d="1" aria-hidden="true">Las encendemos.</span></h2>
+  <div class="facts"><div><b>Envío al toque</b>En BA, de 24 a 48 hs hábiles. Resto del país, de 3 a 5 días.</div><div><b>10% off</b>Pagando por transferencia, de una.</div><div><b>Retiro gratis</b>En nuestro depósito de Pilar, cuando quieras.</div></div>
+  <div class="strip-hd" id="escenas"><div><p class="kicker">Making of</p><span class="disp">Escenas</span></div><div class="arrows"><button id="sPrev" aria-label="Escena anterior">←</button><button id="sNext" aria-label="Escena siguiente">→</button></div></div>
+ </div>
+ <div class="strip" id="strip" tabindex="0" aria-label="Escenas de campaña">
+  <figure class="frame"><img src="img/escena-bano.webp" alt="Chico con bigote sostiene una lámpara de pantalla ondulada fucsia en un baño de azulejos bordó" loading="lazy"><figcaption><b>Escena 01</b>El baño</figcaption></figure>
+  <figure class="frame"><img src="img/poster-noparatodos.webp" alt="Póster bordó con lámparas rosas: No es para todos, tampoco queremos que lo sea" loading="lazy"><figcaption><b>Escena 02</b>No es para todos</figcaption></figure>
+  <figure class="frame"><img src="img/escena-cono.webp" alt="Persona con un cono naranja con cara y lengua roja en la cabeza" loading="lazy"><figcaption><b>Escena 03</b>El cono</figcaption></figure>
+  <figure class="frame w"><img src="img/collage-dolce.webp" alt="Ilustración en rojo y rosa con lámparas NITA: Dolce Nita" loading="lazy"><figcaption><b>Escena 04</b>Dolce Nita</figcaption></figure>
+  <figure class="frame"><img src="img/hero-magenta.webp" alt="Lámpara de pantalla ondulada iluminada en magenta" loading="lazy"><figcaption><b>Escena 05</b>Magenta</figcaption></figure>
+ </div>
+</section>
+
+<section class="sec" id="playground" aria-labelledby="t-pg">
+ <div class="wrap">
+  <div class="pg-hd rv"><div><p class="kicker">NITA Playground</p><h2 id="t-pg">Jugá, que no muerde</h2></div><p class="lead">Un test incómodo, un tarot con lámparas, una tragamonedas y una galletita sincera. Los resultados se comparten en historias.</p></div>
+  <div class="pg rv">
+   <div class="bar"><span>playground.exe</span><span aria-hidden="true"><i></i><i></i><i></i></span></div>
+   <div class="tabs" role="tablist" aria-label="Juegos">
+    <button role="tab" id="tab-test" aria-controls="p-test" aria-selected="true">¿Qué lámpara sos?</button>
+    <button role="tab" id="tab-tarot" aria-controls="p-tarot" aria-selected="false" tabindex="-1">Tarot</button>
+    <button role="tab" id="tab-slot" aria-controls="p-slot" aria-selected="false" tabindex="-1">Tragamonedas</button>
+    <button role="tab" id="tab-cookie" aria-controls="p-cookie" aria-selected="false" tabindex="-1">Galletita</button>
+   </div>
+   <div class="panel" role="tabpanel" id="p-test" aria-labelledby="tab-test"><div class="two"><div><span class="disp">¿Qué lámpara sos?</span><p class="lead" style="margin-top:12px">Cuatro preguntas incómodas, cero vueltas.</p></div><div id="quiz" aria-live="polite"></div></div></div>
+   <div class="panel" role="tabpanel" id="p-tarot" aria-labelledby="tab-tarot" hidden><div class="two"><div style="display:grid;gap:16px"><span class="disp">Tarot NITA</span><p class="lead">Elegí tu signo y sacá una carta.</p><div class="signs" id="signs" role="group" aria-label="Signos"></div></div><div style="display:grid;gap:16px"><div class="deck" id="deck"></div><div id="reading" aria-live="polite"><p class="note">Primero elegí tu signo.</p></div></div></div></div>
+   <div class="panel" role="tabpanel" id="p-slot" aria-labelledby="tab-slot" hidden><div class="two"><div style="display:grid;gap:16px"><span class="disp">Tirá y probá suerte</span><p class="lead">Tres tiradas por visita.</p><ul class="prizes" id="prizes"></ul><p class="note">Premios de ejemplo, a confirmar por NITA. El código se valida al confirmar tu compra por WhatsApp.</p></div><div style="display:grid;gap:12px"><div class="reels" id="reels"></div><div class="screen" id="screen" aria-live="polite">Tirá y que se prenda la suerte.</div><div style="display:flex;gap:10px;align-items:center"><button class="btn" id="spin" style="flex:1">Tirar</button><span class="retro" style="font-size:22px" id="tries"></span></div><div id="prize"></div></div></div></div>
+   <div class="panel" role="tabpanel" id="p-cookie" aria-labelledby="tab-cookie" hidden><div class="two"><div style="display:grid;gap:16px"><span class="disp">Galletita de la fortuna</span><p class="lead">Rompela. Adentro hay una verdad incómoda y una lámpara que te entiende.</p><button class="btn ghost" id="again" hidden style="justify-self:start">Otra galletita</button></div><div style="display:grid;gap:16px;justify-items:center"><button class="cookie" id="cookie" aria-label="Romper la galletita"><svg class="l" viewBox="0 0 200 160" aria-hidden="true"><path d="M100 30C60 30 18 56 14 104c22 10 52 4 70-14 8 18 10 34 16 46Z" fill="#f2b45c" stroke="#9a5f20" stroke-width="4" stroke-linejoin="round"/></svg><svg class="r" viewBox="0 0 200 160" aria-hidden="true"><path d="M100 30c40 0 82 26 86 74-22 10-52 4-70-14-8 18-10 34-16 46Z" fill="#f6c16e" stroke="#9a5f20" stroke-width="4" stroke-linejoin="round"/></svg></button><div class="slip" id="slip" aria-live="polite"></div></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="t-faq" style="padding-top:0">
+ <div class="wrap two">
+  <div class="rv"><p class="kicker">k n o w &nbsp;h o w .</p><h2 id="t-faq">Preguntas frecuentes</h2></div>
+  <div class="faq" id="faqlist"></div>
+ </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V40C1320 64 1200 64 1080 44S840 12 720 28 480 72 360 60 120 20 0 36Z" fill="var(--crema)"/><rect y="0" width="1440" height="72" fill="var(--rosa)" style="mix-blend-mode:normal" opacity="0"/></svg>
+<section class="sec contact" id="contacto" aria-labelledby="t-ct">
+ <div class="wrap">
+  <div class="rv"><p class="kicker" style="color:var(--bord)">Contacto</p><h2 id="t-ct">Un hola puede cambiar tu living.</h2><p class="lead" style="margin-top:18px">Escribinos por el NITA Messenger. El mensaje te llega listo a WhatsApp y te respondemos al toque, sin contestadores automáticos de cotillón.</p></div>
+  <div class="msn" id="msn">
+   <div class="mt"><span>NITA Messenger</span><span aria-hidden="true">_ □</span></div>
+   <div class="who"><svg viewBox="0 0 870 248"><use href="#nitaLogo"/></svg><div><b>NITA · Ni tan caro</b><span class="dot" title="Conectada"></span><br><small style="color:#7a5a63">En una relación complicada con el beige.</small></div></div>
+   <div class="log" id="log" aria-live="polite"></div>
+   <div class="cmp">
+    <label><span class="sr">Tema</span><select id="topic"><option value="">¿De qué hablamos? (opcional)</option><option>Quiero una lámpara de la tienda</option><option>Pedido a medida</option><option>Envíos y retiro en Pilar</option><option>Venta por mayor</option><option>Otra cosa</option></select></label>
+    <div class="tools"><button id="emoBtn" aria-expanded="false" aria-controls="emo">😊 Emoticones</button><button id="buzz">♫ Zumbido</button></div>
+    <div class="emo" id="emo" hidden></div>
+    <label><span class="sr">Tu mensaje</span><textarea id="txt" maxlength="2000" placeholder="Hola NITA, ¿me ayudás a elegir?"></textarea></label>
+    <div class="send"><small id="cnt" style="color:#7a5a63">0 / 2000</small><a class="btn" id="send" href="#">Enviar por WhatsApp ↗</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="fc2">
+  <div><p style="color:var(--rosa);font-weight:600;font-size:14px">Seguinos, que no mordemos</p><a class="h" href="https://www.instagram.com/nitaestudio"><span style="font-family:var(--fs);font-size:.75em;font-weight:600">@</span>nitaestudio</a>
+   <div class="soc"><a class="ig" href="https://www.instagram.com/nitaestudio" aria-label="Instagram de NITA"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>Instagram</a><a href="https://wa.me/5491173560686?text=No%20seas%20timido" aria-label="WhatsApp de NITA"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3.3 4.1c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.3s1 2.7 1.1 2.9c.2.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3l-.5-.3-1.9-.9c-.3-.1-.4-.1-.6.1l-.9 1.1c-.1.2-.3.2-.6.1-.3-.2-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6l.4-.5.3-.5v-.5l-.8-2c-.2-.5-.4-.5-.6-.5h-.5Z"/></svg>WhatsApp</a><a href="mailto:hola@nitancaro.com" aria-label="Mail de NITA"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Mail</a></div></div>
+  <div style="display:grid;gap:18px;align-content:end"><svg viewBox="0 0 870 248" width="140" height="40" role="img" aria-label="NITA"><use href="#nitaLogo"/></svg><div class="fl"><a href="#tienda">Tienda</a><a href="#universo">Universo</a><a href="#playground">Playground</a><a href="#faq">FAQ</a><a href="#contacto">Contacto</a></div><p style="font-size:14px;opacity:.65">Envío gratis en AMBA desde $100.000 · Retiro gratis en Pilar · 10% off por transferencia</p></div>
+  <div class="fb"><span>© NITA · Hecho con luz propia en Buenos Aires</span><a href="#inicio">Volver arriba ↑</a></div>
+ </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5491173560686?text=No%20seas%20timido" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3.3 4.1c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.3s1 2.7 1.1 2.9c.2.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3l-.5-.3-1.9-.9c-.3-.1-.4-.1-.6.1l-.9 1.1c-.1.2-.3.2-.6.1-.3-.2-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6l.4-.5.3-.5v-.5l-.8-2c-.2-.5-.4-.5-.6-.5h-.5Z"/></svg></a>
+<div class="mbar" id="mbar"><span id="mbt">0 productos</span><button class="btn" id="mbOpen">Ver carrito</button></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito" aria-hidden="true">
+ <div class="dh"><span class="disp">Carrito</span><button class="iconbtn" id="closeCart" aria-label="Cerrar carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="db" id="cartbody"></div>
+ <div class="df" id="cartfoot"></div>
+</aside>
+
+<dialog id="pdlg" aria-labelledby="pd-title"><div class="pd" id="pd"></div></dialog>
+<dialog id="sdlg" aria-label="Buscar"><div class="srch"><div style="display:flex;gap:8px"><label style="flex:1"><span class="sr">Buscar productos</span><input class="field" id="sq" type="search" placeholder="¿Qué buscás? Fiaca, roja, oferta…" autocomplete="off"></label><button class="iconbtn" id="closeSearch" aria-label="Cerrar búsqueda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><ul id="sres"></ul></div></dialog>
+<dialog id="stdlg" aria-label="Tarjeta para historias"><div class="story"><button class="close" id="closeStory" aria-label="Cerrar">×</button><img id="storyimg" alt="Tarjeta para compartir en historias de Instagram"><p class="note">Mantené apretada la imagen (o hacé captura) y subila a tus historias. Etiquetá a <b>@nitaestudio</b>.</p><button class="btn ghost sm" id="copyStory">Copiar texto para la historia</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const WA="5491173560686";
+const fast=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ars=n=>"$"+n.toLocaleString("es-AR");
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+const toast=$("#toast");let tt;const say=t=>{toast.textContent=t;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("show"),1800)};
+
+/* datos (los de la tienda actual; lo faltante queda "a confirmar") */
+const P=[
+ {id:"fiaca",n:"Lámpara Fiaca",p:60000,b:"Nuevo",o:7,cat:"lamparas",k:"rosa pantalla cuerpo"},
+ {id:"aura",n:"Lámpara Aura",p:43500,was:54650,b:"Pucha qué ofertón",o:2,cat:"lamparas",k:"blanca oferta retorcida"},
+ {id:"rigatoni",n:"Lámpara Rigatoni",p:41000,o:3,cat:"lamparas",k:"naranja pasta"},
+ {id:"esc",n:"Lámpara Tecla Esc",p:50000,b:"Nuevo",o:6,cat:"lamparas",k:"tecla teclado blanca"},
+ {id:"ajo",n:"Lámpara Ajo",p:34800,b:"Nuevo",o:5,cat:"lamparas",k:"lila ajo"},
+ {id:"ruido",n:"Lámpara Ruido",p:50000,o:4,cat:"lamparas",k:"amarilla ondas"},
+ {id:"amante",n:"Lámpara Amante Roja",p:165000,was:180000,b:"Para que escribas tu propia historia",o:1,cat:"lamparas",k:"roja pie tubo oferta"}
+];
+const CATS=[["todo","Todo"],["lamparas","Lámparas"],["perchas","Perchas"],["objetos","Objetos"]];
+const img=id=>`img/${id}.webp`;
+const byId=id=>P.find(p=>p.id===id);
+
+/* carga retro: solo la primera visita, corta y salteable */
+{const boot=$("#boot");if(!store.get("nitaVisto",false)&&!fast){boot.hidden=false;const bb=$("#bootbar");let p=0;const end=()=>{boot.classList.add("done");store.set("nitaVisto",true)};const t=setInterval(()=>{p+=14;bb.style.width=Math.min(p,100)+"%";if(p>=100){clearInterval(t);setTimeout(end,150)}},60);$("#bootskip").addEventListener("click",()=>{clearInterval(t);end()})}}
+
+/* menús */
+const dds=[...document.querySelectorAll(".dd>button")];
+dds.forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const o=b.getAttribute("aria-expanded")==="true";dds.forEach(x=>x.setAttribute("aria-expanded","false"));b.setAttribute("aria-expanded",String(!o))}));
+document.addEventListener("click",()=>dds.forEach(x=>x.setAttribute("aria-expanded","false")));
+const sheet=$("#sheet"),openMenu=$("#openMenu");
+const menu=v=>{sheet.classList.toggle("open",v);openMenu.setAttribute("aria-expanded",String(v));document.body.style.overflow=v?"hidden":"";if(v)$("#closeMenu").focus();else openMenu.focus()};
+openMenu.addEventListener("click",()=>menu(true));$("#closeMenu").addEventListener("click",()=>menu(false));
+sheet.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>menu(false)));
+document.querySelectorAll("[data-cat]").forEach(a=>a.addEventListener("click",()=>{cat=a.dataset.cat;drawCats();draw()}));
+
+/* sala: encender / apagar */
+const sw=$("#sw"),swl=$("#swl");
+sw.addEventListener("click",()=>{const off=document.documentElement.classList.toggle("off");sw.setAttribute("aria-pressed",String(off));swl.textContent=off?"Prender la sala":"Apagar la sala";bubble(off?"Ahora sí, se ve lo que importa.":"Volvió la luz. Qué embole.")});
+
+/* Fiaca */
+const FR=["No me mires así.","Prendeme, dale.","Hoy no laburo.","Esa Amante Roja te queda divina.","¿Me llevás a casa?","Lo beige me da sueño."];let fi=0,bt;
+const bub=$("#bubble");const bubble=t=>{bub.textContent=t;bub.classList.add("show");clearTimeout(bt);bt=setTimeout(()=>bub.classList.remove("show"),2400)};
+$("#fiaca").addEventListener("click",()=>bubble(FR[fi++%FR.length]));
+
+/* ventanita arrastrable (una sola) */
+{const w=$("#w98"),bar=$("#w98bar"),g=$("#gallery");
+ bar.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;const r=w.getBoundingClientRect(),gr=g.getBoundingClientRect();const ox=e.clientX-r.left,oy=e.clientY-r.top;bar.setPointerCapture(e.pointerId);
+  const mv=ev=>{w.style.right="auto";w.style.left=Math.max(-r.width+60,Math.min(gr.width-60,ev.clientX-gr.left-ox))+"px";w.style.top=Math.max(-20,Math.min(gr.height-40,ev.clientY-gr.top-oy))+"px"};
+  const up=()=>{bar.removeEventListener("pointermove",mv);bar.removeEventListener("pointerup",up)};bar.addEventListener("pointermove",mv);bar.addEventListener("pointerup",up)});
+ $("#w98x").addEventListener("click",()=>w.classList.add("gone"))}
+
+/* tienda: categorías, búsqueda, orden */
+let cat="todo",order="d",query="";
+const catsEl=$("#cats"),grid=$("#grid");
+const drawCats=()=>{catsEl.innerHTML=CATS.map(([k,l])=>`<button class="chip" data-c="${k}" aria-pressed="${k===cat}">${l}</button>`).join("")};
+catsEl.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;drawCats();draw()});
+$("#sort").addEventListener("change",e=>{order=e.target.value;draw()});
+$("#q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();draw()});
+const match=(p,q)=>!q||(p.n+" "+p.k+" "+(p.b||"")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").includes(q.normalize("NFD").replace(/[̀-ͯ]/g,""));
+const EDIT=[{at:2,src:"img/escena-bano.webp",t:"Luz propia",s:"Escena 01 · El baño",alt:"Chico con bigote sostiene una lámpara fucsia en un baño bordó"},{at:5,src:"img/poster-noparatodos.webp",t:"No es para todos",s:"Escena 02",alt:"Póster bordó con lámparas rosas"}];
+const card=p=>`<article class="card rv"><div class="cw"><button class="fr" data-open="${p.id}" aria-label="Ver ficha de ${esc(p.n)}">${p.b?`<span class="tag">${esc(p.b)}</span>`:""}<img src="${img(p.id)}" alt="${esc(p.n)}" loading="lazy" width="640" height="640"></button><button class="quick" data-add="${p.id}" aria-label="Agregar ${esc(p.n)} al carrito">+</button></div><div class="info"><h3>${esc(p.n.replace("Lámpara ",""))}</h3><div class="pr">${p.was?`<s>AR${ars(p.was)}</s><span class="now">AR${ars(p.p)}</span>`:`AR${ars(p.p)}`}</div></div></article>`;
+const draw=()=>{let L=P.filter(p=>(cat==="todo"||p.cat===cat)&&match(p,query));
+ if(order==="a")L.sort((a,b)=>a.p-b.p);if(order==="z")L.sort((a,b)=>b.p-a.p);if(order==="n")L=L.filter(p=>p.b==="Nuevo");if(order==="o")L=L.filter(p=>p.was);if(order==="d")L.sort((a,b)=>a.o-b.o);
+ if(cat==="perchas"||cat==="objetos"){grid.innerHTML=`<div class="empty"><span class="disp">${cat==="perchas"?"Perchas":"Objetos"}: muy pronto.</span><p class="lead">Estamos terminando de fotografiarlos. Si querés uno antes que nadie, escribinos.</p><a class="btn" href="https://wa.me/${WA}?text=${encodeURIComponent("Hola NITA! Quiero saber de las "+(cat==="perchas"?"perchas":"objetos")+" que vienen.")}">Avisame por WhatsApp</a><p class="note">Catálogo, fotos y precios a confirmar por NITA.</p></div>`;return}
+ if(!L.length){grid.innerHTML=`<div class="empty"><span class="disp">Nada por acá.</span><p class="lead">Probá con otra palabra o mirá todas las lámparas.</p><button class="btn ghost" id="clearq">Ver todo</button></div>`;$("#clearq").addEventListener("click",()=>{query="";$("#q").value="";cat="todo";order="d";$("#sort").value="d";drawCats();draw()});return}
+ const showEd=cat==="todo"&&!query&&order==="d";let out=[];L.forEach((p,i)=>{out.push(card(p));const e=EDIT.find(x=>x.at===i+1);if(showEd&&e)out.push(`<figure class="ed rv"><img src="${e.src}" alt="${esc(e.alt)}" loading="lazy"><figcaption><small>${e.s}</small><span class="disp">${e.t}</span></figcaption></figure>`)});
+ grid.innerHTML=out.join("");watch()};
+grid.addEventListener("click",e=>{const a=e.target.closest("[data-add]");if(a){add(a.dataset.add,a);return}const o=e.target.closest("[data-open]");if(o)openPD(o.dataset.open)});
+
+/* ficha de producto */
+const pdlg=$("#pdlg"),pd=$("#pd");let lastFocus=null;
+const TBC='<span class="tbc">A confirmar</span>';
+const openPD=id=>{const p=byId(id);lastFocus=document.activeElement;
+ const imgs=[img(id)];
+ pd.innerHTML=`<div class="gal"><button class="close" id="pdclose" aria-label="Cerrar ficha">×</button><img id="pdimg" src="${imgs[0]}" alt="${esc(p.n)}"><div class="thumbs">${imgs.map((s,i)=>`<button aria-current="${i===0}" data-src="${s}"><img src="${s}" alt=""></button>`).join("")}</div></div>
+ <div class="body">${p.b?`<span class="tag" style="position:static;justify-self:start">${esc(p.b)}</span>`:""}<span class="disp" id="pd-title">${esc(p.n.replace("Lámpara ",""))}</span>
+ <div class="price">${p.was?`<s>AR${ars(p.was)}</s>`:""}AR${ars(p.p)}</div><p class="note">Por transferencia: <b>AR${ars(Math.round(p.p*.9))}</b> (10% off)</p>
+ <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" data-add="${id}">Agregar al carrito</button><a class="btn ghost" href="https://wa.me/${WA}?text=${encodeURIComponent("Hola NITA! Quiero consultar por la "+p.n)}">Consultar por WhatsApp</a></div>
+ <dl class="specs"><div><dt>Variantes</dt><dd>${TBC}</dd></div><div><dt>Medidas</dt><dd>${TBC}</dd></div><div><dt>Materiales</dt><dd>${TBC}</dd></div><div><dt>Cuidados</dt><dd>${TBC}</dd></div><div><dt>Disponibilidad</dt><dd>${TBC}</dd></div><div><dt>Fabricación</dt><dd>${TBC}</dd></div><div><dt>Envío</dt><dd>BA: 24 a 48 hs hábiles. Resto del país: 3 a 5 días. Gratis en AMBA desde $100.000.</dd></div><div><dt>Retiro</dt><dd>Gratis en nuestro depósito de Pilar.</dd></div><div><dt>Cambios</dt><dd>Si tiene alguna falla, tenés 10 días desde que te llegó para avisarnos.</dd></div></dl>
+ <p class="note">Los datos marcados "A confirmar" los completa NITA. Mientras, consultalos por WhatsApp.</p></div>`;
+ pdlg.showModal();$("#pdclose").focus();
+ $("#pdclose").addEventListener("click",()=>pdlg.close());
+ pd.querySelector(".thumbs").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if(!b)return;$("#pdimg").src=b.dataset.src;pd.querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-current",String(x===b)))});
+ pd.querySelector("[data-add]").addEventListener("click",e=>add(id,e.currentTarget))};
+pdlg.addEventListener("close",()=>lastFocus&&lastFocus.focus());
+pdlg.addEventListener("click",e=>{if(e.target===pdlg)pdlg.close()});
+
+/* búsqueda global */
+const sdlg=$("#sdlg"),sq=$("#sq"),sres=$("#sres");
+const drawS=()=>{const q=sq.value.trim().toLowerCase();const L=P.filter(p=>match(p,q));sres.innerHTML=L.length?L.map(p=>`<li><button data-open="${p.id}"><img src="${img(p.id)}" alt=""><span>${esc(p.n)}</span><b>AR${ars(p.p)}</b></button></li>`).join(""):`<li class="note" style="padding:12px">Sin resultados. Probá "roja", "oferta" o "nuevo".</li>`};
+$("#openSearch").addEventListener("click",()=>{sdlg.showModal();sq.value="";drawS();sq.focus()});
+$("#closeSearch").addEventListener("click",()=>sdlg.close());
+sq.addEventListener("input",drawS);
+sres.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;sdlg.close();openPD(b.dataset.open)});
+sdlg.addEventListener("click",e=>{if(e.target===sdlg)sdlg.close()});
+
+/* carrito persistente */
+let cart=store.get("nitaCart",{});Object.keys(cart).forEach(k=>{if(!byId(k))delete cart[k]});
+let dcode=store.get("nitaCode","");
+const FREE=100000;
+/* Descuentos: se preparan para validación segura. El navegador NO aplica rebajas; solo envía el código para que NITA lo valide al confirmar. */
+const drawer=$("#drawer"),scrim=$("#scrim");
+const openCart=v=>{drawer.classList.toggle("open",v);scrim.classList.toggle("open",v);drawer.setAttribute("aria-hidden",String(!v));if(v)$("#closeCart").focus()};
+const totals=()=>{const items=Object.entries(cart).map(([id,q])=>({p:byId(id),q}));const t=items.reduce((s,x)=>s+x.p.p*x.q,0);const n=items.reduce((s,x)=>s+x.q,0);return {items,t,n}};
+const drawCart=()=>{const {items,t,n}=totals();$("#count").textContent=n||"";$("#mbar").classList.toggle("show",n>0);$("#mbt").textContent=`${n} ${n===1?"producto":"productos"} · AR${ars(t)}`;
+ const body=$("#cartbody"),foot=$("#cartfoot");
+ if(!n){body.innerHTML=`<div style="padding:28px 0;display:grid;gap:14px"><p class="lead">Tu carrito está vacío. Life is too short.</p><a class="btn ghost" href="#tienda" id="goShop">Ir a la tienda</a></div>`;foot.innerHTML="";$("#goShop").addEventListener("click",()=>openCart(false));return}
+ body.innerHTML=items.map(({p,q})=>`<div class="li"><img src="${img(p.id)}" alt=""><div><b style="font-family:var(--fo)">${esc(p.n)}</b><br><span class="note">AR${ars(p.p)}</span><div class="qty"><button data-d="-1" data-id="${p.id}" aria-label="Quitar uno">−</button><span>${q}</span><button data-d="1" data-id="${p.id}" aria-label="Sumar uno">+</button></div></div><b style="white-space:nowrap">AR${ars(p.p*q)}</b></div>`).join("");
+ const falta=FREE-t;
+ foot.innerHTML=`<p class="note">${falta>0?`Te faltan <b>AR${ars(falta)}</b> para el envío gratis en AMBA.`:"Envío gratis en AMBA. Metiste facha."}</p><div class="bar2"><i style="width:${Math.min(100,t/FREE*100)}%"></i></div>
+ <label><span class="note">Código de descuento (lo valida NITA al confirmar)</span><input class="field" id="dcode" value="${esc(dcode)}" placeholder="Ej.: PRENDE5" autocomplete="off"></label>
+ <div class="tot"><span>Total</span><span>AR${ars(t)}</span></div><p class="note">Por transferencia: <b>AR${ars(Math.round(t*.9))}</b> (10% off)</p>
+ <a class="btn" id="checkout" href="#">Terminar compra por WhatsApp</a>`;
+ $("#dcode").addEventListener("input",e=>{dcode=e.target.value.trim().toUpperCase().slice(0,20);store.set("nitaCode",dcode);setCheckout()});setCheckout()};
+const setCheckout=()=>{const c=$("#checkout");if(!c)return;const {items,t}=totals();c.href=`https://wa.me/${WA}?text=${encodeURIComponent("Hola NITA! Quiero comprar:\n"+items.map(({p,q})=>`${q} x ${p.n} (AR${ars(p.p*q)})`).join("\n")+`\nTotal: AR${ars(t)}`+(dcode?`\nCódigo de descuento a validar: ${dcode}`:""))}`};
+$("#cartbody").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;const id=b.dataset.id;cart[id]+=+b.dataset.d;if(cart[id]<=0)delete cart[id];store.set("nitaCart",cart);drawCart()});
+const add=(id,el)=>{cart[id]=(cart[id]||0)+1;store.set("nitaCart",cart);drawCart();say(`${byId(id).n.replace("Lámpara ","")} al carrito`);const c=$("#openCart");if(!fast)c.animate([{transform:"scale(1)"},{transform:"scale(1.25)"},{transform:"scale(1)"}],{duration:400})};
+$("#openCart").addEventListener("click",()=>openCart(true));$("#mbOpen").addEventListener("click",()=>openCart(true));
+$("#closeCart").addEventListener("click",()=>openCart(false));scrim.addEventListener("click",()=>openCart(false));
+addEventListener("keydown",e=>{if(e.key==="Escape"){openCart(false);if(sheet.classList.contains("open"))menu(false)}});
+
+/* revelado al hacer scroll + manifiesto */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+const watch=()=>document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el));
+const mani=$("#universo"),lines=[...document.querySelectorAll(".mani .ml")];
+const onScroll=()=>{if(fast)return;const r=mani.getBoundingClientRect();const c=Math.max(-1,Math.min(1,(r.top+innerHeight*.15)/innerHeight));lines.forEach(l=>{l.style.transform=`translateX(${c*+l.dataset.d*24}%)`})};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+{const strip=$("#strip");const step=d=>{const f=strip.querySelector(".frame");strip.scrollBy({left:d*(f.offsetWidth+16),behavior:fast?"auto":"smooth"})};$("#sPrev").addEventListener("click",()=>step(-1));$("#sNext").addEventListener("click",()=>step(1));strip.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}})}
+
+/* FAQ */
+const F=[["¿Cómo comprar aquí?","Elegís lo que te vuele la cabeza, lo mandás al carrito y seguís los pasos. Corta. No te duermas porque vuela todo."],["¿Cuánto tarda el envío?","Si estás en BA, te llega al toque (entre 24 y 48 hs hábiles después de que impacte el pago). Para el resto del país, bancanos de 3 a 5 días."],["¿Cuándo es gratis el envío?","Si pasás los $100.000, el envío en AMBA va por nuestra cuenta. Y siempre podés retirar gratis por nuestro depósito en Pilar."],["¿Puedo devolver un producto?","Obvio, no te vamos a clavar. Si el producto tiene alguna falla, tenés 10 días desde que te llegó para avisarnos y lo resolvemos en un toque."],["¿Qué métodos de pago hay?","Todas las tarjetas y plataformas digitales. Si transferís, te regalamos un 10% de descuento de una."],["¿Cómo contacto al servicio al cliente?","Mandanos un WhatsApp al +54 9 11 7356-0686. Respondemos al toque, sin contestadores automáticos de cotillón."]];
+$("#faqlist").innerHTML=F.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+/* playground: pestañas accesibles */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const selTab=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute("aria-selected",String(on));x.tabIndex=on?0:-1;document.getElementById(x.getAttribute("aria-controls")).hidden=!on});t.focus()};
+tabs.forEach((t,i)=>{t.addEventListener("click",()=>selTab(t));t.addEventListener("keydown",e=>{if(e.key==="ArrowRight")selTab(tabs[(i+1)%tabs.length]);if(e.key==="ArrowLeft")selTab(tabs[(i-1+tabs.length)%tabs.length])})});
+
+/* tarjetas para historias de Instagram (canvas 1080×1920) */
+const loadImg=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
+let storyText="";
+const makeStory=async({kicker,title,sub,body,id})=>{await document.fonts.ready;const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d");
+ x.fillStyle="#650D25";x.fillRect(0,0,1080,1920);
+ const g=x.createRadialGradient(540,900,50,540,900,900);g.addColorStop(0,"rgba(229,23,127,.35)");g.addColorStop(1,"rgba(229,23,127,0)");x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.fillStyle="#F5B3DD";x.font="600 34px 'DM Sans'";x.textAlign="center";x.fillText(kicker.toUpperCase(),540,170);
+ const im=await loadImg(img(id));
+ if(im){const W=760,H=1013,X=160,Y=230;x.save();x.beginPath();x.roundRect?x.roundRect(X,Y,W,H,10):x.rect(X,Y,W,H);x.clip();const s=Math.max(W/im.width,H/im.height);x.drawImage(im,X+(W-im.width*s)/2,Y+(H-im.height*s)/2,im.width*s,im.height*s);x.restore();x.strokeStyle="#F5B3DD";x.lineWidth=6;x.strokeRect(160,230,760,1013)}
+ x.fillStyle="#FDF0D8";x.font="110px Chinchilla, 'Londrina Solid', cursive";x.fillText(title,540,1400);
+ x.font="600 44px 'DM Sans'";x.fillStyle="#F5B3DD";x.fillText(sub,540,1470);
+ x.fillStyle="#FDF0D8";x.font="36px 'DM Sans'";const words=body.split(" ");let line="",y=1560;for(const w of words){const t=line?line+" "+w:w;if(x.measureText(t).width>860){x.fillText(line,540,y);line=w;y+=50}else line=t}x.fillText(line,540,y);
+ x.font="700 40px 'Delius Unicase', cursive";x.fillText("@nitaestudio · nitancaro.com",540,1820);
+ try{$("#storyimg").src=c.toDataURL("image/png")}catch(_){say("No se pudo armar la tarjeta en este navegador");return}storyText=`${title} — ${sub}. ${body} @nitaestudio`;$("#stdlg").showModal()};
+$("#closeStory").addEventListener("click",()=>$("#stdlg").close());
+$("#copyStory").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(storyText);e.target.textContent="¡Copiado!"}catch(_){e.target.textContent="No se pudo copiar"}});
+
+/* test de personalidad */
+const QZ=[["Te llega un audio de 7 minutos. ¿Qué hacés?",[["Lo escucho en x2 y contesto con uno de 9","ruido"],["Lo dejo en visto hasta 2027","esc"],["Lo escucho tres veces, en la cama, con luz tenue","amante"],["Le pido a la IA que me lo resuma","fiaca"]]],["Un influencer te vende un sérum de baba de caracol a las 3 a. m.",[["Lo compro, hago unboxing y lo recomiendo con código","aura"],["Comento «manipulación» y lo bloqueo","ajo"],["Se lo regalo a mi ex, a ver si cambia","amante"],["Me duermo antes de que termine el reel","fiaca"]]],["Tu sábado ideal:",[["After en un PH de Villa Crespo con desconocidos","ruido"],["Amasar pasta para 14 personas","rigatoni"],["Constelaciones familiares y vino natural","aura"],["Irme de la cena sin saludar","esc"]]],["Lo que no puede faltar en tu casa:",[["Ajo colgado en la puerta, por las dudas","ajo"],["Una luz roja y una playlist sospechosa","amante"],["El tupper de salsa de tu abuela","rigatoni"],["Un sillón con la forma de tu cuerpo","fiaca"]]]];
+const RES={fiaca:"Sos el meme de «no tengo ganas» hecho persona. Tu cardio es ir a la heladera.",amante:"Sos peligro. Tu historial de búsqueda debería estar penado.",aura:"Sos la que dice «es Mercurio retrógrado» cada vez que algo sale mal. Y tenés razón.",rigatoni:"Medís el amor en porciones. Si no repetís, no es serio.",esc:"Ghosteás con elegancia. Te vas sin saludar y nadie se ofende.",ajo:"Sos la protectora del grupo (algunos dicen tóxica). Detectás un chanta a tres cuadras.",ruido:"Mandás audios de 7 minutos y no te arrepentís de nada."};
+const quiz=$("#quiz");let qi=0,score={};
+const qDraw=()=>{const st=`<div class="steps" aria-hidden="true">${QZ.map((_,i)=>`<i class="${i<=qi?"on":""}"></i>`).join("")}</div>`;
+ if(qi<QZ.length){const [q,o]=QZ[qi];quiz.innerHTML=`${st}<p class="q" style="margin:16px 0">${q}</p><div class="opt">${o.map(([l,v])=>`<button data-v="${v}">${l}</button>`).join("")}</div>`;return}
+ const win=Object.entries(score).sort((a,b)=>b[1]-a[1])[0][0],p=byId(win);
+ quiz.innerHTML=`${st}<div class="result" style="margin-top:18px"><img src="${img(win)}" alt="${esc(p.n)}"><div><p class="kicker" style="margin:0 0 6px">Resultado</p><span class="disp" style="font-size:clamp(30px,3.6vw,44px)">Sos la ${esc(p.n.replace("Lámpara ",""))}</span><p style="margin-top:8px">${RES[win]}</p><div class="row"><button class="btn sm" data-add="${win}">Llevarla · AR${ars(p.p)}</button><button class="btn sm rosa" id="qshare">Compartir en historias</button><button class="btn sm ghost" id="qagain">De nuevo</button></div></div></div>`;
+ $("#qshare").addEventListener("click",()=>makeStory({kicker:"Test NITA · ¿Qué lámpara sos?",title:"Soy la "+p.n.replace("Lámpara ",""),sub:"¿Y vos qué lámpara sos?",body:RES[win],id:win}))};
+quiz.addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){score[b.dataset.v]=(score[b.dataset.v]||0)+1;qi++;qDraw();return}const a=e.target.closest("[data-add]");if(a){add(a.dataset.add,a);return}if(e.target.id==="qagain"){qi=0;score={};qDraw()}});
+qDraw();
+
+/* tarot */
+const SIGNS=[["♈","Aries","Arrancás todo y no terminás nada. Esta semana, terminá de decorar el living."],["♉","Tauro","Comodidad ante todo. Gastá en algo que te haga feliz, no en otra manta beige."],["♊","Géminis","Tus dos personalidades quieren lámparas distintas. Llevá las dos."],["♋","Cáncer","Tu casa es tu templo. Luz cálida, celular en silencio."],["♌","Leo","Naciste para brillar, literal. Poné algo rojo al lado."],["♍","Virgo","Ordenaste todo por color. Te falta algo que no combine con nada."],["♎","Libra","No sabés qué elegir. Que decida la carta."],["♏","Escorpio","Intensidad máxima. Luz tenue y que pase lo que tenga que pasar."],["♐","Sagitario","Querés viajar y no hay plata. Traé el viaje a la mesa de luz."],["♑","Capricornio","Trabajás demasiado. Tocá Esc de una vez."],["♒","Acuario","Rarx y orgullosx. Tu living tiene que ser igual de raro."],["♓","Piscis","Vivís en una nube. Que por lo menos esté bien iluminada."]];
+const ARC={fiaca:["XIX","La Fiaca","el sillón y la siesta","Hoy no se hace nada y está perfecto."],amante:["VI","La Amante","luz roja y mala fama","Se viene algo intenso. Ponele luz roja y dejate llevar."],aura:["XVII","La Influencer","código de descuento","Brillás más y gastás menos. Aprovechá."],rigatoni:["X","La Nona","pasta para catorce","Llega plata, comida o las dos. Invitá a cenar."],esc:["0","El Que Se Fue","ghosting y libertad","Hay algo de lo que te tenés que ir. Tocá Esc."],ajo:["XV","La Protectora","ni un chanta más","Alejá a la gente aburrida. El ajo no falla."],ruido:["XVI","El Loco Lindo","after y audios de 7 min","Todo suena. Del caos sale tu mejor versión."]};
+const SYM=P.map(p=>p.id);
+const signs=$("#signs"),deck=$("#deck"),reading=$("#reading");let sign=null;
+signs.innerHTML=SIGNS.map(([g,n],i)=>`<button data-i="${i}" aria-pressed="false"><b>${g}</b>${n}</button>`).join("");
+const pos=i=>`translateX(${(i-1)*(innerWidth<600?52:68)}%) rotate(${(i-1)*7}deg)`;
+const lay=()=>{const ids=[...SYM].sort(()=>Math.random()-.5).slice(0,3);deck.classList.remove("picked");deck.innerHTML=ids.map((id,i)=>{const a=ARC[id];return `<button class="tc" data-id="${id}" aria-label="Carta ${i+1}" style="transform:${pos(i)}"><div class="in"><div class="bk"><svg viewBox="0 0 870 248"><use href="#nitaMono"/></svg></div><div class="fc"><div class="n">${a[0]}</div><div class="pic"><i class="sun"></i><i class="moon"></i><img src="${img(id)}" alt=""><i class="cl"></i><i class="cr"></i></div><div class="t"><b>${a[1]}</b><small>${a[2]}</small></div></div></div></button>`}).join("")};
+lay();
+signs.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;sign=+b.dataset.i;[...signs.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));lay();reading.innerHTML=`<p class="q">${SIGNS[sign][0]} ${SIGNS[sign][1]}</p><p style="margin-top:6px">${SIGNS[sign][2]}</p><p class="note" style="margin-top:6px">Ahora sacá una carta.</p>`});
+deck.addEventListener("click",e=>{const c=e.target.closest(".tc");if(!c||deck.classList.contains("picked"))return;if(sign===null){reading.innerHTML=`<p class="q">Primero elegí tu signo.</p>`;return}
+ deck.classList.add("picked");c.style.transform="translateX(0) scale(1.06)";c.style.zIndex=5;c.classList.add("flip");
+ const id=c.dataset.id,a=ARC[id],p=byId(id);
+ setTimeout(()=>{reading.innerHTML=`<p class="q">${SIGNS[sign][0]} ${SIGNS[sign][1]} · ${a[0]} ${a[1]}</p><p style="margin-top:6px">${SIGNS[sign][2]} ${a[3]}</p><p class="note" style="margin-top:6px">Tu lámpara de la semana: <b>${esc(p.n)}</b> · AR${ars(p.p)}</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="btn sm" data-add="${id}">La quiero</button><button class="btn sm rosa" id="tshare">Compartir en historias</button><button class="btn sm ghost" id="tagain">Mezclar</button></div>`;
+  $("#tshare").addEventListener("click",()=>makeStory({kicker:`Tarot NITA · ${SIGNS[sign][1]}`,title:`${a[0]} ${a[1]}`,sub:a[2],body:`${SIGNS[sign][2]} ${a[3]}`,id}))},fast?0:650)});
+reading.addEventListener("click",e=>{const a=e.target.closest("[data-add]");if(a){add(a.dataset.add,a);return}if(e.target.id==="tagain"){lay();reading.innerHTML=`<p class="note">Sacá otra carta.</p>`}});
+
+/* tragamonedas */
+const PRIZES=[{k:"jack",t:"3 Amante Roja",p:"15% OFF en toda la compra",code:"AMANTE15",w:2},{k:"tres",t:"3 lámparas iguales",p:"Envío gratis sin mínimo",code:"ENVIOGRATIS",w:8},{k:"dos",t:"2 lámparas iguales",p:"5% OFF extra",code:"PRENDE5",w:25},{k:"nada",t:"Nada coincide",p:"Life is too short. Otra vez",code:"",w:65}];
+$("#prizes").innerHTML=PRIZES.map(x=>`<li><span>${x.t}</span><b>${x.p}</b></li>`).join("");
+const reelsEl=$("#reels"),screen=$("#screen"),spinB=$("#spin"),triesEl=$("#tries"),prizeEl=$("#prize");const REP=12;
+const reels=[0,1,2].map(()=>{const r=document.createElement("div");r.className="reel";const st=document.createElement("div");st.className="strip3";const order=[...SYM].sort(()=>Math.random()-.5);st.innerHTML=Array.from({length:REP},()=>order.map(id=>`<img src="${img(id)}" alt="" loading="lazy">`).join("")).join("");r.appendChild(st);reelsEl.appendChild(r);return {r,st,order,pos:0}});
+let tries=store.get("nitaTiradas",3);const showT=()=>{triesEl.textContent=`tiradas: ${tries}`;spinB.disabled=tries<=0;if(tries<=0&&!prizeEl.innerHTML)screen.textContent="Se acabaron las tiradas. Volvé mañana."};showT();
+const pick=()=>{let r=Math.random()*PRIZES.reduce((a,b)=>a+b.w,0);for(const x of PRIZES){r-=x.w;if(r<=0)return x}return PRIZES[3]};
+const R=()=>SYM[Math.floor(Math.random()*SYM.length)];
+const plan=z=>{if(z.k==="jack")return ["amante","amante","amante"];if(z.k==="tres"){const s=SYM.filter(x=>x!=="amante")[Math.floor(Math.random()*6)];return [s,s,s]}if(z.k==="dos"){const s=R();let o;do{o=R()}while(o===s);return [s,s,o].sort(()=>Math.random()-.5)}let a;do{a=[R(),R(),R()]}while(new Set(a).size<3);return a};
+let spinning=false;const H=()=>reels[0].r.clientHeight;
+const ro=new ResizeObserver(()=>{if(spinning)return;reels.forEach(x=>{x.st.style.transition="none";x.st.style.transform=`translateY(${-x.pos*H()}px)`})});ro.observe(reelsEl);
+spinB.addEventListener("click",()=>{if(spinning||tries<=0)return;spinning=true;tries--;store.set("nitaTiradas",tries);showT();prizeEl.innerHTML="";reels.forEach(x=>x.r.classList.remove("win"));screen.textContent="Girando…";
+ const z=pick(),res=plan(z),h=H();
+ reels.forEach((x,i)=>{const idx=x.order.indexOf(res[i]);const target=(REP-3-(2-i))*SYM.length+idx;x.st.style.transition="none";x.st.style.transform=`translateY(${-(x.pos%SYM.length)*h}px)`;void x.st.offsetHeight;const d=fast?0:1300+i*450;x.st.style.transition=`transform ${d}ms cubic-bezier(.15,.75,.2,1)`;x.st.style.transform=`translateY(${-target*h}px)`;x.pos=target});
+ setTimeout(()=>{spinning=false;showT();if(z.k==="nada"){screen.textContent="Nada. Life is too short, tirá de nuevo.";return}
+  reels.forEach((x,i)=>{if(z.k!=="dos"||res.filter(y=>y===res[i]).length>1)x.r.classList.add("win")});screen.textContent=`¡Ganaste! ${z.p}`;
+  const msg=`Hola NITA! Gané en la tragamonedas: ${z.p}. Mi código es ${z.code} (a validar).`;
+  prizeEl.innerHTML=`<div class="code"><span class="note">Tu código (lo valida NITA al confirmar):</span><b>${z.code}</b><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Reclamar por WhatsApp</a><button class="btn sm ghost" id="usecode">Usar en el carrito</button></div></div>`;
+  $("#usecode").addEventListener("click",()=>{dcode=z.code;store.set("nitaCode",dcode);drawCart();openCart(true)})},fast?30:2350)});
+
+/* galletita */
+const FORT=[["Life is too short to buy boring shit.","amante"],["Lo beige no es un color, es una forma de rendirse.","ruido"],["Hoy no es el día. Mañana tampoco. Echate.","fiaca"],["Alguien piensa en vos. Probablemente para pedirte plata.","aura"],["Esa conversación pendiente… tocá Esc.","esc"],["Los vampiros emocionales le temen al ajo.","ajo"],["El orden está sobrevalorado. El buen gusto, no.","rigatoni"],["Tu ex tiene un living aburrido. Vos no.","amante"]];
+const cookie=$("#cookie"),slip=$("#slip"),again=$("#again");let lf=-1;
+cookie.addEventListener("click",()=>{if(cookie.classList.contains("open"))return;let i;do{i=Math.floor(Math.random()*FORT.length)}while(i===lf);lf=i;const [f,id]=FORT[i],p=byId(id);cookie.classList.add("open");slip.innerHTML=`${esc(f)}<small>Te recomendamos: ${esc(p.n)} · AR${ars(p.p)} · <button class="btn sm ghost" data-add="${id}">Agregar</button></small>`;slip.classList.add("show");again.hidden=false});
+again.addEventListener("click",()=>{cookie.classList.remove("open");slip.classList.remove("show");again.hidden=true;cookie.focus()});
+slip.addEventListener("click",e=>{const a=e.target.closest("[data-add]");if(a)add(a.dataset.add,a)});
+
+/* NITA Messenger compacto */
+const log=$("#log"),txt=$("#txt"),send=$("#send"),topic=$("#topic"),msn=$("#msn"),emo=$("#emo"),emoBtn=$("#emoBtn");let buzzed=false;
+const line=(w,h)=>{log.insertAdjacentHTML("beforeend",`<p><span class="w">${w}:</span> ${h}</p>`);log.scrollTop=log.scrollHeight};
+line("NITA","Hola 💖 ¿Qué lámpara te está haciendo ojitos?");
+const EMO=["😊","😂","😍","😘","😎","😜","🤭","🤔","🙄","🥹","💖","💔","✨","🔥","💡","🦋","🍝","🧄","🍷","👀","💅","🫶"];
+emo.innerHTML=EMO.map(e=>`<button data-e="${e}" aria-label="${e}">${e}</button>`).join("");
+emoBtn.addEventListener("click",()=>{const v=emo.hidden;emo.hidden=!v;emoBtn.setAttribute("aria-expanded",String(v))});
+emo.addEventListener("click",e=>{const b=e.target.closest("[data-e]");if(!b)return;const s=txt.selectionStart??txt.value.length;txt.value=txt.value.slice(0,s)+b.dataset.e+txt.value.slice(txt.selectionEnd??s);txt.focus();upd()});
+let ac;const beep=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.12,.24].forEach((t,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type="square";o.frequency.value=[660,880,660][i];g.gain.setValueAtTime(.05,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.1);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.11)})}catch(_){}};
+$("#buzz").addEventListener("click",()=>{buzzed=true;beep();if(!fast){msn.classList.remove("shake");void msn.offsetWidth;msn.classList.add("shake")}line("Vos",'<span class="bz">¡Mandaste un zumbido!</span>');upd()});
+const build=()=>{const {items}=totals();const parts=["Hola NITA!"];if(buzzed)parts.push("📳 ¡ZUMBIDO! 📳");if(topic.value)parts.push("Tema: "+topic.value);if(txt.value.trim())parts.push(txt.value.trim());if(items.length)parts.push("En mi carrito tengo:\n"+items.map(({p,q})=>`${q} x ${p.n}`).join("\n"));return parts.join("\n\n")};
+const upd=()=>{$("#cnt").textContent=txt.value.length+" / 2000";send.href=`https://wa.me/${WA}?text=${encodeURIComponent(build())}`};
+txt.addEventListener("input",upd);topic.addEventListener("change",upd);
+send.addEventListener("click",()=>{upd();if(txt.value.trim())line("Vos",esc(txt.value.trim()));line("NITA","Te abrimos WhatsApp con todo listo 💖")});
+upd();
+
+drawCats();draw();drawCart();watch();
+}
+</script>
+</body>
+</html>

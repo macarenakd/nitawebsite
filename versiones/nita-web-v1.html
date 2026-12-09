@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NITA objetos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* NITA web v1: lámpara apagada/prendida, Fiaca con ojos que siguen, chat con la Fiaca */
+:root{--negro:#141210;--crema:#F4EBDA;--bordo:#A21D35;--rosa:#EFA8DB;--bg:var(--negro);--ink:var(--crema);--soft:#2a2420;--line:color-mix(in srgb,var(--ink) 22%,transparent)}
+body.on{--bg:var(--crema);--ink:var(--negro);--soft:#eadcc4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;transition:background .6s,color .6s}
+h1,h2,h3,.logo{font-family:Unbounded,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-size:28px;text-decoration:none;margin-right:auto}
+.logo span{color:var(--bordo)}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:600;padding:10px 2px}
+nav .links a:hover{color:var(--bordo)}
+.sw{display:flex;align-items:center;gap:10px;border:1.5px solid var(--ink);border-radius:99px;padding:4px 14px 4px 4px;background:none;min-height:44px;font-weight:600}
+.sw i{width:46px;height:30px;border-radius:99px;background:var(--soft);position:relative;transition:.3s}
+.sw i::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:.3s}
+body.on .sw i{background:var(--rosa)}
+body.on .sw i::after{left:20px;background:var(--bordo)}
+.sw:focus-visible,.btn:focus-visible,.chip:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end;gap:24px;min-height:min(88svh,820px);padding-top:clamp(24px,4vw,56px);padding-bottom:0;overflow:hidden}
+.hero .txt{padding-bottom:clamp(36px,6vw,80px);position:relative;z-index:2}
+.hero h1{font-size:clamp(44px,7vw,96px)}
+.hero p{font-size:19px;max-width:30ch;margin:20px 0 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;transition:transform .2s,background .3s}
+.btn:hover{transform:translateY(-2px) rotate(-1.5deg);background:var(--bordo);border-color:var(--bordo);color:var(--crema)}
+.btn.ghost{background:none;color:var(--ink)}
+.hint{font-size:14px;opacity:.7;margin-top:16px}
+.scene{position:relative;height:100%;min-height:420px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.beam{transition:opacity .6s}
+body:not(.on) .beam{opacity:.16}
+.ticker{background:var(--bordo);color:var(--crema);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(18px,2.4vw,28px)}
+.ticker div{display:inline-block;animation:run 28s linear infinite}
+.ticker b{color:var(--rosa);margin:0 18px}
+@keyframes run{to{transform:translateX(-50%)}}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(32px,4.4vw,52px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:none;font-weight:600}
+.chip[aria-pressed=true]{background:var(--rosa);border-color:var(--rosa);color:var(--negro)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{border-radius:22px;background:var(--soft);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s}
+.card:hover{transform:translateY(-4px) rotate(.6deg)}
+.card .art{aspect-ratio:5/4;background:var(--c);display:grid;place-items:center}
+.card .art svg{width:72%;height:80%;transition:transform .4s}
+.card:hover .art svg{transform:scale(1.06) rotate(-3deg)}
+.card .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:19px}
+.card p{margin:0;font-size:15px;opacity:.8;flex:1}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.tag{font-size:13px;font-weight:600;opacity:.7}
+.add{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--ink);background:none;font-weight:600}
+.add[aria-pressed=true]{background:var(--bordo);border-color:var(--bordo);color:var(--crema)}
+.bag{position:fixed;right:16px;bottom:16px;z-index:30;display:none;align-items:center;gap:10px;background:var(--bordo);color:var(--crema);border-radius:99px;padding:14px 20px;text-decoration:none;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.bag.show{display:flex}
+.mani{background:var(--bordo);color:var(--crema)}
+.mani .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center}
+.mani h2{font-size:clamp(34px,5vw,64px)}
+.mani h2 em{font-style:normal;color:var(--rosa)}
+.mani ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:17px}
+.mani li{border-top:1.5px solid color-mix(in srgb,var(--crema) 35%,transparent);padding-top:14px}
+.mani li b{display:block;font-family:Unbounded,sans-serif;font-size:18px}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:start}
+.contact h2{font-size:clamp(34px,5vw,60px)}
+.chan{display:grid;gap:10px;margin-top:28px}
+.chan div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;font-weight:600}
+.chan span{opacity:.6;font-weight:400}
+.chat{background:var(--soft);border-radius:28px;padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:12px;min-height:520px}
+.msgs{display:flex;flex-direction:column;gap:10px;flex:1}
+.b{max-width:85%;padding:12px 16px;border-radius:20px;animation:pop .35s ease-out both;white-space:pre-wrap}
+.b.n{background:var(--bordo);color:var(--crema);border-bottom-left-radius:6px;align-self:flex-start}
+.b.u{background:var(--rosa);color:var(--negro);border-bottom-right-radius:6px;align-self:flex-end}
+.b.sum{background:var(--bg);border:1.5px dashed var(--line);align-self:stretch;max-width:100%}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.typing{align-self:flex-start;display:flex;gap:5px;padding:14px 16px;background:var(--bordo);border-radius:20px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--crema);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
+.reply{display:flex;flex-wrap:wrap;gap:8px}
+.reply form{display:flex;gap:8px;width:100%}
+.reply input,.reply textarea{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:12px 16px;min-height:48px;resize:none}
+.small{font-size:13px;opacity:.65}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .logo{font-size:40px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hero .txt{padding-bottom:0}.scene{min-height:380px}.mani .wrap,.contact .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){nav .links{display:none}.scene{min-height:320px}.chat{min-height:460px}.b{max-width:92%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#inicio">nita<span>.</span></a>
+  <div class="links"><a href="#objetos">Objetos</a><a href="#manifiesto">Manifiesto</a><a href="#contacto">Contacto</a></div>
+  <button class="sw" id="sw" aria-pressed="false"><i></i><span id="swl">Prendé</span></button>
+</nav>
+
+<header class="band hero" id="inicio">
+  <div class="txt">
+    <h1>Prendé tu estilo.</h1>
+    <p>Objetos para la casa con cara, cuerpo y actitud. Diseñados para no pasar desapercibidos.</p>
+    <a class="btn" href="#objetos">Ver objetos</a>
+    <a class="btn ghost" href="#contacto">Escribinos</a>
+    <div class="hint" id="hint">Tocá la perilla de arriba. La Fiaca te está mirando.</div>
+  </div>
+  <div class="scene" id="scene">
+    <svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMax meet" aria-label="La Fiaca, lámpara con pantalla cónica, tirada en el piso">
+      <defs>
+        <radialGradient id="glow" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#EFA8DB" stop-opacity=".9"/><stop offset="1" stop-color="#EFA8DB" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="350" cy="532" rx="300" ry="22" fill="var(--ink)" opacity=".1"/>
+      <path class="beam" d="M262 120 L40 540 L640 540 L438 120Z" fill="url(#glow)"/>
+      <g fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M330 30 v-22 M268 44 l-14 -18 M394 44 l14 -18" stroke="var(--bordo)"/>
+        <path d="M300 230 C250 250 238 330 262 392 C282 440 340 452 392 438 C444 424 470 370 456 312 C444 262 410 236 372 230Z" fill="var(--soft)"/>
+        <path d="M268 300 C226 330 206 376 214 430" /><path d="M450 300 C490 332 506 378 500 430"/>
+        <path d="M282 418 C236 452 170 470 112 476" stroke-width="44" stroke="var(--soft)"/>
+        <path d="M290 404 C238 436 176 452 116 456 M300 440 C250 474 186 494 116 498"/>
+        <path d="M430 410 C478 440 540 452 598 450" stroke-width="44" stroke="var(--soft)"/>
+        <path d="M420 398 C468 424 536 432 600 428 M430 434 C480 462 540 474 600 474"/>
+        <path d="M118 452 C90 452 70 470 72 492 C74 504 96 506 118 500Z" fill="var(--ink)"/>
+        <path d="M84 500 L72 528" stroke-width="6"/>
+        <g transform="rotate(-14 600 450)"><path d="M598 424 C632 424 650 444 648 466 C646 480 624 482 598 476Z" fill="var(--ink)"/><path d="M636 476 L650 506" stroke-width="6"/></g>
+        <path d="M282 48 L380 48 L452 236 L210 236Z" fill="var(--rosa)" stroke="var(--ink)"/>
+        <path d="M210 236 C290 252 372 252 452 236" />
+        <g id="eyes">
+          <ellipse cx="300" cy="262" rx="26" ry="18" fill="var(--crema)"/>
+          <ellipse cx="370" cy="262" rx="26" ry="18" fill="var(--crema)"/>
+          <circle class="pu" cx="300" cy="266" r="9" fill="var(--negro)" stroke="none"/>
+          <circle class="pu" cx="370" cy="266" r="9" fill="var(--negro)" stroke="none"/>
+          <path d="M272 256 C290 246 312 246 328 256 M342 256 C358 246 380 246 398 256" stroke-width="8"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
+
+<section class="band" id="objetos">
+  <div class="wrap">
+    <div class="head">
+      <h2>Objetos con cara de pocos amigos</h2>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar objetos"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="small" style="margin-top:18px">Fotos ilustradas de ejemplo: las reemplazamos por las tuyas de Instagram.</p>
+  </div>
+</section>
+
+<section class="band mani" id="manifiesto">
+  <div class="wrap">
+    <h2>No seguimos tendencias. <em>Las encendemos.</em></h2>
+    <ul>
+      <li><b>Hechos acá</b>Cada pieza se imprime y se termina a mano, en tandas chicas.</li>
+      <li><b>Con personalidad</b>Una lámpara que está de fiaca, un vaso que te tira la lengua, una maceta que te ruega.</li>
+      <li><b>A tu medida</b>Nombres, colores y tamaños a pedido. Preguntá sin vergüenza.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>Hablemos. La Fiaca contesta (cuando quiere).</h2>
+      <p style="font-size:18px;max-width:36ch">Contanos qué te gustó y armamos el mensaje juntos. Al final lo copiás y nos lo mandás por donde prefieras.</p>
+      <div class="chan">
+        <div>Instagram <span>@nita, a completar</span></div>
+        <div>WhatsApp <span>a completar</span></div>
+        <div>Mail <span>a completar</span></div>
+      </div>
+    </div>
+    <div class="chat" aria-live="polite">
+      <div class="msgs" id="msgs"></div>
+      <div class="reply" id="reply"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <a class="logo" href="#inicio">nita<span>.</span></a>
+  <span>Diseños que no pasan desapercibidos.</span>
+</footer>
+
+<a class="bag" id="bag" href="#contacto"><span id="bagn">0 en tu lista</span></a>
+
+<script>
+{
+const P=[
+ {n:"Lámpara Fiaca",c:"Lámparas",d:"Pantalla cónica, cuerpito rechoncho y cero ganas de nada.",bg:"#EFA8DB",i:"lamp"},
+ {n:"Lámpara Amante Roja",c:"Lámparas",d:"Tubo de luz vertical en bordó. Para noches largas.",bg:"#A21D35",i:"tube"},
+ {n:"Lámpara Flor Globo",c:"Lámparas",d:"Pétalos impresos y un globo que difumina la luz LED.",bg:"#f2c94c",i:"flower"},
+ {n:"Espejo Ola",c:"Espejos",d:"Marco de ocho colores con abertura ondulada.",bg:"#9fd8c0",i:"mirror"},
+ {n:"Espejo Nube",c:"Espejos",d:"Un espejo esponjoso para mirarte con cariño.",bg:"#b8c7f0",i:"cloud"},
+ {n:"Bocas: Lengua",c:"Bocas",d:"Portalápices que te tira la lengua.",bg:"#F4EBDA",i:"mouth"},
+ {n:"Bocas: Beso",c:"Bocas",d:"Portacepillos que te tira un beso cada mañana.",bg:"#e9b7a1",i:"kiss"},
+ {n:"Percha Lazo",c:"Casa",d:"Una percha con moño y logo hundido.",bg:"#EFA8DB",i:"bow"},
+ {n:"Maceta Please don't die",c:"Casa",d:"Terracota con súplica incluida.",bg:"#d98b5f",i:"pot"},
+ {n:"Estante Ola LED",c:"Casa",d:"Tres tamaños, luz que baña la pared.",bg:"#c7b8e8",i:"shelf"},
+ {n:"Comedero Ola",c:"Mascotas",d:"Dos platos y el nombre de tu mascota.",bg:"#9fd8c0",i:"bowl"}
+];
+const K="stroke='#141210' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'";
+const ART={
+ lamp:`<path d='M80 20h40l30 70H50Z' fill='#F4EBDA' ${K}/><path d='M70 92c-14 10-16 50 4 62 18 10 48 10 60-6 12-18 6-48-8-56' fill='#141210' ${K}/><path d='M80 100h12M108 100h12' stroke='#F4EBDA' stroke-width='5' stroke-linecap='round'/>`,
+ tube:`<rect x='86' y='14' width='28' height='136' rx='14' fill='#EFA8DB' ${K}/><path d='M70 156h60' ${K}/><path d='M58 40l-14-6M142 40l14-6M58 80H40M142 80h18' stroke='#F4EBDA' stroke-width='5' stroke-linecap='round'/>`,
+ flower:`<g ${K} fill='#F4EBDA'>${[0,60,120,180,240,300].map(a=>`<ellipse cx='100' cy='48' rx='20' ry='30' transform='rotate(${a} 100 80)'/>`).join('')}</g><circle cx='100' cy='80' r='24' fill='#fff' ${K}/><path d='M100 112v44' ${K}/>`,
+ mirror:`<path d='M40 30c30-16 40 10 60 0s40-14 60 0v110c-20 14-40 0-60 10s-40-6-60 4Z' fill='#EFA8DB' ${K}/><path d='M60 50c20-8 30 6 40 0s30-8 40 0v70c-14 8-26-2-40 4s-28-4-40 2Z' fill='#e9f4f7' ${K}/>`,
+ cloud:`<path d='M50 120c-24 0-28-36-6-42-4-30 34-40 46-18 12-26 56-20 56 12 26 0 30 40 4 48Z' fill='#F4EBDA' ${K}/><path d='M74 102c0-16 50-16 52 0' stroke='#141210' stroke-width='4' fill='none' stroke-linecap='round'/>`,
+ mouth:`<path d='M56 30h88l-6 124H62Z' fill='#d9b48f' ${K}/><path d='M70 96c20-12 40-12 60 0-20 16-40 16-60 0Z' fill='#A21D35' ${K}/><path d='M90 100c4 22 20 22 22 0' fill='#EFA8DB' ${K}/><path d='M74 14l-4 18M100 8v22M126 14l4 18' ${K}/>`,
+ kiss:`<path d='M56 30h88l-6 124H62Z' fill='#e8cfb1' ${K}/><path d='M84 92c10-8 22-8 32 0-10 18-22 18-32 0Z' fill='#A21D35' ${K}/><path d='M150 60c10-14 26-2 16 10l-14 12-14-12c-6-10 6-20 12-10' fill='#A21D35' stroke='none'/>`,
+ bow:`<path d='M100 40c0-14 16-14 16 0' fill='none' ${K}/><path d='M100 54L20 120h160Z' fill='none' ${K}/><path d='M100 60c-26-20-44 4-22 14 10 4 22-6 22-14 0 8 12 18 22 14 22-10 4-34-22-14' fill='#A21D35' ${K}/>`,
+ pot:`<path d='M50 60h100l-12 92H62Z' fill='#c96f45' ${K}/><path d='M44 50h112v18H44Z' fill='#c96f45' ${K}/><path d='M100 50c-6-20-24-30-40-26 4 14 22 26 40 26 4-24 24-34 44-30-4 16-24 30-44 30' fill='#6ab04c' ${K}/><text x='100' y='112' text-anchor='middle' font-family='Unbounded' font-weight='800' font-size='13' fill='#F4EBDA'>DON'T DIE</text>`,
+ shelf:`<path d='M24 90c24-14 40 14 60 0s40-14 60 0 30 10 40 0v22H24Z' fill='#F4EBDA' ${K}/><path d='M60 112v30M140 112v30' stroke='#EFA8DB' stroke-width='6' opacity='.8'/><rect x='70' y='54' width='30' height='36' rx='6' fill='#A21D35' ${K}/>`,
+ bowl:`<path d='M20 120c20-30 40 0 60-16s40-20 60 0 40 10 50 16v24H20Z' fill='#F4EBDA' ${K}/><ellipse cx='70' cy='112' rx='24' ry='6' fill='#ccc' ${K}/><ellipse cx='140' cy='112' rx='24' ry='6' fill='#ccc' ${K}/>`
+};
+const cats=["Todo",...new Set(P.map(p=>p.c))];
+let cat="Todo";const want=new Set();
+const chips=document.getElementById("chips"),grid=document.getElementById("grid");
+const drawChips=()=>{chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("")};
+const drawGrid=()=>{grid.innerHTML=P.filter(p=>cat==="Todo"||p.c===cat).map(p=>`<article class="card"><div class="art" style="--c:${p.bg}"><svg viewBox="0 0 200 170" aria-hidden="true">${ART[p.i]}</svg></div><div class="info"><span class="tag">${p.c}</span><h3>${p.n}</h3><p>${p.d}</p><div class="row"><span class="tag">Precio a consultar</span><button class="add" data-n="${p.n}" aria-pressed="${want.has(p.n)}">${want.has(p.n)?"En tu lista":"Lo quiero"}</button></div></div></article>`).join("")};
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;drawChips();drawGrid()});
+const bag=document.getElementById("bag"),bagn=document.getElementById("bagn");
+grid.addEventListener("click",e=>{const b=e.target.closest(".add");if(!b)return;const n=b.dataset.n;want.has(n)?want.delete(n):want.add(n);drawGrid();bag.classList.toggle("show",want.size>0);bagn.textContent=want.size+(want.size===1?" objeto en tu lista":" objetos en tu lista")+" · Consultar"});
+drawChips();drawGrid();
+
+const tkTxt="No seguimos tendencias. Las encendemos. <b>✺</b> Prendé tu estilo. <b>✺</b> Diseños que no pasan desapercibidos. <b>✺</b> ";
+document.getElementById("tk").innerHTML=tkTxt.repeat(6);
+
+const sw=document.getElementById("sw"),swl=document.getElementById("swl"),hint=document.getElementById("hint");
+const setOn=on=>{document.body.classList.toggle("on",on);sw.setAttribute("aria-pressed",on);swl.textContent=on?"Apagá":"Prendé";hint.textContent=on?"Ahora sí. Bienvenida la luz.":"Tocá la perilla de arriba. La Fiaca te está mirando."};
+const th=document.documentElement.dataset.theme;
+setOn(th==="light"||(!th&&matchMedia("(prefers-color-scheme: light)").matches));
+sw.addEventListener("click",()=>setOn(!document.body.classList.contains("on")));
+
+const svg=document.querySelector("#scene svg"),pus=[...document.querySelectorAll(".pu")],base=[[300,266],[370,266]];
+const look=(x,y)=>{const r=svg.getBoundingClientRect();pus.forEach((p,i)=>{const [cx,cy]=base[i];const sx=r.left+cx/700*r.width,sy=r.top+cy/560*r.height;const a=Math.atan2(y-sy,x-sx);p.setAttribute("cx",cx+Math.cos(a)*12);p.setAttribute("cy",cy+Math.sin(a)*6)})};
+addEventListener("pointermove",e=>look(e.clientX,e.clientY));
+
+const msgs=document.getElementById("msgs"),reply=document.getElementById("reply");
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const d={};
+const bub=(t,who)=>{const b=document.createElement("div");b.className="b "+who;b.textContent=t;msgs.appendChild(b);return b};
+const say=(t,next)=>{reply.innerHTML="";const ty=document.createElement("div");ty.className="typing";ty.innerHTML="<i></i><i></i><i></i>";msgs.appendChild(ty);setTimeout(()=>{ty.remove();bub(t,"n");next&&next()},matchMedia("(prefers-reduced-motion: reduce)").matches?0:650)};
+const ask=(ph,key,next,multi)=>{reply.innerHTML=`<form>${multi?`<textarea id="f-${key}" rows="2" placeholder="${ph}"></textarea>`:`<input id="f-${key}" placeholder="${ph}" autocomplete="off">`}<button class="btn" type="submit">Enviar</button></form>`;const f=reply.querySelector("form"),inp=f.querySelector("input,textarea");f.addEventListener("submit",e=>{e.preventDefault();const v=inp.value.trim();if(!v){inp.focus();return}d[key]=v;bub(v,"u");next()});};
+const pick=(opts,key,next)=>{reply.innerHTML=opts.map(o=>`<button class="chip" data-v="${esc(o)}">${esc(o)}</button>`).join("");reply.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{d[key]=b.dataset.v;bub(b.dataset.v,"u");next()}))};
+const start=()=>{msgs.innerHTML="";say("Hola, soy la Fiaca. ¿Cómo te llamás?",()=>ask("Tu nombre","nombre",s2))};
+const s2=()=>say(`Un gusto, ${d.nombre}. ¿Qué te trae por acá?`,()=>{const o=want.size?["Lo de mi lista","Un pedido a medida","Ventas por mayor","Otra cosa"]:["Quiero un objeto","Un pedido a medida","Ventas por mayor","Otra cosa"];pick(o,"motivo",s3)});
+const s3=()=>say(want.size&&d.motivo==="Lo de mi lista"?`Anoté: ${[...want].join(", ")}. ¿Algo más que quieras contarnos? Colores, medidas, para cuándo…`:"Contame un poco más: qué objeto, colores, medidas, para cuándo…",()=>ask("Tu mensaje","msg",s4,true));
+const s4=()=>say("¿Por dónde preferís que sigamos?",()=>pick(["WhatsApp","Instagram","Mail"],"canal",s5));
+const s5=()=>{const lista=want.size?`\nMe interesa: ${[...want].join(", ")}.`:"";const txt=`Hola NITA, soy ${d.nombre}. Les escribo por: ${d.motivo.toLowerCase()}.${lista}\n${d.msg}`;say(`Listo. Este es tu mensaje para mandarnos por ${d.canal}:`,()=>{const b=bub(txt,"sum");reply.innerHTML=`<button class="btn" id="cp">Copiar mensaje</button><button class="btn ghost" id="rs">Empezar de nuevo</button>`;document.getElementById("cp").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(txt);e.target.textContent="¡Copiado!"}catch(_){const r=document.createRange();r.selectNodeContents(b);getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent="Seleccionado: copialo con Ctrl+C"}});document.getElementById("rs").addEventListener("click",start)})};
+start();
+}
+</script>
+</body>
+</html>

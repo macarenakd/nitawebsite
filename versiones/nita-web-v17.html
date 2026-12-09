@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-light="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NITA · Experimental Design Boutique</title>
+<meta name="description" content="NITA: lámparas y objetos de diseño con problemas de protagonismo. Hechos en Buenos Aires. Envío gratis en AMBA desde $100.000 y 10% off pagando por transferencia.">
+<meta name="theme-color" content="#1B1416">
+<link rel="canonical" href="https://www.nitancaro.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1416'/%3E%3Cpath d='M14 46V28a10 10 0 0 1 20 0v18' fill='none' stroke='%23F5B3DD' stroke-width='6'/%3E%3Cpath d='M42 46l10-28' stroke='%23C8161D' stroke-width='6'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NITA">
+<meta property="og:title" content="NITA · Objetos con problemas de protagonismo">
+<meta property="og:description" content="Good taste. Bad influence. Lámparas y objetos de diseño para quienes nunca supieron combinar con todo.">
+<meta property="og:image" content="img/escena-bano.webp">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&family=Roboto+Mono:wght@400;500&family=Londrina+Solid:wght@400;900&family=Delius+Unicase:wght@700&family=VT323&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/escena-bano.webp">
+<style>
+/* VOICE  occasion: boutique de diseño experimental; irónica, sofisticada, canchera
+   IDEA   una web que se enciende: un set de fotografía con la luz apagada que la visitante prende
+   PICTURE campaña a sangre (persona + lámpara) que pasa de penumbra a luz real, y lámparas que se prenden de a una
+   COLOUR apagado: negro cálido, borgoña profundo, marrón, rosa empolvado · encendido: crema, rosa luminoso, rojo cereza, ámbar
+   TYPE   Chinchilla (expresiva) · Oliver (navegación) · Roboto Mono (técnico) · DM Sans (lectura) · VT323 (retro puntual)
+   LAYOUT mobile-first: foto, título, acciones; en compu asimetría editorial 5/7 con mucho aire */
+@font-face{font-family:"Chinchilla";src:local("Chinchilla Black"),local("Chinchilla-Black"),local("FSP DEMO - Chinchilla Black Regular"),local("FONTSPRINGDEMO-ChinchillaBlackRegular"),local("Chinchilla"),local("Chinchilla Regular");font-display:swap}
+@font-face{font-family:"Oliver";src:local("Oliver Regular"),local("Oliver"),local("Oliver-Regular");font-display:swap}
+:root{--crema:#FDF0D8;--rosa:#F5B3DD;--rojo:#C8161D;--bord:#650D25;--negro:#1B1416;
+ --fd:"Chinchilla","Londrina Solid",cursive;--fo:"Oliver","Delius Unicase",cursive;--fm:"Roboto Mono",ui-monospace,monospace;--fs:"DM Sans",system-ui,sans-serif;--fr:"VT323",monospace;
+ --r:6px;--gut:max(5vw,16px);--max:1300px;--ease:cubic-bezier(.2,.8,.2,1);--t:1.1s;--amb:#ff4f9a}
+/* estados de luz: una sola estructura, variables que cambian */
+html[data-light=off]{color-scheme:dark;--bg:#1B1416;--bg2:#2A1418;--band:#3B0A18;--card:#24161a;--ink:#FDF0D8;--muted:#cdb3ad;--accent:#F5B3DD;--accent2:#E58FBF;--btn:#F5B3DD;--btnink:#1B1416;--line:rgba(253,240,216,.14);--photo:brightness(.42) saturate(.65) contrast(1.08);--glowA:0;--shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+html[data-light=on]{color-scheme:light;--bg:#FDF0D8;--bg2:#F7DCC6;--band:#650D25;--card:#FFF7EA;--ink:#1B1416;--muted:#6a5156;--accent:#C8161D;--accent2:#650D25;--btn:#C8161D;--btnink:#FDF0D8;--line:rgba(27,20,22,.14);--photo:none;--glowA:1;--shadow:0 30px 60px -30px rgba(101,13,37,.45)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fs);overflow-x:clip;transition:background-color var(--t) var(--ease),color var(--t) var(--ease)}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:300;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:var(--r)}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gut)}
+.sec{padding-block:clamp(72px,11vw,140px)}
+.eyebrow{margin:0 0 16px;font:500 12px/1.2 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);transition:color var(--t)}
+h1,h2,.disp{font-family:var(--fd);font-weight:400;line-height:.9;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(46px,7vw,104px)}
+h3,.sub{font-family:var(--fo);font-weight:700;margin:0;line-height:1.15}
+p{margin:0}
+.mono{font-family:var(--fm);font-size:15px;line-height:1.55;color:var(--muted);transition:color var(--t)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);font:600 15px/1 var(--fs);text-decoration:none;transition:background-color var(--t),color var(--t),border-color var(--t),transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.icon{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:50%;position:relative;color:var(--ink)}
+.icon:hover{background:var(--line)}
+.icon svg{width:22px;height:22px}
+.badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--rojo);color:#fff;font:600 11px/18px var(--fs);text-align:center}
+.badge:empty{display:none}
+.chip{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;font:500 13px var(--fm);color:var(--ink);transition:background-color .3s,color .3s,border-color .3s}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* luz ambiental global */
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--glowA);transition:opacity var(--t) var(--ease);background:radial-gradient(60% 50% at 80% 0%,rgba(255,196,140,.35),transparent 70%),radial-gradient(50% 40% at 0% 30%,rgba(245,179,221,.35),transparent 70%)}
+main,header,footer,.top{position:relative;z-index:1}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* barra de beneficios */
+.top{background:var(--band);color:#FDF0D8;font:500 12px var(--fm);letter-spacing:.06em;text-align:center;padding:9px 16px;transition:background-color var(--t)}
+/* encabezado */
+header.hd{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:background-color var(--t),border-color var(--t)}
+.hd .wrap{display:flex;align-items:center;gap:6px;min-height:68px}
+.logo{display:block;width:92px;height:27px;margin-right:auto}
+.mainnav{display:none;gap:2px;align-items:center;margin-right:8px}
+.mainnav>a,.dd>button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;background:none;text-decoration:none;font:700 15px var(--fo);border-radius:99px;color:var(--ink)}
+.mainnav>a:hover,.dd>button:hover,.dd>button[aria-expanded=true]{background:var(--line)}
+.dd{position:relative}
+.ddp{position:absolute;top:calc(100% + 10px);left:0;min-width:240px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:var(--shadow);display:none}
+.dd>button[aria-expanded=true]+.ddp{display:grid}
+.ddp a{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:15px}
+.ddp a:hover{background:var(--line)}
+.ddp small{font-family:var(--fm);color:var(--muted)}
+.switch{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 6px;border:1px solid var(--line);border-radius:99px;background:transparent;font:500 12px var(--fm);letter-spacing:.06em;color:var(--ink)}
+.switch .tg{width:38px;height:24px;border-radius:99px;background:#3a2328;position:relative;transition:background-color .6s}
+.switch .tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#7c6166;transition:left .5s var(--ease),background-color .5s,box-shadow .5s}
+html[data-light=on] .switch .tg{background:#f3c9a0}
+html[data-light=on] .switch .tg::after{left:17px;background:#FFE9A8;box-shadow:0 0 14px 3px #ffd27a}
+.menubtn{margin-left:2px}
+/* menú móvil */
+.sheet{position:fixed;inset:0;z-index:200;background:var(--bord);color:#FDF0D8;display:flex;flex-direction:column;padding:12px var(--gut) 28px;transform:translateY(-100%);visibility:hidden;transition:transform .55s var(--ease),visibility .55s}
+.sheet.open{transform:none;visibility:visible}
+.sheet .row{display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.sheet nav{display:grid;margin-top:18px}
+.sheet nav a{font:400 clamp(42px,12vw,60px)/1.05 var(--fd);text-decoration:none;padding:6px 0;color:#FDF0D8}
+.sheet .cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.sheet .cats a{border:1px solid rgba(253,240,216,.35);border-radius:99px;padding:10px 16px;text-decoration:none;font:500 13px var(--fm);color:#FDF0D8}
+.sheet .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:18px;font:500 13px var(--fm)}
+.sheet .foot a{color:#FDF0D8}
+/* HERO de campaña */
+.hero{position:relative;overflow:hidden}
+.hero .hgrid{display:grid;gap:0}
+.hero .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#120a0c}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 45%;filter:var(--photo);transition:filter 1.6s var(--ease),transform 8s var(--ease)}
+html[data-light=on] .hero .ph img{transform:scale(1.03)}
+.hero .ph .lit{position:absolute;inset:0;pointer-events:none;opacity:var(--glowA);mix-blend-mode:screen;transition:opacity 1.6s var(--ease);background:radial-gradient(28% 22% at 34% 64%,rgba(255,80,180,.55),transparent 70%),radial-gradient(60% 50% at 34% 64%,rgba(255,150,200,.18),transparent 75%)}
+.hero .ph .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 40% 50%,transparent 45%,rgba(18,10,12,.75) 100%);opacity:calc(1 - var(--glowA)*.7);transition:opacity 1.6s}
+.hero .cap{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;align-items:end;gap:10px;font:500 11px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:#FDF0D8;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.hero .copy{padding:clamp(32px,6vw,72px) var(--gut) clamp(48px,7vw,88px);display:grid;gap:22px;align-content:center}
+.stamp{justify-self:start;font:500 12px var(--fm);letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:7px 14px;transform:rotate(-2deg);transition:color var(--t),border-color var(--t)}
+.hero h1{font-size:clamp(46px,12.5vw,96px);overflow-wrap:anywhere;color:var(--ink);transition:color var(--t)}
+.hero h1 em{font-style:normal;color:var(--accent);transition:color var(--t)}
+.hero .actions{display:flex;flex-wrap:wrap;gap:10px}
+.lightcta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:99px;border:1px dashed var(--accent);background:transparent;color:var(--ink);font:500 14px var(--fm)}
+.lightcta .bulb{width:12px;height:12px;border-radius:50%;background:#7c6166;transition:background-color .6s,box-shadow .6s}
+html[data-light=on] .lightcta .bulb{background:#FFE9A8;box-shadow:0 0 12px 3px #ffd27a}
+.feat{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:18px;text-decoration:none;cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;width:100%;color:var(--ink)}
+.feat img{width:56px;aspect-ratio:3/4;object-fit:cover;border-radius:4px;filter:var(--photo);transition:filter var(--t)}
+.feat b{font-family:var(--fo)}
+/* categorías */
+.cats-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cat{position:relative;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;border:0;padding:0;background:var(--bg2);color:#FDF0D8;text-align:left;cursor:pointer;transition:transform .4s var(--ease)}
+.cat:hover{transform:translateY(-4px)}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:var(--photo);transition:filter var(--t),transform 1.2s var(--ease)}
+.cat:hover img{transform:scale(1.05);filter:none}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(18,8,10,.75))}
+.cat span{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;display:grid;gap:4px}
+.cat b{font:400 clamp(30px,4vw,48px)/.95 var(--fd)}
+.cat small{font:500 11px var(--fm);letter-spacing:.12em;text-transform:uppercase}
+.cat.soon{background:var(--bord)}
+.cat.soon::after{display:none}
+.cat.soon span{top:14px}
+.cat.soon i{font:400 clamp(20px,2.4vw,28px)/1.05 var(--fd);font-style:normal;color:var(--rosa);margin-top:auto}
+/* catálogo */
+.shop-hd{display:grid;gap:22px;margin-bottom:28px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.field{min-height:44px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);padding:0 16px;font:15px var(--fs)}
+.field::placeholder{color:var(--muted)}
+.search{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px}
+.card{position:relative;display:grid;gap:10px;align-content:start}
+.fr{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:var(--r);background:var(--bg2);cursor:pointer;--amb:#ff4f9a}
+.fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.4) saturate(.6);transition:filter .9s var(--ease),transform 1.2s var(--ease)}
+.fr::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 50% at 50% 45%,var(--amb),transparent 70%);mix-blend-mode:soft-light;opacity:0;transition:opacity .9s}
+.fr.on img{filter:none}
+.fr.on::after{opacity:.55}
+@media(hover:hover){.card:hover .fr img{filter:none;transform:scale(1.04)}.card:hover .fr::after{opacity:.55}}
+.tag{position:absolute;left:10px;top:10px;z-index:2;background:var(--crema);color:var(--rojo);font:500 10px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;border-radius:99px}
+.fav{position:absolute;right:8px;top:8px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(27,20,22,.45);color:#FDF0D8;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.fav svg{width:18px;height:18px}
+.fav[aria-pressed=true]{background:var(--rosa);color:var(--rojo)}
+.lamp{position:absolute;left:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px 0 8px;border-radius:99px;border:0;background:rgba(27,20,22,.55);color:#FDF0D8;font:500 11px var(--fm);letter-spacing:.06em;backdrop-filter:blur(6px)}
+.lamp i{width:9px;height:9px;border-radius:50%;background:#7c6166;transition:background-color .4s,box-shadow .4s}
+.fr.on .lamp i{background:#FFE9A8;box-shadow:0 0 8px 2px #ffd27a}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h3{font-size:17px}
+.price{font:800 clamp(20px,2vw,24px)/1 var(--fs);white-space:nowrap;text-align:right}
+.price s{display:block;font:400 12px var(--fm);color:var(--muted);margin-bottom:3px}
+.price .now{color:var(--accent);transition:color var(--t)}
+.card .line{font:13px/1.45 var(--fm);color:var(--muted)}
+.card .acts{display:flex;gap:8px}
+.card .acts .btn{flex:1;min-height:42px;font-size:14px;padding:0 12px}
+.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:14px;padding:clamp(28px,5vw,56px);display:grid;gap:14px;justify-items:start}
+.empty .disp{font-size:clamp(34px,5vw,56px)}
+/* campañas editoriales */
+.camp{position:relative;display:grid;min-height:clamp(560px,90svh,920px);background:var(--bord);color:#FDF0D8;overflow:hidden;transition:background-color var(--t)}
+html[data-light=off] .camp{background:#2a0610}
+.camp .cimg{position:relative;min-height:56svh}
+.camp .cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:var(--photo);transition:filter 1.6s var(--ease)}
+.camp .ctext{padding:clamp(32px,6vw,80px) var(--gut);display:grid;align-content:end;gap:18px}
+.camp .big{font:400 clamp(48px,9vw,120px)/.88 var(--fd);margin:0;overflow-wrap:anywhere}
+@media(min-width:1000px){.camp .big{font-size:clamp(56px,6.4vw,104px)}}
+.camp .big em{font-style:normal;color:var(--rosa)}
+.camp .mono{color:#e8cfc8}
+.camp.rev{background:#120a0c}
+html[data-light=on] .camp.rev{background:var(--rosa);color:var(--negro)}
+html[data-light=on] .camp.rev .big em{color:var(--rojo)}
+html[data-light=on] .camp.rev .mono{color:#5b3c43}
+/* manifiesto */
+.mani .grid2{display:grid;gap:clamp(28px,5vw,72px);align-items:center}
+.mani .disp{font-size:clamp(52px,8.6vw,128px)}
+.mani .disp em{font-style:normal;color:var(--accent);transition:color var(--t)}
+.mani .body{display:grid;gap:18px;max-width:52ch}
+.mani .body p{font:17px/1.6 var(--fs);color:var(--muted)}
+.mani .mimg{position:relative;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden}
+.mani .mimg img{width:100%;height:100%;object-fit:cover;filter:var(--photo);transition:filter 1.6s}
+.points{display:grid;gap:0;border-top:1px solid var(--line);margin-top:8px}
+.points div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font:14px var(--fm)}
+.points b{font:700 16px var(--fo)}
+/* ventanas retro (Match) */
+.w98{background:#efe3d4;border:1px solid #1B1416;border-radius:8px;box-shadow:8px 8px 0 var(--bord);color:#1B1416;overflow:hidden}
+.w98 .tb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 8px 14px;background:var(--bord);color:#FDF0D8;font:20px/1 var(--fr)}
+.w98 .tb i{display:inline-block;width:12px;height:12px;border:1px solid #FDF0D8;margin-left:4px;border-radius:2px}
+.match .grid2{display:grid;gap:clamp(28px,5vw,64px);align-items:start}
+.qbody{padding:clamp(18px,3vw,28px);display:grid;gap:16px;min-height:360px;align-content:start}
+.prog{display:flex;align-items:center;gap:10px;font:500 12px var(--fm)}
+.prog .bar{flex:1;height:6px;background:#dccbb8;border-radius:99px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--rojo);transition:width .5s var(--ease)}
+.q{font:700 clamp(20px,2.4vw,26px)/1.2 var(--fo)}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:52px;padding:12px 16px;border:1px solid #cdb8a6;border-radius:10px;background:#fff8ee;color:#1B1416;font:15px var(--fs);transition:border-color .2s,transform .2s var(--ease),background-color .2s}
+.opts button:hover{border-color:#1B1416;transform:translateX(4px);background:#fff}
+.res{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:18px;align-items:start}
+.res img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+.res .why{font:13px/1.5 var(--fm);color:#5b3c43}
+.res .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.res .btn{--btn:#C8161D;--btnink:#FDF0D8}
+.res .btn.ghost{color:#1B1416;border-color:#cdb8a6}
+.fiaca-m{width:min(220px,46%);color:var(--ink)}
+.fiaca-m path{fill:currentColor;transition:fill var(--t)}
+.fiaca-m svg{width:100%;height:auto;transform-origin:50% 100%;transition:transform .6s var(--ease)}
+html[data-light=on] .fiaca-m svg{transform:rotate(-2deg)}
+.say{display:inline-block;font:500 13px var(--fm);border:1px solid var(--line);border-radius:14px 14px 14px 2px;padding:10px 14px;max-width:30ch}
+/* playground */
+.pg{background:var(--band);color:#FDF0D8;transition:background-color var(--t);background-image:radial-gradient(rgba(253,240,216,.07) 1px,transparent 1.3px);background-size:16px 16px}
+html[data-light=off] .pg{background-color:#2a0610}
+.pg .eyebrow{color:var(--rosa)}
+.pg .mono{color:#e3c9c2}
+.pg-hd{display:grid;gap:14px;margin-bottom:28px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:99px;border:1px solid rgba(253,240,216,.25);background:transparent;color:#FDF0D8;font:700 15px var(--fo)}
+.tabs button svg{width:20px;height:20px}
+.tabs button[aria-selected=true]{background:var(--rosa);color:#1B1416;border-color:var(--rosa)}
+.panel{display:grid;gap:clamp(24px,4vw,56px);align-items:start;padding-top:24px}
+.panel[hidden]{display:none}
+.panel .disp{font-size:clamp(40px,5.4vw,72px)}
+.rules{display:grid;gap:0;border-top:1px solid rgba(253,240,216,.2);font:13px var(--fm)}
+.rules div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(253,240,216,.2)}
+.rules b{font-weight:500;color:var(--rosa);white-space:nowrap}
+/* máquina ilustrada */
+.machine{position:relative;width:min(400px,100%);justify-self:center;display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:start}
+.mbody{position:relative;display:grid;justify-items:center;filter:drop-shadow(14px 14px 0 rgba(0,0,0,.18))}
+.paper{position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mtop{width:78%;background:var(--rosa);border:1.5px solid #8c2a4a;border-bottom:0;border-radius:999px 999px 0 0;padding:20px 12% 12px;text-align:center;color:var(--bord)}
+.mtop small{display:block;font:500 10px var(--fm);letter-spacing:.2em;text-transform:uppercase}
+.mtop b{display:block;font:400 clamp(24px,3vw,32px)/1 var(--fd);color:var(--rojo)}
+.mface{position:relative;width:100%;background:#8E2A55;border:1.5px solid #5c0f28;border-radius:14px;padding:30px 22px}
+.bulbs{position:absolute;inset:11px;pointer-events:none}
+.bulbs i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:#FFE9A8;opacity:.45;transition:opacity .15s}
+.bulbs i.on{opacity:1;box-shadow:0 0 10px 3px #FFE9A8}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.reel{position:relative;height:150px;box-sizing:content-box;overflow:hidden;border-radius:999px;background:var(--crema);border:1.5px solid #5c0f28}
+.reel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(101,13,37,.35),transparent 28%,transparent 72%,rgba(101,13,37,.35))}
+.rstrip{position:absolute;inset:0 0 auto 0;will-change:transform}
+.rstrip div{height:150px;display:grid;place-items:center}
+.rstrip img{width:78%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1.5px solid #5c0f28}
+.reel.win{box-shadow:0 0 0 3px #FFE9A8,0 0 18px #FFE9A8}
+.mstrip{width:100%;background:var(--bord);border:1.5px solid #5c0f28;border-top:0;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 12px var(--fm);color:#FDF0D8}
+.mbase{position:relative;width:100%;background:var(--rosa);border:1.5px solid #8c2a4a;border-top:0;border-radius:0 0 14px 14px;padding:16px 18px 26px;display:grid;gap:12px}
+.mscreen{background:var(--crema);color:var(--bord);border:1.5px solid #8c2a4a;border-radius:99px;min-height:42px;display:grid;place-items:center;padding:6px 14px;font:500 13px var(--fm);text-align:center}
+.spin{min-height:52px;border-radius:99px;border:1.5px solid #5c0f28;background:var(--rojo);color:#FDF0D8;font:400 24px var(--fd);box-shadow:0 5px 0 #5c0f28;transition:transform .1s,box-shadow .1s}
+.spin:active{transform:translateY(4px);box-shadow:0 1px 0 #5c0f28}
+.spin:disabled{opacity:.5;cursor:not-allowed}
+.slot{height:10px;width:62%;justify-self:center;background:#3b0a18;border-radius:99px;position:relative;z-index:3}
+.lever{position:relative;height:230px;margin-top:150px;border:0;background:none;padding:0}
+.lever .base{position:absolute;left:0;top:70px;width:22px;height:60px;background:var(--rosa);border:1.5px solid #8c2a4a;border-left:0;border-radius:0 10px 10px 0}
+.lever .rod{position:absolute;left:14px;bottom:110px;width:8px;height:100px;background:var(--crema);border:1.5px solid #8c2a4a;border-radius:6px;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.lever .knob{position:absolute;left:50%;top:-18px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--rojo);border:1.5px solid #5c0f28}
+.lever.pull .rod{transform:scaleY(-.3)}
+.ticket{position:relative;z-index:2;justify-self:center;width:82%;margin-top:-18px;transform:translateY(-110%);opacity:0;clip-path:inset(0 0 100% 0);transition:transform 1.1s var(--ease),clip-path 1.1s var(--ease),opacity .2s}
+.ticket.out{transform:none;opacity:1;clip-path:inset(0 0 0 0)}
+.tk{background:var(--crema);color:#1B1416;border:1.5px solid #8c2a4a;border-radius:4px;padding:18px 18px 16px;text-align:center;display:grid;gap:6px;-webkit-mask:radial-gradient(circle 7px at 0 62%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 62%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 7px at 0 62%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 62%,transparent 98%,#000) right/51% 100% no-repeat}
+.tk small{font:500 10px var(--fm);letter-spacing:.24em;text-transform:uppercase;color:var(--rojo)}
+.tk .disp{font-size:clamp(46px,7vw,64px);color:var(--rojo)}
+.tk p{font:13px var(--fm)}
+.tk .code{font:28px/1 var(--fr);border-top:1px dashed #b89a8a;border-bottom:1px dashed #b89a8a;padding:6px 0;margin:4px 0}
+.tk .acts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.tk .btn{--btn:#1B1416;--btnink:#FDF0D8;min-height:38px;font-size:13px;padding:0 14px}
+.tk .btn.ghost{color:#1B1416;border-color:#cdb8a6}
+.tk.bad .disp,.tk.bad small{color:var(--bord)}
+/* tarot */
+.signs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.signs button{min-height:52px;border:1px solid rgba(253,240,216,.25);border-radius:10px;background:transparent;color:#FDF0D8;font:12px var(--fm);display:grid;place-items:center;line-height:1.15}
+.signs button b{font:400 18px var(--fs)}
+.signs button[aria-pressed=true]{background:var(--rosa);color:#1B1416;border-color:var(--rosa)}
+.deck{position:relative;height:clamp(300px,34vw,370px)}
+.tc{position:absolute;left:50%;top:0;width:clamp(150px,16vw,190px);aspect-ratio:7/11;margin-left:calc(clamp(150px,16vw,190px)/-2);perspective:1000px;border:0;background:none;padding:0;transition:transform .7s var(--ease),opacity .4s}
+.tc:not(.flip):hover{transform:var(--tf) translateY(-10px)!important}
+.tc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.tc.flip .in{transform:rotateY(180deg)}
+.tc .bk,.tc .fc{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1.5px solid #FDF0D8}
+.tc .bk{background:var(--bord);display:grid;place-items:center;background-image:repeating-radial-gradient(circle at 50% 50%,transparent 0 10px,rgba(245,179,221,.15) 10px 11px)}
+.tc .bk svg{width:56%;color:var(--rosa)}
+.tc .fc{transform:rotateY(180deg);background:var(--crema);color:#1B1416;display:grid;grid-template-rows:auto 1fr auto;padding:8px;gap:6px}
+.tc .n{font:500 11px var(--fm);letter-spacing:.2em;text-align:center}
+.tc .pic{position:relative;border-radius:999px 999px 6px 6px;overflow:hidden;background:var(--rosa)}
+.tc .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tc .t{text-align:center;display:grid;gap:2px}
+.tc .t b{font:400 18px/1 var(--fd);color:var(--rojo)}
+.tc .t small{font:10px var(--fm);letter-spacing:.06em}
+.deck.picked .tc:not(.flip){opacity:.18;pointer-events:none}
+.reading{display:grid;gap:10px;font:14px var(--fm);color:#e8cfc8}
+.reading .q{color:#FDF0D8}
+/* galletita */
+.cookie{position:relative;width:min(300px,76vw);aspect-ratio:5/4;border:0;background:none;padding:0;justify-self:center}
+.cookie svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s var(--ease)}
+.cookie.open .l{transform:translate(-26%,6%) rotate(-22deg)}
+.cookie.open .r{transform:translate(26%,6%) rotate(22deg)}
+.slip{justify-self:center;max-width:440px;background:#fffaf0;color:#1B1416;border:1px solid #c9ad9a;padding:16px 20px;text-align:center;font:500 15px/1.5 var(--fm);box-shadow:4px 4px 0 rgba(0,0,0,.15);transform:scaleX(0) rotate(-1deg);transition:transform .6s var(--ease) .25s}
+.slip.show{transform:scaleX(1) rotate(-1deg)}
+.slip small{display:block;margin-top:10px;font:12px var(--fm);color:#6a5156}
+/* know how */
+.kh .grid2{display:grid;gap:clamp(28px,5vw,64px);align-items:start}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;font:700 17px var(--fo)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 26px var(--fs);color:var(--accent);transition:transform .3s,color var(--t)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 0 20px;font:14px/1.6 var(--fm);color:var(--muted);max-width:62ch}
+.legal{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+/* contacto */
+.contact .grid2{display:grid;gap:32px;align-items:start}
+.msn{width:100%;max-width:440px;justify-self:end;background:#fffaf2;color:#1B1416;border:1px solid #1B1416;border-radius:12px;box-shadow:8px 8px 0 var(--bord);overflow:hidden;font-size:14px}
+.msn .mt{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--rosa);border-bottom:1px solid #1B1416;font:700 15px var(--fo)}
+.msn .who{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #f0dccd}
+.msn .av{width:46px;height:46px;border-radius:10px;background:var(--crema);border:1px solid #e6cdbd;display:grid;place-items:center;flex:none}
+.msn .av svg{width:38px;height:auto}
+.msn .av path{fill:#1B1416}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fb33a;margin-left:6px}
+.msn .st{font:12px var(--fm);color:#7a5a63}
+.log{height:150px;overflow-y:auto;padding:12px 14px;border-bottom:1px solid #f0dccd;font:13px/1.5 var(--fm)}
+.log p{margin:0 0 6px}
+.log b{color:var(--bord)}
+.msn .cmp{padding:12px 14px;display:grid;gap:8px}
+.msn select,.msn textarea{width:100%;border:1px solid #e3c9b9;border-radius:8px;padding:10px;font:16px var(--fs);background:#fff;color:#1B1416}
+.msn textarea{min-height:84px;resize:vertical}
+.msn .tl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.msn .tl button{min-height:38px;padding:0 12px;border:1px solid #e3c9b9;border-radius:99px;background:#fff6fa;font:500 12px var(--fm);color:#1B1416}
+.emo{display:flex;flex-wrap:wrap;gap:2px}
+.emo button{width:38px;height:38px;border:0;background:none;font-size:20px;border-radius:6px}
+.emo button:hover{background:#fde6f2}
+.msn .send{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.msn .send .btn{--btn:#C8161D;--btnink:#FDF0D8}
+.msn .note{font:11px var(--fm);color:#7a5a63}
+.msn.shake{animation:shake .45s linear 2}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* footer */
+footer{background:var(--band);color:#FDF0D8;transition:background-color var(--t)}
+html[data-light=off] footer{background:#120a0c}
+.fgrid{display:grid;gap:32px;padding-block:clamp(56px,8vw,96px) 28px}
+.fgrid .big{font:400 clamp(56px,11vw,160px)/.86 var(--fd);margin:0}
+.fgrid .big em{font-style:normal;color:var(--rosa)}
+.fcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.fcols div{display:grid;gap:8px;align-content:start;font:13px var(--fm)}
+.fcols b{font:700 15px var(--fo);color:var(--rosa);margin-bottom:4px}
+.fcols a,.fcols button{color:#FDF0D8;text-decoration:none;opacity:.85;background:none;border:0;padding:0;text-align:left;font:13px var(--fm)}
+.fcols a:hover,.fcols button:hover{opacity:1;color:var(--rosa)}
+.fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(253,240,216,.14);padding-block:18px 26px;font:12px var(--fm);opacity:.7}
+/* carrito y diálogos */
+.scrim{position:fixed;inset:0;z-index:150;background:rgba(18,8,10,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;inset:0 0 0 auto;z-index:160;width:min(440px,100%);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .45s var(--ease),visibility .45s,background-color var(--t);border-left:1px solid var(--line)}
+.drawer.open{transform:none;visibility:visible}
+.drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.drawer .dh .disp{font-size:38px}
+.drawer .db{flex:1;overflow:auto;padding:6px 18px}
+.li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.li img{width:64px;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.li b{font-family:var(--fo)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;margin-top:6px}
+.qty button{width:34px;height:34px;border:0;background:none;font-size:17px;color:var(--ink)}
+.qty span{min-width:22px;text-align:center;font:13px var(--fm)}
+.rm{border:0;background:none;color:var(--muted);font:12px var(--fm);text-decoration:underline;padding:6px 0 0 10px}
+.df{padding:16px 18px 20px;border-top:1px solid var(--line);display:grid;gap:10px;font:13px var(--fm)}
+.meter{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);transition:width .4s}
+.tot{display:flex;justify-content:space-between;font:800 20px var(--fs)}
+.emptyc{padding:28px 0;display:grid;gap:14px;justify-items:start}
+.emptyc svg{width:150px;height:auto}
+.emptyc path{fill:var(--ink)}
+dialog{border:0;padding:0;background:transparent;color:inherit;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(18,8,10,.62);backdrop-filter:blur(5px)}
+.pd{position:relative;width:min(1060px,100vw);max-height:100svh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:16px;display:grid;transition:background-color var(--t)}
+.pd .gal{position:relative;background:#120a0c;--amb:#ff4f9a}
+.pd .main{position:relative;aspect-ratio:3/4;overflow:hidden}
+.pd .main img{width:100%;height:100%;object-fit:cover;filter:brightness(.4) saturate(.6);transition:filter 1.2s var(--ease)}
+.pd .main::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 55% at 50% 45%,var(--amb),transparent 70%);mix-blend-mode:soft-light;opacity:0;transition:opacity 1.2s}
+.pd .gal.on .main img{filter:none}
+.pd .gal.on .main::after{opacity:.6}
+.pd .glow{position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(40% 40% at 50% 40%,var(--amb),transparent 70%);opacity:0;transition:opacity 1.2s;filter:blur(30px)}
+.pd .gal.on .glow{opacity:.45}
+.pd .thumbs{display:flex;gap:8px;padding:10px;background:var(--bg)}
+.pd .thumbs button{width:62px;aspect-ratio:3/4;border:1px solid var(--line);border-radius:4px;padding:0;overflow:hidden;background:none}
+.pd .thumbs button[aria-current=true]{border-color:var(--ink)}
+.pd .thumbs img{width:100%;height:100%;object-fit:cover}
+.pd .lampbig{position:absolute;left:14px;bottom:14px;z-index:2}
+.pd .body{padding:clamp(22px,4vw,46px);display:grid;gap:16px;align-content:start}
+.pd .disp{font-size:clamp(46px,6vw,76px)}
+.pd .bigp{font:800 clamp(30px,4vw,44px)/1 var(--fs)}
+.pd .bigp s{display:block;font:400 14px var(--fm);color:var(--muted);margin-bottom:4px}
+.pd .buy{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.specs{display:grid;border-top:1px solid var(--line);font:13px var(--fm)}
+.specs div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.specs dt{color:var(--muted)}
+.specs dd{margin:0}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rel button{border:0;background:none;padding:0;text-align:left;display:grid;gap:6px;color:var(--ink);font:12px var(--fm)}
+.rel img{aspect-ratio:3/4;object-fit:cover;border-radius:4px;width:100%}
+.x{position:absolute;right:12px;top:12px;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.srch{width:min(640px,94vw);background:var(--bg);color:var(--ink);border-radius:16px;padding:16px;display:grid;gap:12px}
+.srch ul{list-style:none;margin:0;padding:0;display:grid;max-height:60svh;overflow:auto}
+.srch li button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:8px;border:0;background:none;text-align:left;border-radius:8px;color:var(--ink)}
+.srch li button:hover{background:var(--line)}
+.srch li img{width:44px;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.box{position:relative;width:min(560px,94vw);background:var(--bg);color:var(--ink);border-radius:16px;padding:clamp(22px,4vw,36px);display:grid;gap:14px}
+.box .disp{font-size:clamp(36px,5vw,52px)}
+.box p{font:14px/1.6 var(--fm);color:var(--muted)}
+.story{position:relative;width:min(400px,92vw);background:var(--bg);border-radius:16px;padding:16px;display:grid;gap:10px}
+.story img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#2a1418}
+.toast{position:fixed;left:50%;bottom:84px;z-index:250;display:flex;align-items:center;gap:10px;transform:translate(-50%,180%);background:var(--ink);color:var(--bg);padding:10px 16px 10px 10px;border-radius:99px;font:500 13px var(--fm);transition:transform .4s var(--ease),visibility .4s;max-width:92vw;visibility:hidden}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast svg{width:34px;height:auto;flex:none}
+.toast path{fill:currentColor}
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:99px;padding:6px 6px 6px 18px;font:500 13px var(--fm);transform:translateY(170%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s}
+.mbar.show{transform:none;visibility:visible}
+.mbar .btn{--btn:#F5B3DD;--btnink:#1B1416;min-height:42px}
+.boot{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:#1B1416;transition:opacity .4s,visibility .4s}
+.boot.done{opacity:0;visibility:hidden}
+.boot .bx{width:min(320px,86vw);background:#efe3d4;border:1px solid #000;border-radius:8px;overflow:hidden;color:#1B1416}
+.boot .tb{background:var(--bord);color:#FDF0D8;padding:6px 10px;font:20px var(--fr)}
+.boot .in{padding:14px;display:grid;gap:10px;font:13px var(--fm)}
+.boot .pb{height:8px;background:#dccbb8;border-radius:99px;overflow:hidden}
+.boot .pb i{display:block;height:100%;width:0;background:var(--rojo);transition:width .2s linear}
+.rv{transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv:not(.in){opacity:0;transform:translateY(28px)}
+/* desde tablet */
+@media(min-width:720px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 20px}
+ .cats-g{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .fcols{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .pd{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);max-height:92svh}
+ .pd .gal{position:sticky;top:0;align-self:start}
+ .shop-hd{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+ .panel{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+}
+@media(min-width:1000px){
+ .mainnav{display:flex}
+ .menubtn{display:none}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hero .hgrid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:calc(100svh - 104px)}
+ .hero .ph{aspect-ratio:auto;order:2}
+ .hero .copy{order:1}
+ .hero h1{font-size:clamp(54px,6.2vw,96px)}
+ .camp{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+ .camp.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+ .camp.rev .cimg{order:2}
+ .camp .cimg{min-height:auto}
+ .mani .grid2{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+ .match .grid2,.kh .grid2,.contact .grid2{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+ .pg-hd{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+}
+@media(max-width:999px){.hd .switch .lbl{display:none}.hd .switch{padding:0 6px}}
+@media(max-width:719px){.card .row{flex-direction:column;align-items:flex-start;gap:4px}.price{text-align:left;font-size:19px}.card .acts{flex-direction:column}.card .acts .btn{width:100%}}
+@media(max-width:520px){.signs{grid-template-columns:repeat(4,minmax(0,1fr))}.res{grid-template-columns:96px minmax(0,1fr)}.machine{grid-template-columns:minmax(0,1fr) 30px}.reel,.rstrip div{height:118px}.lever{margin-top:120px}.hd .fav-n{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv:not(.in){opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add("js");try{const l=localStorage.getItem("nitaLuz");if(l==="on"||l==="off")document.documentElement.dataset.light=l}catch(_){}</script>
+<!--
+=========================================================================
+PENDIENTES PARA COMPLETAR ANTES DE PUBLICAR (no se muestran en la web)
+- Fotos: campaña con la Lapicera de 1,20 m (CONFIG.hero.on / .off), fotos de cada lámpara apagada (imgOff), detalle y escala (gallery).
+- Datos por producto: variantes, medidas, materiales, info eléctrica, cuidados, plazo de fabricación, stock/disponibilidad (CONFIG.products[i].specs).
+- Catálogo de perchas y objetos (fotos, precios, stock).
+- Políticas: términos y condiciones, privacidad, garantía, plazos de fabricación, botón de arrepentimiento con formulario propio.
+- Medios de pago detallados (hoy: tarjetas, plataformas digitales y transferencia con 10% off).
+- Cupones reales: hoy el código del tragamonedas se valida a mano por WhatsApp (modo demostración). Para premios reales: backend que controle intentos, vencimiento y uso.
+- Checkout online / Mercado Pago: estructura preparada en CONFIG.checkout, desactivada.
+- Archivos web con licencia de Chinchilla y Oliver (.woff2) para que se vean en todos los dispositivos.
+=========================================================================
+-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="nitaG"><path d="M19 230V96A75 75 0 0 1 169 96V230" fill="none" stroke-width="22"/><path d="M244 226L390 14" fill="none" stroke-width="22"/><rect x="527" y="10" width="22" height="220" stroke="none"/><rect x="450" y="208" width="173" height="22" stroke="none"/><path d="M675 230 758 10 845 230H822L758.6 69.4 698 230Z" stroke="none"/></g>
+<symbol id="nitaLogo" viewBox="0 0 870 248"><use href="#nitaG" transform="translate(12 10)" fill="#F1BFCE" stroke="#F1BFCE"/><use href="#nitaG" fill="#C21717" stroke="#C21717"/></symbol>
+<symbol id="nitaMono" viewBox="0 0 870 248"><use href="#nitaG" fill="currentColor" stroke="currentColor"/></symbol>
+</defs></svg>
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="boot" id="boot" hidden><div class="bx"><div class="tb">nita.exe</div><div class="in"><span id="bootmsg">Instalando buen gusto…</span><div class="pb"><i id="bootbar"></i></div><button class="btn sm ghost" id="bootskip" style="justify-self:end;color:#1B1416;border-color:#1B1416">Saltar</button></div></div></div>
+
+<p class="top">Envío gratis en AMBA desde $100.000 · 10% off por transferencia · Retiro gratis en Pilar</p>
+<header class="hd">
+ <div class="wrap">
+  <a href="#inicio" aria-label="NITA, inicio"><svg class="logo" viewBox="0 0 870 248" role="img" aria-label="NITA"><use href="#nitaLogo"/></svg></a>
+  <nav class="mainnav" aria-label="Principal">
+   <div class="dd"><button aria-expanded="false" aria-controls="dd1">Tienda</button><div class="ddp" id="dd1"><a href="#tienda" data-cat="lamparas">Lámparas <small id="cnt-l"></small></a><a href="#tienda" data-cat="perchas">Perchas <small>pronto</small></a><a href="#tienda" data-cat="objetos">Objetos <small>pronto</small></a><a href="#tienda" data-cat="nuevo">Novedades</a><a href="#tienda" data-cat="oferta">Ofertas</a></div></div>
+   <div class="dd"><button aria-expanded="false" aria-controls="dd2">Universo NITA</button><div class="ddp" id="dd2"><a href="#manifiesto">Manifiesto</a><a href="#match">¿Qué lámpara sos?</a><a href="#playground">Playground</a><a href="#campanas">Campañas</a><a href="#knowhow">Know How</a></div></div>
+   <a href="#contacto">Contacto</a>
+  </nav>
+  <button class="icon" id="openSearch" aria-label="Buscar productos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="icon" id="openFavs" aria-label="Ver favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span class="badge fav-n" id="favN"></span></button>
+  <button class="icon" id="openCart" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 8h14l-1 13H6Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="cartN"></span></button>
+  <button class="switch" id="sw" aria-pressed="false" aria-label="Encender o apagar la luz de la web"><span class="tg" aria-hidden="true"></span><span class="lbl" id="swl">LIGHT OFF</span></button>
+  <button class="icon menubtn" id="openMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h16M4 16h16"/></svg></button>
+ </div>
+</header>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menú">
+ <div class="row"><svg viewBox="0 0 870 248" width="92" height="27" style="color:#FDF0D8"><use href="#nitaMono"/></svg><button class="icon" id="closeMenu" aria-label="Cerrar menú" style="color:#FDF0D8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <nav aria-label="Menú móvil"><a href="#tienda">Tienda</a><a href="#manifiesto">Universo NITA</a><a href="#playground">Playground</a><a href="#contacto">Contacto</a></nav>
+ <div class="cats"><a href="#tienda" data-cat="lamparas">Lámparas</a><a href="#tienda" data-cat="nuevo">Novedades</a><a href="#tienda" data-cat="oferta">Ofertas</a><a href="#tienda" data-cat="perchas">Perchas</a><a href="#match">¿Qué lámpara sos?</a><a href="#knowhow">Know How</a></div>
+ <div class="foot"><a href="https://www.instagram.com/nitaestudio">Instagram</a><a href="https://wa.me/5491173560686">WhatsApp</a><a href="mailto:hola@nitancaro.com">Mail</a></div>
+</div>
+
+<main id="main">
+<section class="hero" id="inicio" aria-labelledby="h1">
+ <div class="hgrid">
+  <figure class="ph" style="margin:0"><img id="heroImg" src="img/escena-bano.webp" alt="Campaña NITA: un chico con bigote y anteojos ámbar sostiene una lámpara de pantalla ondulada en un baño de azulejos bordó" fetchpriority="high"><div class="lit" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div><figcaption class="cap"><span>Campaña N°01</span><span id="heroState">Light off</span></figcaption></figure>
+  <div class="copy">
+   <p class="stamp">Good taste. Bad influence.</p>
+   <h1 id="h1">Objetos con problemas de <em>protagonismo.</em></h1>
+   <p class="mono" style="max-width:40ch">Lámparas y objetos de diseño para quienes nunca supieron combinar con todo.</p>
+   <div class="actions"><a class="btn" href="#tienda">Explorá la colección ↗</a><button class="lightcta" id="heroLight"><span class="bulb" aria-hidden="true"></span><span id="heroLightT">Prendé la luz.</span></button></div>
+   <button class="feat" data-open="amante"><img src="img/amante.webp" alt=""><span><small class="mono" style="font-size:11px;letter-spacing:.12em;text-transform:uppercase">Protagonista</small><br><b>Amante Roja</b> · <span class="mono">AR$165.000</span></span></button>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="categorias" aria-labelledby="t-cat" style="padding-bottom:0">
+ <div class="wrap">
+  <p class="eyebrow">Categorías</p>
+  <h2 id="t-cat" class="sr">Categorías</h2>
+  <div class="cats-g">
+   <button class="cat rv" data-cat="lamparas"><img src="img/fiaca.webp" alt="" loading="lazy"><span><small id="cnt-l2">Lámparas</small><b>Lámparas</b></span></button>
+   <button class="cat rv" data-cat="nuevo"><img src="img/esc.webp" alt="" loading="lazy"><span><small>Recién llegadas</small><b>Novedades</b></span></button>
+   <button class="cat rv" data-cat="oferta"><img src="img/aura.webp" alt="" loading="lazy"><span><small>Ni tan caro</small><b>Ofertas</b></span></button>
+   <button class="cat soon rv" data-cat="perchas"><span><small>Próximamente</small><b>Perchas</b><i>Animales domésticos. Literalmente.</i></span></button>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="tienda" aria-labelledby="t-shop">
+ <div class="wrap">
+  <div class="shop-hd rv">
+   <div><p class="eyebrow">Tienda</p><h2 id="t-shop">Objetos que no saben comportarse.</h2><p class="mono" style="margin-top:14px">Diseñados para ocupar espacio. Y atención.</p></div>
+  </div>
+  <div class="tools" style="margin-bottom:12px" role="group" aria-label="Categorías"><span id="chips" style="display:contents"></span></div>
+  <div class="tools" style="margin-bottom:32px">
+   <label class="search"><span class="sr">Buscar en la tienda</span><input class="field" id="q" type="search" placeholder="Buscar: roja, fiaca, oferta…" autocomplete="off" style="width:100%"></label>
+   <label><span class="sr">Ordenar</span><select class="field" id="sort"><option value="d">Destacados</option><option value="a">Menor precio</option><option value="z">Mayor precio</option></select></label>
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+ </div>
+</section>
+
+<div id="campanas">
+<section class="camp" aria-label="Campaña editorial">
+ <div class="cimg"><img src="img/escena-cono.webp" alt="Persona con saco bordó y un cono naranja con cara y lengua roja en la cabeza" loading="lazy"></div>
+ <div class="ctext rv"><p class="eyebrow" style="color:var(--rosa)">Campaña N°02</p><p class="big">Decorar es una forma de <em>desobedecer.</em></p><p class="mono">Objetos que generan conversaciones incómodamente largas.</p></div>
+</section>
+<section class="camp rev" aria-label="Campaña editorial">
+ <div class="cimg"><img src="img/collage-dolce.webp" alt="Ilustración en rojo y rosa con lámparas NITA: Dolce Nita" loading="lazy" style="object-position:center"></div>
+ <div class="ctext rv"><p class="eyebrow">Dolce Nita</p><p class="big">No combina. Ese es el <em>punto.</em></p><p class="mono">Perfectamente innecesario. Absolutamente deseable.</p></div>
+</section>
+</div>
+
+<section class="sec mani" id="manifiesto" aria-labelledby="t-mani">
+ <div class="wrap grid2">
+  <div class="rv">
+   <p class="eyebrow">Manifiesto</p>
+   <h2 class="disp" id="t-mani">No seguimos tendencias. <em>Las encendemos.</em></h2>
+   <div class="body" style="margin-top:28px">
+    <p>NITA hace objetos con personalidad: lámparas que no piden permiso y piezas que no necesitan combinar con todo para ganarse un lugar en tu casa.</p>
+    <p>Lo que importa es el diseño, la idea y la actitud. Cómo están hechos es parte de la historia, no el argumento.</p>
+    <div class="points"><div><b>Diseño propio</b><span>Buenos Aires</span></div><div><b>Envíos</b><span>BA 24–48 hs · país 3–5 días</span></div><div><b>Retiro</b><span>Gratis en Pilar</span></div></div>
+   </div>
+  </div>
+  <figure class="mimg rv" style="margin:0"><img src="img/hero-magenta.webp" alt="Lámpara de pantalla ondulada iluminada en magenta" loading="lazy"></figure>
+ </div>
+</section>
+
+<section class="sec match" id="match" aria-labelledby="t-match" style="padding-top:0">
+ <div class="wrap grid2">
+  <div class="rv" style="display:grid;gap:22px">
+   <div><p class="eyebrow">NITA Match</p><h2 id="t-match">¿Qué lámpara sos?</h2><p class="mono" style="margin-top:14px">Un test de personalidad absolutamente innecesario y sospechosamente acertado.</p></div>
+   <div style="display:flex;align-items:end;gap:14px"><div class="fiaca-m" aria-hidden="true"><svg viewBox="0 0 623 406"><path d="M311.5 395.9 C282.6 394.0 263.8 391.4 254.6 387.9 C243.0 383.6 230.3 373.6 220.5 361.2 C217.8 357.7 214.4 354.2 213.0 353.5 L210.5 352.2L210.5 359.4 C210.4 365.5 209.8 367.9 206.3 376.0 C204.0 381.2 201.5 387.2 200.6 389.2 C199.2 392.8 198.9 393.0 194.6 393.0 C192.1 393.0 189.8 392.4 189.3 391.8 C188.9 391.1 188.7 387.1 188.8 382.9 C189.1 376.9 188.9 375.1 187.6 374.1 C184.8 371.7 177.7 375.3 169.7 383.2 C165.8 387.0 161.6 390.6 160.3 391.1 C158.9 391.6 149.4 392.0 139.2 392.0 C118.4 392.0 116.0 391.4 116.0 386.1 C116.0 382.8 117.7 381.2 129.3 373.6 C135.6 369.5 140.7 364.9 147.3 357.6 C165.3 337.7 167.3 336.6 188.4 336.2 C196.6 336.1 203.5 335.8 203.7 335.6 C204.0 335.4 202.9 332.8 201.4 329.8 C197.5 322.2 186.1 293.6 181.5 279.8 C179.3 273.3 177.3 268.0 177.0 268.0 C176.7 268.0 175.6 269.5 174.6 271.4 C172.0 276.2 164.1 284.1 154.6 291.3 C133.8 306.9 118.2 321.0 115.1 326.8 C114.1 328.7 114.3 330.1 116.6 335.7 C120.5 345.7 119.9 350.6 111.7 371.5 C102.5 394.7 103.3 393.4 97.7 393.8 C94.0 394.0 92.8 393.7 92.3 392.4 C92.0 391.5 92.6 384.9 93.8 377.7 C95.0 370.6 95.7 364.3 95.4 363.9 C93.2 360.4 86.3 366.1 75.5 380.3 C71.1 386.1 66.4 391.4 65.0 392.1 C59.4 394.9 23.2 394.0 14.0 390.9 C12.4 390.3 10.8 389.0 10.5 388.0 C9.3 384.2 11.8 382.2 22.7 378.0 C28.7 375.7 35.3 372.8 37.6 371.5 C43.9 367.8 53.8 356.6 63.1 342.5 C71.7 329.5 76.2 321.8 94.5 289.0 C105.8 268.8 121.3 241.9 127.8 231.0 C146.5 199.9 156.1 191.8 174.5 191.6 C193.6 191.4 211.2 202.4 243.5 234.5 C261.5 252.4 273.7 266.6 285.8 283.3 C289.8 288.9 293.5 294.1 293.9 294.8 C294.5 295.9 297.2 295.7 308.1 294.0 C343.0 288.3 354.5 279.8 359.6 255.8 C361.1 249.0 362.1 227.6 361.0 226.8 C360.7 226.5 355.3 226.7 349.0 227.2 C331.7 228.4 280.0 228.3 267.5 227.0 C244.8 224.7 230.7 220.2 227.6 214.2 C223.4 206.1 221.4 179.9 223.9 166.0 C226.4 152.3 233.0 135.8 241.4 122.6 C248.3 111.9 257.5 101.5 278.9 80.2 C295.4 63.7 303.1 55.2 310.9 44.8 C317.4 36.0 322.7 30.0 325.6 27.9 C340.0 18.0 364.3 12.1 385.5 13.3 C400.6 14.2 404.0 15.6 415.5 25.6 C428.0 36.3 434.5 40.2 454.6 48.9 C482.4 60.8 497.1 69.3 513.1 82.6 C537.7 103.1 554.2 130.6 559.6 160.0 C561.2 168.8 561.2 168.9 559.0 173.4 C553.7 184.5 525.1 196.7 479.3 207.6 C465.3 211.0 463.0 211.8 463.0 213.4 C463.0 219.3 494.3 335.1 500.1 350.5 C501.2 353.5 502.9 356.4 503.8 356.9 C504.7 357.4 510.0 358.1 515.5 358.5 C526.0 359.3 537.8 361.8 542.9 364.5 C545.7 365.9 546.0 366.5 546.0 370.6 C546.0 374.8 545.9 375.0 543.9 373.9 C537.6 370.6 526.5 367.8 514.3 366.6 C499.5 365.1 497.1 364.1 494.1 358.2 C490.4 350.8 470.7 281.2 458.4 231.7 C455.1 218.6 453.4 213.0 452.5 213.4 C451.8 213.6 442.5 215.3 431.9 217.0 C421.2 218.8 412.4 220.3 412.3 220.4 C412.2 220.5 411.4 228.4 410.5 238.0 C408.5 260.4 405.2 279.1 399.4 301.0 C396.8 310.6 394.5 319.5 394.3 320.8 C393.8 322.7 394.6 323.4 399.5 325.5 C422.7 335.8 440.4 355.6 446.1 377.7 C448.2 385.9 447.6 390.2 444.3 391.4 C441.3 392.6 419.9 395.0 403.5 396.0 C384.2 397.1 329.5 397.1 311.5 395.9 Z M484.9 391.7 C479.3 389.6 475.3 386.3 472.5 381.6 C467.0 372.2 455.7 343.3 437.1 290.7 C432.0 276.5 425.7 259.0 422.9 251.8 C417.7 237.8 417.2 234.7 419.6 231.5 C420.7 230.0 421.4 229.8 422.7 230.6 C424.2 231.5 436.2 262.7 446.9 293.5 C459.8 330.6 472.0 362.5 477.3 372.9 C480.9 380.1 483.8 382.7 489.6 384.0 C494.1 385.1 511.7 385.3 517.3 384.4 L521.1 383.7L517.0 381.9 C512.9 380.1 512.1 378.3 514.2 376.2 C516.1 374.3 519.4 374.8 527.7 378.4 C537.7 382.8 541.5 383.7 552.2 384.6 C558.2 385.1 561.0 384.9 561.0 384.2 C561.0 383.6 560.4 382.9 559.8 382.6 C559.1 382.3 561.2 382.2 564.5 382.3 L570.5 382.5L570.5 386.0 C570.5 389.0 570.0 389.7 567.0 391.2 C562.4 393.5 548.9 393.6 537.8 391.3 C531.0 390.0 529.1 389.9 526.6 391.0 C522.0 392.9 489.6 393.4 484.9 391.7 Z M286.3 381.6 C295.2 378.4 301.8 371.5 304.7 362.3 C306.7 355.9 306.6 344.0 304.6 336.0 C296.9 305.4 248.6 244.8 207.5 214.0 C181.5 194.6 163.5 195.2 147.9 216.2 C140.6 226.0 104.0 287.5 101.5 294.2 C100.8 295.9 102.0 296.0 118.0 296.0 L135.1 296.0L147.1 286.9 C153.6 281.9 161.0 275.4 163.5 272.6 C169.5 265.5 173.4 256.9 173.5 250.4 C173.6 242.7 177.2 239.5 180.4 244.2 C181.3 245.4 182.0 248.3 182.0 250.6 C182.0 253.0 184.6 262.5 188.4 273.6 C211.3 341.4 232.0 371.5 262.0 381.1 C268.6 383.2 280.9 383.5 286.3 381.6 Z M417.8 377.6 C431.8 375.9 436.0 375.1 436.0 374.2 C436.0 373.9 434.3 370.2 432.3 366.1 C429.5 360.4 426.5 356.5 420.5 350.5 C412.0 342.0 405.8 337.9 393.9 332.7 C389.8 330.9 385.9 329.1 385.2 328.6 C383.3 327.5 383.9 324.1 388.9 307.6 C395.6 285.0 400.7 257.1 403.5 227.9 L404.1 221.3L394.8 222.5 C389.7 223.2 382.1 224.1 377.9 224.5 L370.3 225.1L369.7 239.8 C368.7 263.3 365.1 273.9 354.5 284.6 C345.2 294.1 335.3 298.2 313.1 302.0 C306.6 303.1 301.1 304.0 300.8 304.0 C300.5 304.0 302.7 308.8 305.7 314.8 C308.6 320.7 311.9 329.1 313.0 333.4 C316.5 347.4 315.2 362.5 309.6 372.5 C308.2 375.1 307.2 377.6 307.6 377.9 C310.0 380.3 397.0 380.1 417.8 377.6 Z M335.0 219.0 C378.9 216.5 415.3 211.8 459.0 203.0 C507.6 193.2 550.0 177.8 550.0 170.0 C550.0 166.4 534.6 162.5 514.0 161.0 C494.6 159.6 496.5 159.1 492.9 166.2 C484.3 183.2 465.8 193.1 448.3 190.1 C439.7 188.6 432.4 185.3 427.1 180.5 L422.9 176.7L421.3 179.1 C418.2 183.7 410.2 190.6 404.9 193.2 C396.6 197.2 388.4 198.5 379.8 197.1 C365.9 194.8 355.6 187.5 347.6 174.3 C347.2 173.8 316.8 180.2 302.1 183.9 C266.9 192.8 238.0 204.3 238.0 209.5 C238.0 217.2 285.1 221.7 335.0 219.0 Z M247.5 192.4 C278.1 178.5 342.2 163.7 403.0 156.6 C438.3 152.5 452.0 151.6 484.0 151.6 C515.7 151.5 528.7 152.5 542.3 156.0 C546.3 157.0 549.7 157.6 549.9 157.4 C550.7 156.7 547.0 145.0 543.1 136.1 C534.9 117.0 519.6 98.4 500.5 84.1 C486.4 73.5 473.7 66.5 452.1 57.3 C430.2 48.0 421.7 42.9 409.3 31.7 C405.4 28.1 400.4 24.6 398.3 23.9 C395.7 22.9 389.6 22.5 379.5 22.5 C362.5 22.6 352.2 24.6 339.5 30.4 C330.4 34.6 327.1 37.5 319.0 48.5 C307.4 64.2 297.7 75.0 280.1 91.8 C269.1 102.4 260.2 111.8 255.2 118.5 C242.6 135.3 234.5 153.7 231.9 171.1 C230.8 179.0 231.1 195.6 232.5 199.2 C233.1 200.8 233.5 200.7 236.4 198.5 C238.2 197.2 243.2 194.4 247.5 192.4 Z M400.5 185.8 C403.3 184.4 406.6 182.4 407.9 181.3 L410.2 179.4L403.8 179.8 C398.7 180.1 396.5 179.8 393.3 178.1 C389.3 176.1 385.0 171.4 385.0 169.0 C385.0 167.7 384.0 167.8 366.8 170.7 C361.4 171.6 357.0 172.7 357.0 173.1 C357.0 176.2 367.7 184.7 375.0 187.4 C381.8 189.9 394.0 189.1 400.5 185.8 Z M465.1 180.5 C467.5 179.6 471.3 177.7 473.5 176.2 L477.5 173.5L470.0 173.0 C461.2 172.3 456.7 169.8 454.3 164.3 L452.9 160.8L445.7 161.4 C429.3 162.9 429.2 162.9 428.1 166.3 C427.1 168.9 427.3 169.7 429.2 171.8 C431.9 174.7 438.8 178.8 443.8 180.6 C448.9 182.4 459.8 182.3 465.1 180.5 Z M567.8 106.9 C566.8 106.4 566.0 104.8 566.0 103.5 C566.0 102.2 566.8 100.7 567.8 100.2 C568.7 99.7 577.6 98.7 587.5 98.1 C597.4 97.4 606.6 96.7 608.0 96.5 C609.4 96.3 611.3 96.6 612.2 97.1 C614.3 98.3 614.6 102.3 612.6 103.9 C611.8 104.6 604.7 105.5 596.4 106.0 C588.2 106.5 578.8 107.2 575.5 107.5 C572.2 107.7 568.7 107.5 567.8 106.9 Z M549.0 75.2 C547.4 73.9 546.9 72.8 547.4 71.4 C548.3 68.5 590.2 39.0 593.4 39.0 C596.2 39.0 598.3 41.9 597.4 44.4 C596.9 45.8 559.0 72.8 553.3 75.8 C551.6 76.8 550.8 76.6 549.0 75.2 Z M521.7 52.8 C520.8 52.3 520.0 50.9 520.0 49.7 C520.1 48.5 524.2 39.2 529.3 29.0 C536.9 13.8 538.9 10.4 540.8 10.2 C543.5 9.8 546.0 11.6 546.0 13.9 C546.0 14.8 541.8 23.8 536.6 33.9 C527.2 52.4 525.3 54.9 521.7 52.8 Z" fill-rule="evenodd"/></svg></div><p class="say" id="fiacaSay">Respondé sin pensar. Pensar está sobrevalorado.</p></div>
+  </div>
+  <div class="w98 rv"><div class="tb"><span>nita_match.exe</span><span aria-hidden="true"><i></i><i></i><i></i></span></div><div class="qbody" id="quiz" aria-live="polite"></div></div>
+ </div>
+</section>
+
+<section class="sec pg" id="playground" aria-labelledby="t-pg">
+ <div class="wrap">
+  <div class="pg-hd rv"><div><p class="eyebrow">Playground</p><h2 id="t-pg">NITA Playground</h2><p class="mono" style="margin-top:12px">Entretenimiento perfectamente innecesario.</p></div>
+   <div class="tabs" role="tablist" aria-label="Juegos">
+    <button role="tab" id="tb-slot" aria-controls="p-slot" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="6" width="14" height="14" rx="3"/><path d="M8 10v6M11 10v6M14 10v6M18 9h2v5"/><path d="M7 6a4 4 0 0 1 8 0"/></svg>Tragamonedas</button>
+    <button role="tab" id="tb-tarot" aria-controls="p-tarot" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L12 14.2l-2.5 1.4.6-2.8L8 10.9l2.8-.3Z"/></svg>Tarot NITA</button>
+    <button role="tab" id="tb-cookie" aria-controls="p-cookie" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 15c2-7 16-7 18 0-4 2-7 1-9-2-2 3-5 4-9 2Z"/><path d="M12 13v6"/></svg>Galletita</button>
+   </div>
+  </div>
+  <div class="panel" role="tabpanel" id="p-slot" aria-labelledby="tb-slot">
+   <div style="display:grid;gap:22px">
+    <span class="disp">El buen gusto no depende del azar.</span>
+    <p class="mono">El descuento, sí.</p>
+    <div class="rules"><div><span>Tres lámparas iguales</span><b>10% OFF</b></div><div><span>Intentos por día</span><b id="triesL">3</b></div><div><span>Validación</span><b>Por WhatsApp</b></div></div>
+    <p class="mono" style="font-size:12px">Modo demostración: el código lo confirma NITA al cerrar tu pedido. Un uso por compra.</p>
+   </div>
+   <div class="machine">
+    <div class="mbody">
+     <div class="mtop"><small>Good taste · Bad influence</small><b>Ni tan caro</b></div>
+     <div class="mface"><div class="bulbs" id="bulbs" aria-hidden="true"></div><div class="reels" id="reels"></div></div>
+     <div class="mstrip"><span>3 iguales = 10% off</span><span id="tries">intentos: 3</span></div>
+     <div class="mbase"><div class="mscreen" id="screen" aria-live="polite">Tirá la palanca.</div><button class="spin" id="spin">tirar</button><div class="slot" aria-hidden="true"></div></div>
+     <div class="paper" aria-hidden="true"></div>
+    </div>
+    <button class="lever" id="lever" aria-label="Tirar de la palanca"><span class="base"></span><span class="rod"><span class="knob"></span></span></button>
+    <div class="ticket" id="ticket" aria-live="polite"></div>
+   </div>
+  </div>
+  <div class="panel" role="tabpanel" id="p-tarot" aria-labelledby="tb-tarot" hidden>
+   <div style="display:grid;gap:18px"><span class="disp">El futuro está sospechosamente bien iluminado.</span><p class="mono">No somos astrólogos. Tenemos buen gusto. Elegí tu signo y sacá una carta.</p><div class="signs" id="signs" role="group" aria-label="Signos"></div><p class="mono" style="font-size:12px">Es un juego: ninguna predicción es real.</p></div>
+   <div style="display:grid;gap:18px"><div class="deck" id="deck"></div><div class="reading" id="reading" aria-live="polite"><p>Primero elegí tu signo.</p></div></div>
+  </div>
+  <div class="panel" role="tabpanel" id="p-cookie" aria-labelledby="tb-cookie" hidden>
+   <div style="display:grid;gap:18px;align-content:start"><span class="disp">Consejos que nadie pidió.</span><p class="mono">Rompé la galletita. No necesariamente el patrón.</p><button class="btn ghost" id="again" hidden style="justify-self:start;color:#FDF0D8;border-color:rgba(253,240,216,.35)">Otro consejo</button></div>
+   <div style="display:grid;gap:18px;justify-items:center">
+    <button class="cookie" id="cookie" aria-label="Romper la galletita">
+     <svg class="l" viewBox="0 0 250 200" aria-hidden="true"><path d="M125 46C80 46 32 76 26 134c26 12 62 4 82-18 8 20 12 38 17 52Z" fill="#F2C48A" stroke="#8c4a20" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 112c18 6 38 2 52-10M64 92c10 2 20 0 28-5" fill="none" stroke="#c98a4e" stroke-width="2" stroke-linecap="round"/></svg>
+     <svg class="r" viewBox="0 0 250 200" aria-hidden="true"><path d="M125 46c45 0 93 30 99 88-26 12-62 4-82-18-8 20-12 38-17 52Z" fill="#F6D29E" stroke="#8c4a20" stroke-width="2.5" stroke-linejoin="round"/><path d="M198 112c-18 6-38 2-52-10M186 92c-10 2-20 0-28-5" fill="none" stroke="#c98a4e" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="slip" id="slip" aria-live="polite"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec kh" id="knowhow" aria-labelledby="t-kh">
+ <div class="wrap grid2">
+  <div class="rv"><p class="eyebrow">Know How</p><h2 id="t-kh">Preguntas razonables. Respuestas sin vueltas.</h2><p class="mono" style="margin-top:14px">Todo lo que necesitás saber antes de enamorarte de un objeto.</p>
+   <div class="legal"><button class="chip" data-legal="cambios">Cambios y devoluciones</button><button class="chip" data-legal="arrepentimiento">Botón de arrepentimiento</button><button class="chip" data-legal="terminos">Términos y privacidad</button></div></div>
+  <div class="faq" id="faq"></div>
+ </div>
+</section>
+
+<section class="sec contact" id="contacto" aria-labelledby="t-ct" style="padding-top:0">
+ <div class="wrap grid2">
+  <div class="rv" style="display:grid;gap:18px"><p class="eyebrow">Contacto</p><h2 id="t-ct">Tenemos que hablar.</h2><p class="mono">De lámparas, objetos y otras decisiones cuestionables. Escribís acá y el mensaje se abre listo en WhatsApp, donde te responde una persona.</p>
+   <div class="fiaca-m" aria-hidden="true" style="width:150px"><svg viewBox="0 0 623 406"><path d="M311.5 395.9 C282.6 394.0 263.8 391.4 254.6 387.9 C243.0 383.6 230.3 373.6 220.5 361.2 C217.8 357.7 214.4 354.2 213.0 353.5 L210.5 352.2L210.5 359.4 C210.4 365.5 209.8 367.9 206.3 376.0 C204.0 381.2 201.5 387.2 200.6 389.2 C199.2 392.8 198.9 393.0 194.6 393.0 C192.1 393.0 189.8 392.4 189.3 391.8 C188.9 391.1 188.7 387.1 188.8 382.9 C189.1 376.9 188.9 375.1 187.6 374.1 C184.8 371.7 177.7 375.3 169.7 383.2 C165.8 387.0 161.6 390.6 160.3 391.1 C158.9 391.6 149.4 392.0 139.2 392.0 C118.4 392.0 116.0 391.4 116.0 386.1 C116.0 382.8 117.7 381.2 129.3 373.6 C135.6 369.5 140.7 364.9 147.3 357.6 C165.3 337.7 167.3 336.6 188.4 336.2 C196.6 336.1 203.5 335.8 203.7 335.6 C204.0 335.4 202.9 332.8 201.4 329.8 C197.5 322.2 186.1 293.6 181.5 279.8 C179.3 273.3 177.3 268.0 177.0 268.0 C176.7 268.0 175.6 269.5 174.6 271.4 C172.0 276.2 164.1 284.1 154.6 291.3 C133.8 306.9 118.2 321.0 115.1 326.8 C114.1 328.7 114.3 330.1 116.6 335.7 C120.5 345.7 119.9 350.6 111.7 371.5 C102.5 394.7 103.3 393.4 97.7 393.8 C94.0 394.0 92.8 393.7 92.3 392.4 C92.0 391.5 92.6 384.9 93.8 377.7 C95.0 370.6 95.7 364.3 95.4 363.9 C93.2 360.4 86.3 366.1 75.5 380.3 C71.1 386.1 66.4 391.4 65.0 392.1 C59.4 394.9 23.2 394.0 14.0 390.9 C12.4 390.3 10.8 389.0 10.5 388.0 C9.3 384.2 11.8 382.2 22.7 378.0 C28.7 375.7 35.3 372.8 37.6 371.5 C43.9 367.8 53.8 356.6 63.1 342.5 C71.7 329.5 76.2 321.8 94.5 289.0 C105.8 268.8 121.3 241.9 127.8 231.0 C146.5 199.9 156.1 191.8 174.5 191.6 C193.6 191.4 211.2 202.4 243.5 234.5 C261.5 252.4 273.7 266.6 285.8 283.3 C289.8 288.9 293.5 294.1 293.9 294.8 C294.5 295.9 297.2 295.7 308.1 294.0 C343.0 288.3 354.5 279.8 359.6 255.8 C361.1 249.0 362.1 227.6 361.0 226.8 C360.7 226.5 355.3 226.7 349.0 227.2 C331.7 228.4 280.0 228.3 267.5 227.0 C244.8 224.7 230.7 220.2 227.6 214.2 C223.4 206.1 221.4 179.9 223.9 166.0 C226.4 152.3 233.0 135.8 241.4 122.6 C248.3 111.9 257.5 101.5 278.9 80.2 C295.4 63.7 303.1 55.2 310.9 44.8 C317.4 36.0 322.7 30.0 325.6 27.9 C340.0 18.0 364.3 12.1 385.5 13.3 C400.6 14.2 404.0 15.6 415.5 25.6 C428.0 36.3 434.5 40.2 454.6 48.9 C482.4 60.8 497.1 69.3 513.1 82.6 C537.7 103.1 554.2 130.6 559.6 160.0 C561.2 168.8 561.2 168.9 559.0 173.4 C553.7 184.5 525.1 196.7 479.3 207.6 C465.3 211.0 463.0 211.8 463.0 213.4 C463.0 219.3 494.3 335.1 500.1 350.5 C501.2 353.5 502.9 356.4 503.8 356.9 C504.7 357.4 510.0 358.1 515.5 358.5 C526.0 359.3 537.8 361.8 542.9 364.5 C545.7 365.9 546.0 366.5 546.0 370.6 C546.0 374.8 545.9 375.0 543.9 373.9 C537.6 370.6 526.5 367.8 514.3 366.6 C499.5 365.1 497.1 364.1 494.1 358.2 C490.4 350.8 470.7 281.2 458.4 231.7 C455.1 218.6 453.4 213.0 452.5 213.4 C451.8 213.6 442.5 215.3 431.9 217.0 C421.2 218.8 412.4 220.3 412.3 220.4 C412.2 220.5 411.4 228.4 410.5 238.0 C408.5 260.4 405.2 279.1 399.4 301.0 C396.8 310.6 394.5 319.5 394.3 320.8 C393.8 322.7 394.6 323.4 399.5 325.5 C422.7 335.8 440.4 355.6 446.1 377.7 C448.2 385.9 447.6 390.2 444.3 391.4 C441.3 392.6 419.9 395.0 403.5 396.0 C384.2 397.1 329.5 397.1 311.5 395.9 Z M484.9 391.7 C479.3 389.6 475.3 386.3 472.5 381.6 C467.0 372.2 455.7 343.3 437.1 290.7 C432.0 276.5 425.7 259.0 422.9 251.8 C417.7 237.8 417.2 234.7 419.6 231.5 C420.7 230.0 421.4 229.8 422.7 230.6 C424.2 231.5 436.2 262.7 446.9 293.5 C459.8 330.6 472.0 362.5 477.3 372.9 C480.9 380.1 483.8 382.7 489.6 384.0 C494.1 385.1 511.7 385.3 517.3 384.4 L521.1 383.7L517.0 381.9 C512.9 380.1 512.1 378.3 514.2 376.2 C516.1 374.3 519.4 374.8 527.7 378.4 C537.7 382.8 541.5 383.7 552.2 384.6 C558.2 385.1 561.0 384.9 561.0 384.2 C561.0 383.6 560.4 382.9 559.8 382.6 C559.1 382.3 561.2 382.2 564.5 382.3 L570.5 382.5L570.5 386.0 C570.5 389.0 570.0 389.7 567.0 391.2 C562.4 393.5 548.9 393.6 537.8 391.3 C531.0 390.0 529.1 389.9 526.6 391.0 C522.0 392.9 489.6 393.4 484.9 391.7 Z M286.3 381.6 C295.2 378.4 301.8 371.5 304.7 362.3 C306.7 355.9 306.6 344.0 304.6 336.0 C296.9 305.4 248.6 244.8 207.5 214.0 C181.5 194.6 163.5 195.2 147.9 216.2 C140.6 226.0 104.0 287.5 101.5 294.2 C100.8 295.9 102.0 296.0 118.0 296.0 L135.1 296.0L147.1 286.9 C153.6 281.9 161.0 275.4 163.5 272.6 C169.5 265.5 173.4 256.9 173.5 250.4 C173.6 242.7 177.2 239.5 180.4 244.2 C181.3 245.4 182.0 248.3 182.0 250.6 C182.0 253.0 184.6 262.5 188.4 273.6 C211.3 341.4 232.0 371.5 262.0 381.1 C268.6 383.2 280.9 383.5 286.3 381.6 Z M417.8 377.6 C431.8 375.9 436.0 375.1 436.0 374.2 C436.0 373.9 434.3 370.2 432.3 366.1 C429.5 360.4 426.5 356.5 420.5 350.5 C412.0 342.0 405.8 337.9 393.9 332.7 C389.8 330.9 385.9 329.1 385.2 328.6 C383.3 327.5 383.9 324.1 388.9 307.6 C395.6 285.0 400.7 257.1 403.5 227.9 L404.1 221.3L394.8 222.5 C389.7 223.2 382.1 224.1 377.9 224.5 L370.3 225.1L369.7 239.8 C368.7 263.3 365.1 273.9 354.5 284.6 C345.2 294.1 335.3 298.2 313.1 302.0 C306.6 303.1 301.1 304.0 300.8 304.0 C300.5 304.0 302.7 308.8 305.7 314.8 C308.6 320.7 311.9 329.1 313.0 333.4 C316.5 347.4 315.2 362.5 309.6 372.5 C308.2 375.1 307.2 377.6 307.6 377.9 C310.0 380.3 397.0 380.1 417.8 377.6 Z M335.0 219.0 C378.9 216.5 415.3 211.8 459.0 203.0 C507.6 193.2 550.0 177.8 550.0 170.0 C550.0 166.4 534.6 162.5 514.0 161.0 C494.6 159.6 496.5 159.1 492.9 166.2 C484.3 183.2 465.8 193.1 448.3 190.1 C439.7 188.6 432.4 185.3 427.1 180.5 L422.9 176.7L421.3 179.1 C418.2 183.7 410.2 190.6 404.9 193.2 C396.6 197.2 388.4 198.5 379.8 197.1 C365.9 194.8 355.6 187.5 347.6 174.3 C347.2 173.8 316.8 180.2 302.1 183.9 C266.9 192.8 238.0 204.3 238.0 209.5 C238.0 217.2 285.1 221.7 335.0 219.0 Z M247.5 192.4 C278.1 178.5 342.2 163.7 403.0 156.6 C438.3 152.5 452.0 151.6 484.0 151.6 C515.7 151.5 528.7 152.5 542.3 156.0 C546.3 157.0 549.7 157.6 549.9 157.4 C550.7 156.7 547.0 145.0 543.1 136.1 C534.9 117.0 519.6 98.4 500.5 84.1 C486.4 73.5 473.7 66.5 452.1 57.3 C430.2 48.0 421.7 42.9 409.3 31.7 C405.4 28.1 400.4 24.6 398.3 23.9 C395.7 22.9 389.6 22.5 379.5 22.5 C362.5 22.6 352.2 24.6 339.5 30.4 C330.4 34.6 327.1 37.5 319.0 48.5 C307.4 64.2 297.7 75.0 280.1 91.8 C269.1 102.4 260.2 111.8 255.2 118.5 C242.6 135.3 234.5 153.7 231.9 171.1 C230.8 179.0 231.1 195.6 232.5 199.2 C233.1 200.8 233.5 200.7 236.4 198.5 C238.2 197.2 243.2 194.4 247.5 192.4 Z M400.5 185.8 C403.3 184.4 406.6 182.4 407.9 181.3 L410.2 179.4L403.8 179.8 C398.7 180.1 396.5 179.8 393.3 178.1 C389.3 176.1 385.0 171.4 385.0 169.0 C385.0 167.7 384.0 167.8 366.8 170.7 C361.4 171.6 357.0 172.7 357.0 173.1 C357.0 176.2 367.7 184.7 375.0 187.4 C381.8 189.9 394.0 189.1 400.5 185.8 Z M465.1 180.5 C467.5 179.6 471.3 177.7 473.5 176.2 L477.5 173.5L470.0 173.0 C461.2 172.3 456.7 169.8 454.3 164.3 L452.9 160.8L445.7 161.4 C429.3 162.9 429.2 162.9 428.1 166.3 C427.1 168.9 427.3 169.7 429.2 171.8 C431.9 174.7 438.8 178.8 443.8 180.6 C448.9 182.4 459.8 182.3 465.1 180.5 Z M567.8 106.9 C566.8 106.4 566.0 104.8 566.0 103.5 C566.0 102.2 566.8 100.7 567.8 100.2 C568.7 99.7 577.6 98.7 587.5 98.1 C597.4 97.4 606.6 96.7 608.0 96.5 C609.4 96.3 611.3 96.6 612.2 97.1 C614.3 98.3 614.6 102.3 612.6 103.9 C611.8 104.6 604.7 105.5 596.4 106.0 C588.2 106.5 578.8 107.2 575.5 107.5 C572.2 107.7 568.7 107.5 567.8 106.9 Z M549.0 75.2 C547.4 73.9 546.9 72.8 547.4 71.4 C548.3 68.5 590.2 39.0 593.4 39.0 C596.2 39.0 598.3 41.9 597.4 44.4 C596.9 45.8 559.0 72.8 553.3 75.8 C551.6 76.8 550.8 76.6 549.0 75.2 Z M521.7 52.8 C520.8 52.3 520.0 50.9 520.0 49.7 C520.1 48.5 524.2 39.2 529.3 29.0 C536.9 13.8 538.9 10.4 540.8 10.2 C543.5 9.8 546.0 11.6 546.0 13.9 C546.0 14.8 541.8 23.8 536.6 33.9 C527.2 52.4 525.3 54.9 521.7 52.8 Z" fill-rule="evenodd"/></svg></div></div>
+  <div class="msn" id="msn">
+   <div class="mt"><span>NITA Messenger</span><span aria-hidden="true" style="font-family:var(--fm);font-size:12px">_ □ ×</span></div>
+   <div class="who"><div class="av" aria-hidden="true"><svg viewBox="0 0 623 406"><path d="M311.5 395.9 C282.6 394.0 263.8 391.4 254.6 387.9 C243.0 383.6 230.3 373.6 220.5 361.2 C217.8 357.7 214.4 354.2 213.0 353.5 L210.5 352.2L210.5 359.4 C210.4 365.5 209.8 367.9 206.3 376.0 C204.0 381.2 201.5 387.2 200.6 389.2 C199.2 392.8 198.9 393.0 194.6 393.0 C192.1 393.0 189.8 392.4 189.3 391.8 C188.9 391.1 188.7 387.1 188.8 382.9 C189.1 376.9 188.9 375.1 187.6 374.1 C184.8 371.7 177.7 375.3 169.7 383.2 C165.8 387.0 161.6 390.6 160.3 391.1 C158.9 391.6 149.4 392.0 139.2 392.0 C118.4 392.0 116.0 391.4 116.0 386.1 C116.0 382.8 117.7 381.2 129.3 373.6 C135.6 369.5 140.7 364.9 147.3 357.6 C165.3 337.7 167.3 336.6 188.4 336.2 C196.6 336.1 203.5 335.8 203.7 335.6 C204.0 335.4 202.9 332.8 201.4 329.8 C197.5 322.2 186.1 293.6 181.5 279.8 C179.3 273.3 177.3 268.0 177.0 268.0 C176.7 268.0 175.6 269.5 174.6 271.4 C172.0 276.2 164.1 284.1 154.6 291.3 C133.8 306.9 118.2 321.0 115.1 326.8 C114.1 328.7 114.3 330.1 116.6 335.7 C120.5 345.7 119.9 350.6 111.7 371.5 C102.5 394.7 103.3 393.4 97.7 393.8 C94.0 394.0 92.8 393.7 92.3 392.4 C92.0 391.5 92.6 384.9 93.8 377.7 C95.0 370.6 95.7 364.3 95.4 363.9 C93.2 360.4 86.3 366.1 75.5 380.3 C71.1 386.1 66.4 391.4 65.0 392.1 C59.4 394.9 23.2 394.0 14.0 390.9 C12.4 390.3 10.8 389.0 10.5 388.0 C9.3 384.2 11.8 382.2 22.7 378.0 C28.7 375.7 35.3 372.8 37.6 371.5 C43.9 367.8 53.8 356.6 63.1 342.5 C71.7 329.5 76.2 321.8 94.5 289.0 C105.8 268.8 121.3 241.9 127.8 231.0 C146.5 199.9 156.1 191.8 174.5 191.6 C193.6 191.4 211.2 202.4 243.5 234.5 C261.5 252.4 273.7 266.6 285.8 283.3 C289.8 288.9 293.5 294.1 293.9 294.8 C294.5 295.9 297.2 295.7 308.1 294.0 C343.0 288.3 354.5 279.8 359.6 255.8 C361.1 249.0 362.1 227.6 361.0 226.8 C360.7 226.5 355.3 226.7 349.0 227.2 C331.7 228.4 280.0 228.3 267.5 227.0 C244.8 224.7 230.7 220.2 227.6 214.2 C223.4 206.1 221.4 179.9 223.9 166.0 C226.4 152.3 233.0 135.8 241.4 122.6 C248.3 111.9 257.5 101.5 278.9 80.2 C295.4 63.7 303.1 55.2 310.9 44.8 C317.4 36.0 322.7 30.0 325.6 27.9 C340.0 18.0 364.3 12.1 385.5 13.3 C400.6 14.2 404.0 15.6 415.5 25.6 C428.0 36.3 434.5 40.2 454.6 48.9 C482.4 60.8 497.1 69.3 513.1 82.6 C537.7 103.1 554.2 130.6 559.6 160.0 C561.2 168.8 561.2 168.9 559.0 173.4 C553.7 184.5 525.1 196.7 479.3 207.6 C465.3 211.0 463.0 211.8 463.0 213.4 C463.0 219.3 494.3 335.1 500.1 350.5 C501.2 353.5 502.9 356.4 503.8 356.9 C504.7 357.4 510.0 358.1 515.5 358.5 C526.0 359.3 537.8 361.8 542.9 364.5 C545.7 365.9 546.0 366.5 546.0 370.6 C546.0 374.8 545.9 375.0 543.9 373.9 C537.6 370.6 526.5 367.8 514.3 366.6 C499.5 365.1 497.1 364.1 494.1 358.2 C490.4 350.8 470.7 281.2 458.4 231.7 C455.1 218.6 453.4 213.0 452.5 213.4 C451.8 213.6 442.5 215.3 431.9 217.0 C421.2 218.8 412.4 220.3 412.3 220.4 C412.2 220.5 411.4 228.4 410.5 238.0 C408.5 260.4 405.2 279.1 399.4 301.0 C396.8 310.6 394.5 319.5 394.3 320.8 C393.8 322.7 394.6 323.4 399.5 325.5 C422.7 335.8 440.4 355.6 446.1 377.7 C448.2 385.9 447.6 390.2 444.3 391.4 C441.3 392.6 419.9 395.0 403.5 396.0 C384.2 397.1 329.5 397.1 311.5 395.9 Z M484.9 391.7 C479.3 389.6 475.3 386.3 472.5 381.6 C467.0 372.2 455.7 343.3 437.1 290.7 C432.0 276.5 425.7 259.0 422.9 251.8 C417.7 237.8 417.2 234.7 419.6 231.5 C420.7 230.0 421.4 229.8 422.7 230.6 C424.2 231.5 436.2 262.7 446.9 293.5 C459.8 330.6 472.0 362.5 477.3 372.9 C480.9 380.1 483.8 382.7 489.6 384.0 C494.1 385.1 511.7 385.3 517.3 384.4 L521.1 383.7L517.0 381.9 C512.9 380.1 512.1 378.3 514.2 376.2 C516.1 374.3 519.4 374.8 527.7 378.4 C537.7 382.8 541.5 383.7 552.2 384.6 C558.2 385.1 561.0 384.9 561.0 384.2 C561.0 383.6 560.4 382.9 559.8 382.6 C559.1 382.3 561.2 382.2 564.5 382.3 L570.5 382.5L570.5 386.0 C570.5 389.0 570.0 389.7 567.0 391.2 C562.4 393.5 548.9 393.6 537.8 391.3 C531.0 390.0 529.1 389.9 526.6 391.0 C522.0 392.9 489.6 393.4 484.9 391.7 Z M286.3 381.6 C295.2 378.4 301.8 371.5 304.7 362.3 C306.7 355.9 306.6 344.0 304.6 336.0 C296.9 305.4 248.6 244.8 207.5 214.0 C181.5 194.6 163.5 195.2 147.9 216.2 C140.6 226.0 104.0 287.5 101.5 294.2 C100.8 295.9 102.0 296.0 118.0 296.0 L135.1 296.0L147.1 286.9 C153.6 281.9 161.0 275.4 163.5 272.6 C169.5 265.5 173.4 256.9 173.5 250.4 C173.6 242.7 177.2 239.5 180.4 244.2 C181.3 245.4 182.0 248.3 182.0 250.6 C182.0 253.0 184.6 262.5 188.4 273.6 C211.3 341.4 232.0 371.5 262.0 381.1 C268.6 383.2 280.9 383.5 286.3 381.6 Z M417.8 377.6 C431.8 375.9 436.0 375.1 436.0 374.2 C436.0 373.9 434.3 370.2 432.3 366.1 C429.5 360.4 426.5 356.5 420.5 350.5 C412.0 342.0 405.8 337.9 393.9 332.7 C389.8 330.9 385.9 329.1 385.2 328.6 C383.3 327.5 383.9 324.1 388.9 307.6 C395.6 285.0 400.7 257.1 403.5 227.9 L404.1 221.3L394.8 222.5 C389.7 223.2 382.1 224.1 377.9 224.5 L370.3 225.1L369.7 239.8 C368.7 263.3 365.1 273.9 354.5 284.6 C345.2 294.1 335.3 298.2 313.1 302.0 C306.6 303.1 301.1 304.0 300.8 304.0 C300.5 304.0 302.7 308.8 305.7 314.8 C308.6 320.7 311.9 329.1 313.0 333.4 C316.5 347.4 315.2 362.5 309.6 372.5 C308.2 375.1 307.2 377.6 307.6 377.9 C310.0 380.3 397.0 380.1 417.8 377.6 Z M335.0 219.0 C378.9 216.5 415.3 211.8 459.0 203.0 C507.6 193.2 550.0 177.8 550.0 170.0 C550.0 166.4 534.6 162.5 514.0 161.0 C494.6 159.6 496.5 159.1 492.9 166.2 C484.3 183.2 465.8 193.1 448.3 190.1 C439.7 188.6 432.4 185.3 427.1 180.5 L422.9 176.7L421.3 179.1 C418.2 183.7 410.2 190.6 404.9 193.2 C396.6 197.2 388.4 198.5 379.8 197.1 C365.9 194.8 355.6 187.5 347.6 174.3 C347.2 173.8 316.8 180.2 302.1 183.9 C266.9 192.8 238.0 204.3 238.0 209.5 C238.0 217.2 285.1 221.7 335.0 219.0 Z M247.5 192.4 C278.1 178.5 342.2 163.7 403.0 156.6 C438.3 152.5 452.0 151.6 484.0 151.6 C515.7 151.5 528.7 152.5 542.3 156.0 C546.3 157.0 549.7 157.6 549.9 157.4 C550.7 156.7 547.0 145.0 543.1 136.1 C534.9 117.0 519.6 98.4 500.5 84.1 C486.4 73.5 473.7 66.5 452.1 57.3 C430.2 48.0 421.7 42.9 409.3 31.7 C405.4 28.1 400.4 24.6 398.3 23.9 C395.7 22.9 389.6 22.5 379.5 22.5 C362.5 22.6 352.2 24.6 339.5 30.4 C330.4 34.6 327.1 37.5 319.0 48.5 C307.4 64.2 297.7 75.0 280.1 91.8 C269.1 102.4 260.2 111.8 255.2 118.5 C242.6 135.3 234.5 153.7 231.9 171.1 C230.8 179.0 231.1 195.6 232.5 199.2 C233.1 200.8 233.5 200.7 236.4 198.5 C238.2 197.2 243.2 194.4 247.5 192.4 Z M400.5 185.8 C403.3 184.4 406.6 182.4 407.9 181.3 L410.2 179.4L403.8 179.8 C398.7 180.1 396.5 179.8 393.3 178.1 C389.3 176.1 385.0 171.4 385.0 169.0 C385.0 167.7 384.0 167.8 366.8 170.7 C361.4 171.6 357.0 172.7 357.0 173.1 C357.0 176.2 367.7 184.7 375.0 187.4 C381.8 189.9 394.0 189.1 400.5 185.8 Z M465.1 180.5 C467.5 179.6 471.3 177.7 473.5 176.2 L477.5 173.5L470.0 173.0 C461.2 172.3 456.7 169.8 454.3 164.3 L452.9 160.8L445.7 161.4 C429.3 162.9 429.2 162.9 428.1 166.3 C427.1 168.9 427.3 169.7 429.2 171.8 C431.9 174.7 438.8 178.8 443.8 180.6 C448.9 182.4 459.8 182.3 465.1 180.5 Z M567.8 106.9 C566.8 106.4 566.0 104.8 566.0 103.5 C566.0 102.2 566.8 100.7 567.8 100.2 C568.7 99.7 577.6 98.7 587.5 98.1 C597.4 97.4 606.6 96.7 608.0 96.5 C609.4 96.3 611.3 96.6 612.2 97.1 C614.3 98.3 614.6 102.3 612.6 103.9 C611.8 104.6 604.7 105.5 596.4 106.0 C588.2 106.5 578.8 107.2 575.5 107.5 C572.2 107.7 568.7 107.5 567.8 106.9 Z M549.0 75.2 C547.4 73.9 546.9 72.8 547.4 71.4 C548.3 68.5 590.2 39.0 593.4 39.0 C596.2 39.0 598.3 41.9 597.4 44.4 C596.9 45.8 559.0 72.8 553.3 75.8 C551.6 76.8 550.8 76.6 549.0 75.2 Z M521.7 52.8 C520.8 52.3 520.0 50.9 520.0 49.7 C520.1 48.5 524.2 39.2 529.3 29.0 C536.9 13.8 538.9 10.4 540.8 10.2 C543.5 9.8 546.0 11.6 546.0 13.9 C546.0 14.8 541.8 23.8 536.6 33.9 C527.2 52.4 525.3 54.9 521.7 52.8 Z" fill-rule="evenodd"/></svg></div><div><b>NITA · Ni tan caro</b><span class="dot" title="Disponible"></span><br><span class="st">Disponible emocionalmente. A veces.</span></div></div>
+   <div class="log" id="log" aria-live="polite"></div>
+   <div class="cmp">
+    <label><span class="sr">Tema</span><select id="topic"><option value="">¿De qué hablamos? (opcional)</option><option>Quiero una lámpara de la tienda</option><option>Pedido a medida</option><option>Envíos y retiro en Pilar</option><option>Venta por mayor</option><option>Otra cosa</option></select></label>
+    <div class="tl"><button id="emoBtn" aria-expanded="false" aria-controls="emo">Emoticones</button><button id="buzz">Zumbido</button></div>
+    <div class="emo" id="emo" hidden></div>
+    <label><span class="sr">Tu mensaje</span><textarea id="txt" maxlength="2000" placeholder="Contanos qué tenés en mente..."></textarea></label>
+    <div class="send"><span class="note">Se envía por WhatsApp.</span><a class="btn sm" id="send" href="#">Enviar por WhatsApp ↗</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <p class="big">NITA. <em>Ni tan caro.</em></p>
+   <div class="fcols">
+    <div><b>Tienda</b><a href="#tienda" data-cat="lamparas">Lámparas</a><a href="#tienda" data-cat="nuevo">Novedades</a><a href="#tienda" data-cat="oferta">Ofertas</a><a href="#tienda" data-cat="perchas">Perchas</a></div>
+    <div><b>Universo</b><a href="#manifiesto">Manifiesto</a><a href="#match">NITA Match</a><a href="#playground">Playground</a><a href="#knowhow">Know How</a></div>
+    <div><b>Contacto</b><a href="https://www.instagram.com/nitaestudio">Instagram @nitaestudio</a><a href="https://wa.me/5491173560686?text=Hola%20NITA">WhatsApp +54 9 11 7356-0686</a><a href="mailto:hola@nitancaro.com">hola@nitancaro.com</a></div>
+    <div><b>Compras</b><span>Tarjetas, plataformas digitales y transferencia (10% off)</span><span>Envío gratis en AMBA desde $100.000 · Retiro en Pilar</span><button data-legal="cambios">Cambios y devoluciones</button><button data-legal="arrepentimiento">Botón de arrepentimiento</button><button data-legal="terminos">Términos y privacidad</button></div>
+   </div>
+  </div>
+  <div class="fbot"><span>Good taste. Bad influence. · Hecho con luz propia en Buenos Aires</span><a href="#inicio" style="text-decoration:none">Volver arriba ↑</a></div>
+ </div>
+</footer>
+
+<div class="mbar" id="mbar"><span id="mbt"></span><button class="btn" id="mbOpen">Ver carrito</button></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito" aria-hidden="true">
+ <div class="dh"><span class="disp">Carrito</span><button class="icon" id="closeCart" aria-label="Cerrar carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="db" id="cartBody"></div>
+ <div class="df" id="cartFoot"></div>
+</aside>
+<dialog id="pdlg" aria-labelledby="pdTitle"><div class="pd" id="pd"></div></dialog>
+<dialog id="sdlg" aria-label="Buscar productos"><div class="srch"><div style="display:flex;gap:8px"><label style="flex:1"><span class="sr">Buscar</span><input class="field" id="sq" type="search" placeholder="¿Qué buscás?" autocomplete="off" style="width:100%"></label><button class="icon" id="closeSearch" aria-label="Cerrar búsqueda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><ul id="sres"></ul></div></dialog>
+<dialog id="ldlg" aria-labelledby="lTitle"><div class="box" id="lbox"></div></dialog>
+<dialog id="stdlg" aria-label="Tarjeta para historias"><div class="story"><button class="x" id="closeStory" aria-label="Cerrar">×</button><img id="storyImg" alt="Tarjeta para compartir en historias de Instagram"><p class="mono" style="font-size:12px">Mantené apretada la imagen o hacé captura y subila a tus historias. Etiquetá a @nitaestudio.</p><button class="btn ghost sm" id="copyStory">Copiar texto</button></div></dialog>
+<div class="toast" id="toast" role="status"><svg viewBox="0 0 623 406" aria-hidden="true"><path d="M311.5 395.9 C282.6 394.0 263.8 391.4 254.6 387.9 C243.0 383.6 230.3 373.6 220.5 361.2 C217.8 357.7 214.4 354.2 213.0 353.5 L210.5 352.2L210.5 359.4 C210.4 365.5 209.8 367.9 206.3 376.0 C204.0 381.2 201.5 387.2 200.6 389.2 C199.2 392.8 198.9 393.0 194.6 393.0 C192.1 393.0 189.8 392.4 189.3 391.8 C188.9 391.1 188.7 387.1 188.8 382.9 C189.1 376.9 188.9 375.1 187.6 374.1 C184.8 371.7 177.7 375.3 169.7 383.2 C165.8 387.0 161.6 390.6 160.3 391.1 C158.9 391.6 149.4 392.0 139.2 392.0 C118.4 392.0 116.0 391.4 116.0 386.1 C116.0 382.8 117.7 381.2 129.3 373.6 C135.6 369.5 140.7 364.9 147.3 357.6 C165.3 337.7 167.3 336.6 188.4 336.2 C196.6 336.1 203.5 335.8 203.7 335.6 C204.0 335.4 202.9 332.8 201.4 329.8 C197.5 322.2 186.1 293.6 181.5 279.8 C179.3 273.3 177.3 268.0 177.0 268.0 C176.7 268.0 175.6 269.5 174.6 271.4 C172.0 276.2 164.1 284.1 154.6 291.3 C133.8 306.9 118.2 321.0 115.1 326.8 C114.1 328.7 114.3 330.1 116.6 335.7 C120.5 345.7 119.9 350.6 111.7 371.5 C102.5 394.7 103.3 393.4 97.7 393.8 C94.0 394.0 92.8 393.7 92.3 392.4 C92.0 391.5 92.6 384.9 93.8 377.7 C95.0 370.6 95.7 364.3 95.4 363.9 C93.2 360.4 86.3 366.1 75.5 380.3 C71.1 386.1 66.4 391.4 65.0 392.1 C59.4 394.9 23.2 394.0 14.0 390.9 C12.4 390.3 10.8 389.0 10.5 388.0 C9.3 384.2 11.8 382.2 22.7 378.0 C28.7 375.7 35.3 372.8 37.6 371.5 C43.9 367.8 53.8 356.6 63.1 342.5 C71.7 329.5 76.2 321.8 94.5 289.0 C105.8 268.8 121.3 241.9 127.8 231.0 C146.5 199.9 156.1 191.8 174.5 191.6 C193.6 191.4 211.2 202.4 243.5 234.5 C261.5 252.4 273.7 266.6 285.8 283.3 C289.8 288.9 293.5 294.1 293.9 294.8 C294.5 295.9 297.2 295.7 308.1 294.0 C343.0 288.3 354.5 279.8 359.6 255.8 C361.1 249.0 362.1 227.6 361.0 226.8 C360.7 226.5 355.3 226.7 349.0 227.2 C331.7 228.4 280.0 228.3 267.5 227.0 C244.8 224.7 230.7 220.2 227.6 214.2 C223.4 206.1 221.4 179.9 223.9 166.0 C226.4 152.3 233.0 135.8 241.4 122.6 C248.3 111.9 257.5 101.5 278.9 80.2 C295.4 63.7 303.1 55.2 310.9 44.8 C317.4 36.0 322.7 30.0 325.6 27.9 C340.0 18.0 364.3 12.1 385.5 13.3 C400.6 14.2 404.0 15.6 415.5 25.6 C428.0 36.3 434.5 40.2 454.6 48.9 C482.4 60.8 497.1 69.3 513.1 82.6 C537.7 103.1 554.2 130.6 559.6 160.0 C561.2 168.8 561.2 168.9 559.0 173.4 C553.7 184.5 525.1 196.7 479.3 207.6 C465.3 211.0 463.0 211.8 463.0 213.4 C463.0 219.3 494.3 335.1 500.1 350.5 C501.2 353.5 502.9 356.4 503.8 356.9 C504.7 357.4 510.0 358.1 515.5 358.5 C526.0 359.3 537.8 361.8 542.9 364.5 C545.7 365.9 546.0 366.5 546.0 370.6 C546.0 374.8 545.9 375.0 543.9 373.9 C537.6 370.6 526.5 367.8 514.3 366.6 C499.5 365.1 497.1 364.1 494.1 358.2 C490.4 350.8 470.7 281.2 458.4 231.7 C455.1 218.6 453.4 213.0 452.5 213.4 C451.8 213.6 442.5 215.3 431.9 217.0 C421.2 218.8 412.4 220.3 412.3 220.4 C412.2 220.5 411.4 228.4 410.5 238.0 C408.5 260.4 405.2 279.1 399.4 301.0 C396.8 310.6 394.5 319.5 394.3 320.8 C393.8 322.7 394.6 323.4 399.5 325.5 C422.7 335.8 440.4 355.6 446.1 377.7 C448.2 385.9 447.6 390.2 444.3 391.4 C441.3 392.6 419.9 395.0 403.5 396.0 C384.2 397.1 329.5 397.1 311.5 395.9 Z M484.9 391.7 C479.3 389.6 475.3 386.3 472.5 381.6 C467.0 372.2 455.7 343.3 437.1 290.7 C432.0 276.5 425.7 259.0 422.9 251.8 C417.7 237.8 417.2 234.7 419.6 231.5 C420.7 230.0 421.4 229.8 422.7 230.6 C424.2 231.5 436.2 262.7 446.9 293.5 C459.8 330.6 472.0 362.5 477.3 372.9 C480.9 380.1 483.8 382.7 489.6 384.0 C494.1 385.1 511.7 385.3 517.3 384.4 L521.1 383.7L517.0 381.9 C512.9 380.1 512.1 378.3 514.2 376.2 C516.1 374.3 519.4 374.8 527.7 378.4 C537.7 382.8 541.5 383.7 552.2 384.6 C558.2 385.1 561.0 384.9 561.0 384.2 C561.0 383.6 560.4 382.9 559.8 382.6 C559.1 382.3 561.2 382.2 564.5 382.3 L570.5 382.5L570.5 386.0 C570.5 389.0 570.0 389.7 567.0 391.2 C562.4 393.5 548.9 393.6 537.8 391.3 C531.0 390.0 529.1 389.9 526.6 391.0 C522.0 392.9 489.6 393.4 484.9 391.7 Z M286.3 381.6 C295.2 378.4 301.8 371.5 304.7 362.3 C306.7 355.9 306.6 344.0 304.6 336.0 C296.9 305.4 248.6 244.8 207.5 214.0 C181.5 194.6 163.5 195.2 147.9 216.2 C140.6 226.0 104.0 287.5 101.5 294.2 C100.8 295.9 102.0 296.0 118.0 296.0 L135.1 296.0L147.1 286.9 C153.6 281.9 161.0 275.4 163.5 272.6 C169.5 265.5 173.4 256.9 173.5 250.4 C173.6 242.7 177.2 239.5 180.4 244.2 C181.3 245.4 182.0 248.3 182.0 250.6 C182.0 253.0 184.6 262.5 188.4 273.6 C211.3 341.4 232.0 371.5 262.0 381.1 C268.6 383.2 280.9 383.5 286.3 381.6 Z M417.8 377.6 C431.8 375.9 436.0 375.1 436.0 374.2 C436.0 373.9 434.3 370.2 432.3 366.1 C429.5 360.4 426.5 356.5 420.5 350.5 C412.0 342.0 405.8 337.9 393.9 332.7 C389.8 330.9 385.9 329.1 385.2 328.6 C383.3 327.5 383.9 324.1 388.9 307.6 C395.6 285.0 400.7 257.1 403.5 227.9 L404.1 221.3L394.8 222.5 C389.7 223.2 382.1 224.1 377.9 224.5 L370.3 225.1L369.7 239.8 C368.7 263.3 365.1 273.9 354.5 284.6 C345.2 294.1 335.3 298.2 313.1 302.0 C306.6 303.1 301.1 304.0 300.8 304.0 C300.5 304.0 302.7 308.8 305.7 314.8 C308.6 320.7 311.9 329.1 313.0 333.4 C316.5 347.4 315.2 362.5 309.6 372.5 C308.2 375.1 307.2 377.6 307.6 377.9 C310.0 380.3 397.0 380.1 417.8 377.6 Z M335.0 219.0 C378.9 216.5 415.3 211.8 459.0 203.0 C507.6 193.2 550.0 177.8 550.0 170.0 C550.0 166.4 534.6 162.5 514.0 161.0 C494.6 159.6 496.5 159.1 492.9 166.2 C484.3 183.2 465.8 193.1 448.3 190.1 C439.7 188.6 432.4 185.3 427.1 180.5 L422.9 176.7L421.3 179.1 C418.2 183.7 410.2 190.6 404.9 193.2 C396.6 197.2 388.4 198.5 379.8 197.1 C365.9 194.8 355.6 187.5 347.6 174.3 C347.2 173.8 316.8 180.2 302.1 183.9 C266.9 192.8 238.0 204.3 238.0 209.5 C238.0 217.2 285.1 221.7 335.0 219.0 Z M247.5 192.4 C278.1 178.5 342.2 163.7 403.0 156.6 C438.3 152.5 452.0 151.6 484.0 151.6 C515.7 151.5 528.7 152.5 542.3 156.0 C546.3 157.0 549.7 157.6 549.9 157.4 C550.7 156.7 547.0 145.0 543.1 136.1 C534.9 117.0 519.6 98.4 500.5 84.1 C486.4 73.5 473.7 66.5 452.1 57.3 C430.2 48.0 421.7 42.9 409.3 31.7 C405.4 28.1 400.4 24.6 398.3 23.9 C395.7 22.9 389.6 22.5 379.5 22.5 C362.5 22.6 352.2 24.6 339.5 30.4 C330.4 34.6 327.1 37.5 319.0 48.5 C307.4 64.2 297.7 75.0 280.1 91.8 C269.1 102.4 260.2 111.8 255.2 118.5 C242.6 135.3 234.5 153.7 231.9 171.1 C230.8 179.0 231.1 195.6 232.5 199.2 C233.1 200.8 233.5 200.7 236.4 198.5 C238.2 197.2 243.2 194.4 247.5 192.4 Z M400.5 185.8 C403.3 184.4 406.6 182.4 407.9 181.3 L410.2 179.4L403.8 179.8 C398.7 180.1 396.5 179.8 393.3 178.1 C389.3 176.1 385.0 171.4 385.0 169.0 C385.0 167.7 384.0 167.8 366.8 170.7 C361.4 171.6 357.0 172.7 357.0 173.1 C357.0 176.2 367.7 184.7 375.0 187.4 C381.8 189.9 394.0 189.1 400.5 185.8 Z M465.1 180.5 C467.5 179.6 471.3 177.7 473.5 176.2 L477.5 173.5L470.0 173.0 C461.2 172.3 456.7 169.8 454.3 164.3 L452.9 160.8L445.7 161.4 C429.3 162.9 429.2 162.9 428.1 166.3 C427.1 168.9 427.3 169.7 429.2 171.8 C431.9 174.7 438.8 178.8 443.8 180.6 C448.9 182.4 459.8 182.3 465.1 180.5 Z M567.8 106.9 C566.8 106.4 566.0 104.8 566.0 103.5 C566.0 102.2 566.8 100.7 567.8 100.2 C568.7 99.7 577.6 98.7 587.5 98.1 C597.4 97.4 606.6 96.7 608.0 96.5 C609.4 96.3 611.3 96.6 612.2 97.1 C614.3 98.3 614.6 102.3 612.6 103.9 C611.8 104.6 604.7 105.5 596.4 106.0 C588.2 106.5 578.8 107.2 575.5 107.5 C572.2 107.7 568.7 107.5 567.8 106.9 Z M549.0 75.2 C547.4 73.9 546.9 72.8 547.4 71.4 C548.3 68.5 590.2 39.0 593.4 39.0 C596.2 39.0 598.3 41.9 597.4 44.4 C596.9 45.8 559.0 72.8 553.3 75.8 C551.6 76.8 550.8 76.6 549.0 75.2 Z M521.7 52.8 C520.8 52.3 520.0 50.9 520.0 49.7 C520.1 48.5 524.2 39.2 529.3 29.0 C536.9 13.8 538.9 10.4 540.8 10.2 C543.5 9.8 546.0 11.6 546.0 13.9 C546.0 14.8 541.8 23.8 536.6 33.9 C527.2 52.4 525.3 54.9 521.7 52.8 Z" fill-rule="evenodd"/></svg><span id="toastT"></span></div>
+
+<script type="application/ld+json" id="ld"></script>
+<script>
+{
+/* ===== CONFIG CENTRAL: editar acá precios, fotos, textos y promos ===== */
+const CONFIG={
+ whatsapp:"5491173560686",
+ freeShipping:{amount:100000,zone:"AMBA"},
+ transferDiscount:.10,
+ hero:{on:"img/escena-bano.webp",off:null}, /* off: foto real con la luz apagada (mismo encuadre). Mientras falte, se aproxima con filtros. */
+ slot:{triesPerDay:3,winChance:.12,prize:"10% OFF",percent:10,code:"NITA10",demo:true},
+ checkout:{mercadoPago:false}, /* preparado: activar cuando exista integración real */
+ products:[
+  {id:"fiaca",n:"Lámpara Fiaca",cat:"lamparas",price:60000,badge:"Nuevo",isNew:true,order:2,amb:"#ff4f9a",line:"No hacer nada también es un plan.",imgOn:"img/fiaca.webp",imgOff:null,gallery:[],specs:{}},
+  {id:"amante",n:"Lámpara Amante Roja",cat:"lamparas",price:165000,was:180000,badge:"Oferta",order:1,amb:"#ff2a3a",line:"No todas las relaciones necesitan luz natural.",imgOn:"img/amante.webp",imgOff:null,gallery:[],specs:{}},
+  {id:"aura",n:"Lámpara Aura",cat:"lamparas",price:43500,was:54650,badge:"Oferta",order:3,amb:"#ffd9a0",line:"La única energía que podemos garantizarte es la eléctrica.",imgOn:"img/aura.webp",imgOff:null,gallery:[],specs:{}},
+  {id:"esc",n:"Lámpara Tecla Esc",cat:"lamparas",price:50000,badge:"Nuevo",isNew:true,order:4,amb:"#ffe0a8",line:"Una salida de emergencia para la realidad.",imgOn:"img/esc.webp",imgOff:null,gallery:[],specs:{}},
+  {id:"rigatoni",n:"Lámpara Rigatoni",cat:"lamparas",price:41000,order:5,amb:"#ff9a3c",line:"Al dente. Nunca discreta.",imgOn:"img/rigatoni.webp",imgOff:null,gallery:[],specs:{}},
+  {id:"ruido",n:"Lámpara Ruido",cat:"lamparas",price:50000,order:6,amb:"#ffd23c",line:"Hace ruido sin decir una palabra.",imgOn:"img/ruido.webp",imgOff:null,gallery:[],specs:{}},
+  {id:"ajo",n:"Lámpara Ajo",cat:"lamparas",price:34800,badge:"Nuevo",isNew:true,order:7,amb:"#f3d2ff",line:"Contra las malas energías y los interiores aburridos.",imgOn:"img/ajo.webp",imgOff:null,gallery:[],specs:{}}
+ ]
+};
+const P=CONFIG.products,WA=CONFIG.whatsapp;
+const fast=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ars=n=>"$"+n.toLocaleString("es-AR");
+const short=p=>p.n.replace("Lámpara ","");
+const byId=id=>P.find(p=>p.id===id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+const toastEl=$("#toast");let tt;const say=t=>{$("#toastT").textContent=t;toastEl.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("show"),2200)};
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const MASCOT_SVG=$(".fiaca-m").innerHTML;
+
+/* datos estructurados con los datos reales */
+$("#ld").textContent=JSON.stringify({"@context":"https://schema.org","@graph":P.map(p=>({"@type":"Product",name:p.n,image:p.imgOn,brand:{"@type":"Brand",name:"NITA"},offers:{"@type":"Offer",priceCurrency:"ARS",price:p.price}}))});
+
+/* carga retro: solo primera visita */
+{const boot=$("#boot");if(!store.get("nitaVisto",false)&&!fast){boot.hidden=false;const msgs=["Instalando buen gusto…","Desinstalando lo convencional…","Cargando objetos innecesariamente lindos…"];let p=0;const end=()=>{boot.classList.add("done");store.set("nitaVisto",true)};const t=setInterval(()=>{p+=12;$("#bootbar").style.width=Math.min(p,100)+"%";$("#bootmsg").textContent=msgs[Math.min(2,Math.floor(p/36))];if(p>=100){clearInterval(t);setTimeout(end,150)}},70);$("#bootskip").addEventListener("click",()=>{clearInterval(t);end()})}}
+
+/* ===== SISTEMA DE LUZ ===== */
+const root=document.documentElement;
+const paintLight=()=>{const on=root.dataset.light==="on";$("#sw").setAttribute("aria-pressed",String(on));$("#swl").textContent=on?"LIGHT ON":"LIGHT OFF";$("#heroLightT").textContent=on?"Apagá la luz.":"Prendé la luz.";$("#heroState").textContent=on?"Light on":"Light off";$('meta[name=theme-color]').content=on?"#FDF0D8":"#1B1416";$$(".fr").forEach(f=>f.classList.toggle("on",on||f.dataset.solo==="on"))};
+const setLight=(on,origin)=>{const go=()=>{root.dataset.light=on?"on":"off";store.set("nitaLuz",on?"on":"off");paintLight()};
+ if(document.startViewTransition&&!fast&&origin){const r=origin.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));const vt=document.startViewTransition(go);vt.ready.then(()=>{root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:1300,easing:"cubic-bezier(.2,.8,.2,1)",pseudoElement:"::view-transition-new(root)"})}).catch(()=>{})}else go();
+ say(on?["No era amor. Era buena iluminación.","Ahora sí se ve lo que importa.","La luz te queda bien."][Math.floor(Math.random()*3)]:["Hay cosas que se ven mejor a oscuras.","La oscuridad también tiene buen gusto.","Apagaste la luz, no tus ganas de comprar."][Math.floor(Math.random()*3)])};
+$("#sw").addEventListener("click",e=>setLight(root.dataset.light!=="on",e.currentTarget));
+$("#heroLight").addEventListener("click",e=>setLight(root.dataset.light!=="on",e.currentTarget));
+
+/* ===== MENÚS ===== */
+const dds=$$(".dd>button");
+dds.forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const o=b.getAttribute("aria-expanded")==="true";dds.forEach(x=>x.setAttribute("aria-expanded","false"));b.setAttribute("aria-expanded",String(!o))}));
+document.addEventListener("click",()=>dds.forEach(x=>x.setAttribute("aria-expanded","false")));
+const sheet=$("#sheet"),mb=$("#openMenu");
+const menu=v=>{sheet.classList.toggle("open",v);mb.setAttribute("aria-expanded",String(v));document.body.style.overflow=v?"hidden":"";(v?$("#closeMenu"):mb).focus()};
+mb.addEventListener("click",()=>menu(true));$("#closeMenu").addEventListener("click",()=>menu(false));
+sheet.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>menu(false)));
+
+/* ===== TIENDA ===== */
+let cat="todo",order="d",query="";let favs=store.get("nitaFavs",[]).filter(byId);
+const CATS=[["todo","Todo"],["lamparas","Lámparas"],["nuevo","Novedades"],["oferta","Ofertas"],["favs","Favoritos"],["perchas","Perchas"],["objetos","Objetos"]];
+const nL=P.filter(p=>p.cat==="lamparas").length;$("#cnt-l").textContent=nL;$("#cnt-l2").textContent=nL+" diseños";
+const chips=$("#chips");
+const drawChips=()=>{chips.innerHTML=CATS.map(([k,l])=>`<button class="chip" data-c="${k}" aria-pressed="${k===cat}">${l}${k==="favs"&&favs.length?` (${favs.length})`:""}</button>`).join("")};
+chips.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;drawChips();draw()}});
+$$("[data-cat]").forEach(a=>a.addEventListener("click",()=>{cat=a.dataset.cat;drawChips();draw();if(a.tagName==="BUTTON")$("#tienda").scrollIntoView({behavior:fast?"auto":"smooth"})}));
+$("#sort").addEventListener("change",e=>{order=e.target.value;draw()});
+$("#q").addEventListener("input",e=>{query=e.target.value.trim();draw()});
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const match=(p,q)=>!q||norm(`${p.n} ${p.line} ${p.badge||""} ${p.was?"oferta":""} ${p.isNew?"nuevo":""} ${({fiaca:"rosa",amante:"roja rojo pie lapicera",aura:"blanca",esc:"tecla teclado",rigatoni:"naranja pasta",ruido:"amarilla",ajo:"lila"})[p.id]||""}`).includes(norm(q));
+const HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>';
+const card=p=>`<article class="card rv"><div class="fr${root.dataset.light==="on"?" on":""}" style="--amb:${p.amb}" data-open="${p.id}" role="button" tabindex="0" aria-label="Ver ${esc(p.n)}">${p.badge?`<span class="tag">${p.badge}</span>`:""}<img src="${p.imgOn}" alt="${esc(p.n)}" loading="lazy" width="640" height="640"><button class="fav" data-fav="${p.id}" aria-pressed="${favs.includes(p.id)}" aria-label="${favs.includes(p.id)?"Quitar de":"Agregar a"} favoritos: ${esc(p.n)}">${HEART}</button><button class="lamp" data-solo="${p.id}" aria-label="Encender o apagar ${esc(p.n)}"><i></i>luz</button></div>
+ <div class="row"><h3>${esc(short(p))}</h3><div class="price">${p.was?`<s>AR${ars(p.was)}</s><span class="now">AR${ars(p.price)}</span>`:`AR${ars(p.price)}`}</div></div><p class="line">${esc(p.line)}</p>
+ <div class="acts"><button class="btn ghost" data-open="${p.id}">Ver</button><button class="btn" data-add="${p.id}">Agregar</button></div></article>`;
+const grid=$("#grid");
+const draw=()=>{if(cat==="perchas"||cat==="objetos"){grid.innerHTML=`<div class="empty"><span class="disp">${cat==="perchas"?"Animales domésticos. Literalmente.":"Objetos en camino."}</span><p class="mono">${cat==="perchas"?"La colección de perchas está por llegar. No muerden. Juzgan.":"Estamos terminando de fotografiarlos."}</p><a class="btn" href="${wa("Hola NITA. Quiero enterarme cuando lleguen las "+(cat==="perchas"?"perchas":"novedades de objetos")+".")}">Avisame por WhatsApp</a></div>`;return}
+ let L=P.filter(p=>match(p,query));if(cat==="lamparas")L=L.filter(p=>p.cat==="lamparas");if(cat==="nuevo")L=L.filter(p=>p.isNew);if(cat==="oferta")L=L.filter(p=>p.was);if(cat==="favs")L=L.filter(p=>favs.includes(p.id));
+ L.sort((a,b)=>order==="a"?a.price-b.price:order==="z"?b.price-a.price:a.order-b.order);
+ if(!L.length){grid.innerHTML=cat==="favs"&&!query?`<div class="empty"><span class="disp">Relaciones sin compromiso.</span><p class="mono">Todavía no guardaste favoritos. Tocá el corazón de cualquier lámpara.</p><button class="btn ghost" data-reset>Ver todo</button></div>`:`<div class="empty"><span class="disp">No todo necesita una explicación.</span><p class="mono">Pero esta búsqueda sí. Probá con otra palabra.</p><button class="btn ghost" data-reset>Ver todo</button></div>`;return}
+ grid.innerHTML=L.map(card).join("");watch()};
+grid.addEventListener("click",e=>{const r=e.target.closest("[data-reset]");if(r){cat="todo";query="";$("#q").value="";drawChips();draw();return}
+ const f=e.target.closest("[data-fav]");if(f){e.stopPropagation();toggleFav(f.dataset.fav);return}
+ const s=e.target.closest("[data-solo]");if(s){e.stopPropagation();const fr=s.closest(".fr");const on=!fr.classList.contains("on");fr.classList.toggle("on",on);fr.dataset.solo=on?"on":"off";return}
+ const a=e.target.closest("[data-add]");if(a){add(a.dataset.add);return}
+ const o=e.target.closest("[data-open]");if(o)openPD(o.dataset.open)});
+grid.addEventListener("keydown",e=>{const o=e.target.closest(".fr[data-open]");if(o&&e.target===o&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openPD(o.dataset.open)}});
+const toggleFav=id=>{favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];store.set("nitaFavs",favs);$("#favN").textContent=favs.length||"";say(favs.includes(id)?"Relaciones sin compromiso.":"Quitado de favoritos.");drawChips();draw();if($("#pdlg").open)openPD(id,true)};
+$("#favN").textContent=favs.length||"";
+$("#openFavs").addEventListener("click",()=>{cat="favs";drawChips();draw();$("#tienda").scrollIntoView({behavior:fast?"auto":"smooth"})});
+$$(".feat").forEach(b=>b.addEventListener("click",()=>openPD(b.dataset.open)));
+
+/* ===== FICHA DE PRODUCTO ===== */
+const pdlg=$("#pdlg"),pd=$("#pd");let lastF=null;
+const SPEC_LABELS={variantes:"Variantes",medidas:"Medidas",materiales:"Materiales",electrica:"Info eléctrica",cuidados:"Cuidados",fabricacion:"Fabricación",disponibilidad:"Disponibilidad"};
+const openPD=(id,keep)=>{const p=byId(id);if(!keep)lastF=document.activeElement;const imgs=[p.imgOn,...p.gallery];let qty=1;
+ const specs=Object.entries(p.specs).filter(([,v])=>v).map(([k,v])=>`<div><dt>${SPEC_LABELS[k]||esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+ const rel=P.filter(x=>x.id!==id).sort((a,b)=>Math.abs(a.price-p.price)-Math.abs(b.price-p.price)).slice(0,3);
+ const on=root.dataset.light==="on";
+ pd.innerHTML=`<div class="gal${on?" on":""}" style="--amb:${p.amb}"><div class="glow"></div><div class="main"><img id="pdImg" src="${imgs[0]}" alt="${esc(p.n)}"></div><button class="lamp lampbig" id="pdLamp" aria-pressed="${on}" aria-label="Encender o apagar la lámpara"><i></i><span>${on?"apagar":"encender"}</span></button>${imgs.length>1?`<div class="thumbs">${imgs.map((s,i)=>`<button aria-current="${!i}" data-src="${s}"><img src="${s}" alt=""></button>`).join("")}</div>`:""}</div>
+ <div class="body"><button class="x" id="pdX" aria-label="Cerrar">×</button>${p.badge?`<span class="tag" style="position:static;justify-self:start">${p.badge}</span>`:""}<span class="disp" id="pdTitle">${esc(short(p))}</span><p class="mono">${esc(p.line)}</p>
+ <div class="bigp">${p.was?`<s>AR${ars(p.was)}</s>`:""}AR${ars(p.price)}</div><p class="mono" style="font-size:13px">Por transferencia: AR${ars(Math.round(p.price*(1-CONFIG.transferDiscount)))}</p>
+ <div class="buy"><div class="qty"><button id="qm" aria-label="Menos">−</button><span id="qv">1</span><button id="qp" aria-label="Más">+</button></div><button class="btn" id="pdAdd">Agregar al carrito</button><button class="icon fav" id="pdFav" style="position:static;background:var(--line);color:var(--ink)" aria-pressed="${favs.includes(id)}" aria-label="Favorito">${HEART}</button></div>
+ <a class="btn ghost" href="${wa("Hola NITA. Quiero consultar por la "+p.n+".")}">Consultar por WhatsApp</a>
+ <dl class="specs">${specs}<div><dt>Envío</dt><dd>BA: 24–48 hs hábiles. Resto del país: 3–5 días. Gratis en AMBA desde $100.000.</dd></div><div><dt>Retiro</dt><dd>Gratis en nuestro depósito de Pilar.</dd></div><div><dt>Pago</dt><dd>Tarjetas y plataformas digitales. 10% off por transferencia.</dd></div><div><dt>Cambios</dt><dd>Si llega con alguna falla, tenés 10 días para avisarnos.</dd></div><div><dt>Más datos</dt><dd>Medidas, materiales y uso: <a href="${wa("Hola NITA. ¿Me pasan medidas y materiales de la "+p.n+"?")}">preguntanos</a>.</dd></div></dl>
+ <div><p class="eyebrow" style="margin-bottom:10px">También te puede gustar</p><div class="rel">${rel.map(r=>`<button data-rel="${r.id}"><img src="${r.imgOn}" alt="">${esc(short(r))}<br>AR${ars(r.price)}</button>`).join("")}</div></div></div>`;
+ if(!pdlg.open)pdlg.showModal();pd.scrollTop=0;
+ $("#pdX").addEventListener("click",()=>pdlg.close());
+ $("#pdLamp").addEventListener("click",()=>{const g=pd.querySelector(".gal"),o=!g.classList.contains("on");g.classList.toggle("on",o);$("#pdLamp").setAttribute("aria-pressed",String(o));$("#pdLamp span").textContent=o?"apagar":"encender"});
+ $("#qm").addEventListener("click",()=>{qty=Math.max(1,qty-1);$("#qv").textContent=qty});$("#qp").addEventListener("click",()=>{qty=Math.min(20,qty+1);$("#qv").textContent=qty});
+ $("#pdAdd").addEventListener("click",()=>{add(id,qty);pdlg.close()});
+ $("#pdFav").addEventListener("click",()=>toggleFav(id));
+ pd.querySelectorAll("[data-rel]").forEach(b=>b.addEventListener("click",()=>openPD(b.dataset.rel,true)));
+ pd.querySelector(".thumbs")?.addEventListener("click",e=>{const b=e.target.closest("[data-src]");if(b){$("#pdImg").src=b.dataset.src;pd.querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-current",String(x===b)))}});
+ if(!keep)$("#pdX").focus()};
+pdlg.addEventListener("close",()=>lastF&&lastF.focus());
+pdlg.addEventListener("click",e=>{if(e.target===pdlg)pdlg.close()});
+
+/* ===== BÚSQUEDA ===== */
+const sdlg=$("#sdlg"),sq=$("#sq");
+const drawS=()=>{const L=P.filter(p=>match(p,sq.value.trim()));$("#sres").innerHTML=L.length?L.map(p=>`<li><button data-open="${p.id}"><img src="${p.imgOn}" alt=""><span>${esc(p.n)}</span><b>AR${ars(p.price)}</b></button></li>`).join(""):`<li class="mono" style="padding:12px">Sin resultados. Probá "roja", "oferta" o "nuevo".</li>`};
+$("#openSearch").addEventListener("click",()=>{sdlg.showModal();sq.value="";drawS();sq.focus()});
+$("#closeSearch").addEventListener("click",()=>sdlg.close());sq.addEventListener("input",drawS);
+$("#sres").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b){sdlg.close();openPD(b.dataset.open)}});
+sdlg.addEventListener("click",e=>{if(e.target===sdlg)sdlg.close()});
+
+/* ===== CARRITO ===== */
+let cart=store.get("nitaCart",{});Object.keys(cart).forEach(k=>{if(!byId(k))delete cart[k]});let coupon=store.get("nitaCupon","");
+const drawer=$("#drawer"),scrim=$("#scrim");
+const openCart=v=>{drawer.classList.toggle("open",v);scrim.classList.toggle("open",v);drawer.setAttribute("aria-hidden",String(!v));if(v)$("#closeCart").focus()};
+const totals=()=>{const items=Object.entries(cart).map(([id,q])=>({p:byId(id),q}));return {items,t:items.reduce((s,x)=>s+x.p.price*x.q,0),n:items.reduce((s,x)=>s+x.q,0)}};
+const drawCart=()=>{const {items,t,n}=totals();$("#cartN").textContent=n||"";$("#mbar").classList.toggle("show",n>0&&innerWidth<720);$("#mbt").textContent=`${n} · AR${ars(t)}`;
+ if(!n){$("#cartBody").innerHTML=`<div class="emptyc">${MASCOT_SVG}<p class="disp" style="font-size:32px">Tanto buen gusto y tan pocas decisiones.</p><a class="btn ghost" href="#tienda" id="goShop">Ir a la tienda</a></div>`;$("#cartFoot").innerHTML="";$("#goShop").addEventListener("click",()=>openCart(false));return}
+ $("#cartBody").innerHTML=items.map(({p,q})=>`<div class="li"><img src="${p.imgOn}" alt=""><div><b>${esc(short(p))}</b><br><span class="mono" style="font-size:12px">AR${ars(p.price)}</span><div><span class="qty"><button data-d="-1" data-id="${p.id}" aria-label="Quitar uno">−</button><span>${q}</span><button data-d="1" data-id="${p.id}" aria-label="Sumar uno">+</button></span><button class="rm" data-rm="${p.id}">Eliminar</button></div></div><b style="white-space:nowrap">AR${ars(p.price*q)}</b></div>`).join("");
+ const falta=CONFIG.freeShipping.amount-t;
+ $("#cartFoot").innerHTML=`<p>${falta>0?`Te faltan <b>AR${ars(falta)}</b> para el envío gratis en AMBA.`:"Envío gratis en AMBA. Al menos el envío no te va a costar nada."}</p><div class="meter"><i style="width:${Math.min(100,t/CONFIG.freeShipping.amount*100)}%"></i></div>
+ <div style="display:flex;justify-content:space-between"><span>Subtotal</span><span>AR${ars(t)}</span></div>
+ <div style="display:flex;justify-content:space-between"><span>Envío</span><span>${falta>0?"A coordinar":"Gratis en AMBA"}</span></div>
+ <label><span>Cupón (lo valida NITA al confirmar)</span><input class="field" id="cupon" value="${esc(coupon)}" placeholder="Ej.: NITA10" autocomplete="off" style="width:100%;margin-top:6px"></label>
+ <div class="tot"><span>Total</span><span>AR${ars(t)}</span></div><p>Por transferencia: <b>AR${ars(Math.round(t*(1-CONFIG.transferDiscount)))}</b> (10% off)</p>
+ <a class="btn" id="checkout" href="#">Confirmar pedido por WhatsApp</a><p style="font-size:11px;color:var(--muted)">Estamos a un mensaje de mejorar tu casa. El pago se coordina por WhatsApp.</p>`;
+ $("#cupon").addEventListener("input",e=>{coupon=e.target.value.trim().toUpperCase().slice(0,20);store.set("nitaCupon",coupon);setCo()});setCo()};
+const setCo=()=>{const c=$("#checkout");if(!c)return;const {items,t}=totals();c.href=wa("Hola NITA. Quiero comprar:\n"+items.map(({p,q})=>`${q} x ${p.n} (AR${ars(p.price*q)})`).join("\n")+`\nSubtotal: AR${ars(t)}`+(coupon?`\nCupón a validar: ${coupon}`:""))};
+$("#cartBody").addEventListener("click",e=>{const d=e.target.closest("[data-d]");const r=e.target.closest("[data-rm]");if(d){const id=d.dataset.id;cart[id]+=+d.dataset.d;if(cart[id]<=0){delete cart[id];say("No era para vos.")}}else if(r){delete cart[r.dataset.rm];say("No era para vos.")}else return;store.set("nitaCart",cart);drawCart()});
+const add=(id,q=1)=>{cart[id]=(cart[id]||0)+q;store.set("nitaCart",cart);drawCart();say(["El principio de una obsesión.","Objeto emocionalmente indispensable.","No estaba en tus planes. Ahora sí."][Math.floor(Math.random()*3)]);if(!fast)$("#openCart").animate([{transform:"scale(1)"},{transform:"scale(1.25)"},{transform:"scale(1)"}],{duration:400})};
+$("#openCart").addEventListener("click",()=>openCart(true));$("#mbOpen").addEventListener("click",()=>openCart(true));$("#closeCart").addEventListener("click",()=>openCart(false));scrim.addEventListener("click",()=>openCart(false));
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(drawer.classList.contains("open"))openCart(false);if(sheet.classList.contains("open"))menu(false)}});
+addEventListener("resize",()=>{const {n}=totals();$("#mbar").classList.toggle("show",n>0&&innerWidth<720)});
+
+/* ===== REVELADO ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+const watch=()=>$$(".rv:not(.in)").forEach(el=>io.observe(el));
+
+/* ===== HISTORIAS (1080×1920) ===== */
+const loadImg=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});let storyText="";
+const makeStory=async({kicker,title,sub,body,img})=>{try{await document.fonts.ready}catch(_){}const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d");
+ x.fillStyle="#650D25";x.fillRect(0,0,1080,1920);const g=x.createRadialGradient(540,800,50,540,800,900);g.addColorStop(0,"rgba(245,179,221,.35)");g.addColorStop(1,"rgba(245,179,221,0)");x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.textAlign="center";x.fillStyle="#F5B3DD";x.font="500 32px 'Roboto Mono'";x.fillText(kicker.toUpperCase(),540,170);
+ const im=await loadImg(img);if(im){const W=760,H=1010,X=160,Y=230;x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();const s=Math.max(W/im.width,H/im.height);x.drawImage(im,X+(W-im.width*s)/2,Y+(H-im.height*s)/2,im.width*s,im.height*s);x.restore();x.strokeStyle="#F5B3DD";x.lineWidth=4;x.strokeRect(160,230,760,1010)}
+ x.fillStyle="#FDF0D8";x.font="104px Chinchilla, 'Londrina Solid', cursive";x.fillText(title,540,1390);x.fillStyle="#F5B3DD";x.font="500 40px 'Roboto Mono'";x.fillText(sub,540,1460);
+ x.fillStyle="#FDF0D8";x.font="34px 'Roboto Mono'";let line="",y=1550;for(const w of body.split(" ")){const t=line?line+" "+w:w;if(x.measureText(t).width>880){x.fillText(line,540,y);line=w;y+=48}else line=t}x.fillText(line,540,y);
+ x.font="700 40px 'Delius Unicase', cursive";x.fillText("@nitaestudio · NITA. Ni tan caro.",540,1830);
+ try{$("#storyImg").src=c.toDataURL("image/png")}catch(_){say("No se pudo armar la tarjeta en este navegador.");return}storyText=`${title}. ${sub}. ${body} @nitaestudio`;$("#stdlg").showModal()};
+$("#closeStory").addEventListener("click",()=>$("#stdlg").close());
+$("#copyStory").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(storyText);e.target.textContent="Copiado."}catch(_){e.target.textContent="No se pudo copiar"}});
+
+/* ===== NITA MATCH ===== */
+const QZ=[["¿Cuál es tu relación con los planes de último momento?",[["Los cancelo con una excusa impecable","esc"],["Digo que sí y llego con dos amigos más","ruido"],["Solo si hay velas y alguien interesante","amante"],["Ya estoy en pijama. No insistas.","fiaca"]]],["¿Qué sería una red flag imperdonable en una casa?",[["La luz del techo prendida a las once de la noche","amante"],["Un living sin una sola conversación pendiente","ruido"],["Una heladera sin nada para compartir","rigatoni"],["Energía rara desde la puerta","ajo"]]],["Alguien te dice que menos es más. ¿Qué hacés?",[["Sonrío y compro dos","ruido"],["Le explico, con paciencia, por qué no","aura"],["Le cocino algo para que se le pase","rigatoni"],["Me retiro sin saludar","esc"]]],["¿Qué tipo de persona sos después de las diez de la noche?",[["Intensa y con mala señal en el celular","amante"],["Horizontal","fiaca"],["La que lee la carta astral de todos","aura"],["La que cuida que no entre nadie raro","ajo"]]]];
+const RES={fiaca:["Tu mayor talento es convertir una cancelación de planes en una noche espectacular. No sos antisocial. Sos selectivamente disponible.","Elegiste el sillón en todas sus formas."],amante:["Tenés una relación complicada con las decisiones sensatas. La intensidad es tu lenguaje del amor, y la luz roja, tu coartada.","Tus respuestas tienen poca luz y mucha intención."],aura:["No sabemos si es intuición, ansiedad o Mercurio retrógrado. Pero siempre encontrás una explicación cósmica.","Explicaste todo con energía. Literalmente."],rigatoni:["Tu lenguaje del amor tiene carbohidratos. Una cena para dos termina, inevitablemente, siendo para doce.","Resolviste casi todo cocinando."],esc:["Tu habilidad más desarrollada es desaparecer elegantemente. No necesitás dar explicaciones. Necesitás una salida.","Siempre elegiste la puerta."],ajo:["Detectás malas energías antes de que entren por la puerta. Tu intuición tiene antecedentes impecables.","Cuidaste la entrada en cada respuesta."],ruido:["No naciste para pasar desapercibido. Incluso cuando no decís nada, alguien termina hablando de vos.","Sumaste gente, ruido y una compra de más."]};
+const quiz=$("#quiz");let qi=0,score={};
+const qDraw=()=>{const pct=Math.round(qi/QZ.length*100);const pr=`<div class="prog"><span>${Math.min(qi+1,QZ.length)}/${QZ.length}</span><div class="bar"><i style="width:${qi>=QZ.length?100:pct}%"></i></div></div>`;
+ if(qi<QZ.length){const [q,o]=QZ[qi];quiz.innerHTML=`${pr}<p class="q">${q}</p><div class="opts">${o.map(([l,v])=>`<button data-v="${v}">${l}</button>`).join("")}</div>`;return}
+ const win=Object.entries(score).sort((a,b)=>b[1]-a[1])[0][0],p=byId(win),[d,why]=RES[win];
+ $("#fiacaSay").textContent="Sospechosamente acertado, ¿no?";
+ quiz.innerHTML=`${pr}<div class="res"><img src="${p.imgOn}" alt="${esc(p.n)}"><div style="display:grid;gap:8px"><p class="eyebrow" style="margin:0;color:var(--rojo)">Tu match</p><span class="disp" style="font-size:clamp(34px,4vw,48px);color:#C8161D">${esc(short(p))}</span><p style="font-size:15px">${d}</p><p class="why">Por qué: ${why}</p><div class="row"><button class="btn sm" data-open="${win}">Ver la lámpara</button><button class="btn sm ghost" id="qShare">Compartir</button><button class="btn sm ghost" id="qAgain">De nuevo</button></div></div></div>`;
+ $("#qShare").addEventListener("click",()=>makeStory({kicker:"NITA Match",title:"Soy "+short(p),sub:"¿Y vos qué lámpara sos?",body:d,img:p.imgOn}))};
+quiz.addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){score[b.dataset.v]=(score[b.dataset.v]||0)+1;qi++;qDraw();return}const o=e.target.closest("[data-open]");if(o){openPD(o.dataset.open);return}if(e.target.id==="qAgain"){qi=0;score={};$("#fiacaSay").textContent="Respondé sin pensar. Pensar está sobrevalorado.";qDraw()}});
+qDraw();
+
+/* ===== PLAYGROUND: pestañas ===== */
+const tabs=$$('[role=tab]');
+const selTab=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute("aria-selected",String(on));x.tabIndex=on?0:-1;document.getElementById(x.getAttribute("aria-controls")).hidden=!on});t.focus()};
+tabs.forEach((t,i)=>{t.addEventListener("click",()=>selTab(t));t.addEventListener("keydown",e=>{if(e.key==="ArrowRight")selTab(tabs[(i+1)%tabs.length]);if(e.key==="ArrowLeft")selTab(tabs[(i-1+tabs.length)%tabs.length])})});
+
+/* ===== TRAGAMONEDAS ===== */
+const SYM=P.map(p=>p.id),REP=12;
+const reelsEl=$("#reels");
+const reels=[0,1,2].map(()=>{const r=document.createElement("div");r.className="reel";const st=document.createElement("div");st.className="rstrip";const ord=[...SYM].sort(()=>Math.random()-.5);st.innerHTML=Array.from({length:REP},()=>ord.map(id=>`<div><img src="${byId(id).imgOn}" alt="" loading="lazy"></div>`).join("")).join("");r.appendChild(st);reelsEl.appendChild(r);return {r,st,ord,pos:0}});
+{const b=$("#bulbs"),nx=8,ny=5,pts=[];for(let i=0;i<nx;i++)pts.push([i/(nx-1),0]);for(let i=1;i<ny;i++)pts.push([1,i/(ny-1)]);for(let i=nx-2;i>=0;i--)pts.push([i/(nx-1),1]);for(let i=ny-2;i>0;i--)pts.push([0,i/(ny-1)]);b.innerHTML=pts.map(([x,y])=>`<i style="left:${x*100}%;top:${y*100}%"></i>`).join("")}
+const bl=$$("#bulbs i");let ch=0,cht;const lights=on=>{clearInterval(cht);if(!on||fast){bl.forEach((b,i)=>b.classList.toggle("on",i%2===0));return}cht=setInterval(()=>{ch++;bl.forEach((b,i)=>b.classList.toggle("on",(i+ch)%3===0))},90)};lights(false);
+const today=new Date().toLocaleDateString("es-AR");const tKey="nitaIntentos-"+today;
+let tries=store.get(tKey,CONFIG.slot.triesPerDay);
+const spinB=$("#spin"),screen=$("#screen"),ticket=$("#ticket");
+const showT=()=>{$("#tries").textContent=`intentos: ${tries}`;$("#triesL").textContent=`${tries} de ${CONFIG.slot.triesPerDay}`;spinB.disabled=tries<=0||spinning};
+let spinning=false;showT();
+const H=()=>reels[0].st.firstElementChild.offsetHeight;
+const roR=new ResizeObserver(()=>{if(spinning)return;reels.forEach(x=>{x.st.style.transition="none";x.st.style.transform=`translateY(${-x.pos*H()}px)`})});roR.observe(reelsEl);
+let ac;const tone=(f,d,type="triangle",v=.04)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(_){}};
+const R=()=>SYM[Math.floor(Math.random()*SYM.length)];
+const showTicket=html=>{ticket.innerHTML=html;ticket.classList.remove("out");void ticket.offsetWidth;requestAnimationFrame(()=>ticket.classList.add("out"))};
+const LOSE=["Casi. Pero casi no cuenta.","El universo está complicado hoy.","El buen gusto lo tenés igual.","Otra vez. No seas dramática."];
+const spin=()=>{if(spinning||tries<=0)return;spinning=true;tries--;store.set(tKey,tries);showT();ticket.classList.remove("out");reels.forEach(x=>x.r.classList.remove("win"));
+ $("#lever").classList.add("pull");setTimeout(()=>$("#lever").classList.remove("pull"),450);lights(true);screen.textContent="…";tone(200,.12,"sawtooth",.03);
+ const win=Math.random()<CONFIG.slot.winChance;let res;if(win){const s=R();res=[s,s,s]}else{do{res=[R(),R(),R()]}while(res[0]===res[1]&&res[1]===res[2])}
+ const h=H();reels.forEach((x,i)=>{const idx=x.ord.indexOf(res[i]);const target=(REP-3-(2-i))*SYM.length+idx;x.st.style.transition="none";x.st.style.transform=`translateY(${-(x.pos%SYM.length)*h}px)`;void x.st.offsetHeight;const d=fast?0:1300+i*450;x.st.style.transition=`transform ${d}ms cubic-bezier(.15,.75,.2,1)`;x.st.style.transform=`translateY(${-target*h}px)`;x.pos=target;setTimeout(()=>tone(500+i*120,.1),d)});
+ setTimeout(()=>{spinning=false;lights(false);showT();
+  if(win){reels.forEach(x=>x.r.classList.add("win"));screen.textContent="El destino tiene buen gusto.";[660,880,1100].forEach((f,i)=>setTimeout(()=>tone(f,.18),i*120));
+   const code=CONFIG.slot.code;showTicket(`<div class="tk"><small>Lucky ticket</small><p>Qué suerte la tuya.</p><span class="disp">${CONFIG.slot.percent}<span style="font-family:'Londrina Solid',sans-serif">%</span> OFF</span><p>El destino tiene buen gusto.</p><div class="code">${code}</div><p style="font-size:11px">Se valida al confirmar tu pedido por WhatsApp.</p><div class="acts"><button class="btn" id="tkCopy">Copiar código</button><a class="btn ghost" href="#tienda" id="tkShop">Ir a la tienda</a></div><small>NITA. Ni tan caro.</small></div>`);
+   coupon=code;store.set("nitaCupon",coupon);drawCart();
+   $("#tkCopy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(code);e.target.textContent="Copiado."}catch(_){e.target.textContent=code}});
+  }else if(tries>0){screen.textContent=LOSE[Math.floor(Math.random()*LOSE.length)]}
+  else{screen.textContent="Hasta acá llegó el azar.";showTicket(`<div class="tk bad"><small>Unlucky ticket</small><span class="disp">Upsss…</span><p>Hoy no era tu día.<br>El buen gusto lo tenés igual.</p><p><b>Volvé mañana.</b></p><small>NITA. Ni tan caro.</small></div>`)}
+ },fast?40:2400)};
+spinB.addEventListener("click",spin);$("#lever").addEventListener("click",spin);
+if(tries<=0){screen.textContent="Hasta acá llegó el azar.";showTicket(`<div class="tk bad"><small>Unlucky ticket</small><span class="disp">Upsss…</span><p>Hoy no era tu día.<br>El buen gusto lo tenés igual.</p><p><b>Volvé mañana.</b></p><small>NITA. Ni tan caro.</small></div>`)}
+
+/* ===== TAROT ===== */
+const SIGNS=[["♈","Aries","Empezás todo con una intensidad admirable. Terminarlo es otra conversación."],["♉","Tauro","Tu idea de aventura es un sillón nuevo. No vamos a juzgarte."],["♊","Géminis","Tus dos personalidades quieren lámparas distintas. Ambas tienen razón."],["♋","Cáncer","Tu casa es tu refugio. Merece algo mejor que la luz del techo."],["♌","Leo","Naciste para ser el centro de atención. Por lo menos, que esté bien iluminado."],["♍","Virgo","Ordenaste todo por color. Le falta algo que no combine."],["♎","Libra","No sabés qué elegir. Por eso existe el tarot."],["♏","Escorpio","No confundas intensidad emocional con falta de luz."],["♐","Sagitario","Querés viajar. Por ahora, el destino es tu mesa de luz."],["♑","Capricornio","Trabajás demasiado. El universo sugiere luz cálida y desconexión."],["♒","Acuario","Lo raro no es un defecto. Es tu estilo de decoración."],["♓","Piscis","Vivís en una nube. Que por lo menos tenga buena iluminación."]];
+const ARC={fiaca:["XIX","El Descanso","Productividad emocionalmente indisponible."],amante:["VI","La Pasión","No era amor. Era buena iluminación."],aura:["XVII","La Energía","Mercurio está retrógrado. Tu gusto no tiene por qué estarlo."],rigatoni:["X","La Abundancia","Hay una mesa larga en tu futuro. Y alguien va a repetir."],esc:["0","La Huida","El universo no te debe respuestas. Una salida elegante, quizás."],ajo:["XV","La Protección","Los astros recomiendan luz cálida y distancia emocional."],ruido:["XVI","El Caos","Tu futuro tiene buena iluminación y decisiones cuestionables."]};
+const signs=$("#signs"),deck=$("#deck"),reading=$("#reading");let sign=null;
+signs.innerHTML=SIGNS.map(([g,n],i)=>`<button data-i="${i}" aria-pressed="false"><b>${g}</b>${n}</button>`).join("");
+const tf=i=>`translateX(${(i-1)*(innerWidth<600?52:66)}%) rotate(${(i-1)*7}deg)`;
+const lay=()=>{const ids=[...SYM].sort(()=>Math.random()-.5).slice(0,3);deck.classList.remove("picked");deck.innerHTML=ids.map((id,i)=>{const a=ARC[id];return `<button class="tc" data-id="${id}" aria-label="Carta ${i+1}" style="--tf:${tf(i)};transform:${tf(i)}"><div class="in"><div class="bk"><svg viewBox="0 0 870 248"><use href="#nitaMono"/></svg></div><div class="fc"><div class="n">${a[0]}</div><div class="pic"><img src="${byId(id).imgOn}" alt=""></div><div class="t"><b>${a[1]}</b><small>${esc(short(byId(id)))}</small></div></div></div></button>`}).join("")};lay();
+signs.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;sign=+b.dataset.i;[...signs.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));lay();reading.innerHTML=`<p class="q">${SIGNS[sign][0]} ${SIGNS[sign][1]}</p><p>${SIGNS[sign][2]}</p><p>Ahora sacá una carta.</p>`});
+deck.addEventListener("click",e=>{const c=e.target.closest(".tc");if(!c||deck.classList.contains("picked"))return;if(sign===null){reading.innerHTML=`<p class="q">Primero elegí tu signo.</p><p>El destino no hace excepciones.</p>`;return}
+ deck.classList.add("picked");c.style.transform="translateX(0) scale(1.06)";c.style.zIndex=5;c.classList.add("flip");tone(880,.12);
+ const id=c.dataset.id,a=ARC[id],p=byId(id);
+ setTimeout(()=>{reading.innerHTML=`<p class="q">${SIGNS[sign][1]} · ${a[0]} ${a[1]}</p><p>${SIGNS[sign][2]} ${a[2]}</p><p>Tu lámpara de la semana: <b>${esc(p.n)}</b> · AR${ars(p.price)}</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn sm" data-open="${id}" style="--btn:#F5B3DD;--btnink:#1B1416">Ver la lámpara</button><button class="btn sm ghost" id="tShare" style="color:#FDF0D8;border-color:rgba(253,240,216,.35)">Compartir</button><button class="btn sm ghost" id="tAgain" style="color:#FDF0D8;border-color:rgba(253,240,216,.35)">Mezclar</button></div>`;
+  $("#tShare").addEventListener("click",()=>makeStory({kicker:`Tarot NITA · ${SIGNS[sign][1]}`,title:`${a[0]} ${a[1]}`,sub:short(p),body:`${SIGNS[sign][2]} ${a[2]}`,img:p.imgOn}))},fast?0:700)});
+reading.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){openPD(o.dataset.open);return}if(e.target.id==="tAgain"){lay();reading.innerHTML="<p>Sacá otra carta.</p>"}});
+
+/* ===== GALLETITA ===== */
+const FORT=[["No necesitás otra lámpara. Qué aburrido sería hacerle caso a eso.","ruido"],["Tu casa merece mejores decisiones que vos.","fiaca"],["Hoy es un buen día para comprar algo innecesariamente lindo.","aura"],["Mercurio no está retrógrado. Solo necesitás mejor iluminación.","aura"],["Tu ex tiene un living aburrido. Vos no.","amante"],["El orden está sobrevalorado. El buen gusto, no.","rigatoni"],["No todo lo que brilla es oro. A veces es diseño.","ruido"],["Tu psicóloga diría que lo pienses. Nosotros no somos tu psicóloga.","esc"],["El amor propio empieza por no prender la luz del techo.","amante"],["El problema no sos vos. Es la iluminación.","aura"],["Desconectá sin desenchufar.","esc"],["Las malas vibras no tocan el timbre. Entran igual.","ajo"],["Hoy no vas a resolver tu vida. Pero podés mejorar tu living.","fiaca"]];
+const cookie=$("#cookie"),slip=$("#slip"),again=$("#again");let lf=-1;
+cookie.addEventListener("click",()=>{if(cookie.classList.contains("open"))return;let i;do{i=Math.floor(Math.random()*FORT.length)}while(i===lf);lf=i;const [f,id]=FORT[i],p=byId(id);cookie.classList.add("open");tone(240,.08,"sawtooth",.03);slip.innerHTML=`${esc(f)}<small>Te lo recomienda el destino: <button class="btn sm ghost" data-open="${id}" style="min-height:32px;color:#1B1416;border-color:#c9ad9a">${esc(short(p))}</button></small>`;slip.classList.add("show");again.hidden=false});
+again.addEventListener("click",()=>{cookie.classList.remove("open");slip.classList.remove("show");again.hidden=true;cookie.focus()});
+slip.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o)openPD(o.dataset.open)});
+
+/* ===== KNOW HOW + LEGALES ===== */
+const F=[["¿Cómo comprar?","Elegí tus objetos, agregalos al carrito y confirmá el pedido por WhatsApp. Ahí coordinamos pago y entrega."],["¿Qué medios de pago aceptan?","Tarjetas y plataformas digitales. Pagando por transferencia tenés 10% de descuento."],["¿Cuánto tarda el envío?","En Buenos Aires, de 24 a 48 hs hábiles desde que se acredita el pago. En el resto del país, de 3 a 5 días."],["¿Cuándo es gratis el envío?","Desde $100.000, el envío dentro de AMBA es gratis."],["¿Puedo retirar mi pedido?","Sí, sin costo, en nuestro depósito de Pilar. Coordinamos día y horario por WhatsApp."],["¿Cuánto tarda la fabricación y cómo cuido mi lámpara?","Depende de cada pieza. Escribinos y te pasamos plazos, cuidados y datos de instalación de la que te guste."],["¿Puedo cambiar o devolver un producto?","Si el producto llega con alguna falla, tenés 10 días desde la entrega para avisarnos y lo resolvemos."],["¿Cómo los contacto?","WhatsApp +54 9 11 7356-0686, Instagram @nitaestudio o hola@nitancaro.com."]];
+$("#faq").innerHTML=F.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+const LEGAL={cambios:["Cambios y devoluciones","Si el producto llega con alguna falla, tenés 10 días desde la entrega para avisarnos y lo resolvemos. Escribinos con tu número de pedido y una foto.","Consultar por WhatsApp","Hola NITA. Quiero hacer una consulta por un cambio o devolución."],arrepentimiento:["Botón de arrepentimiento","Si compraste y te arrepentiste, podés pedir la revocación de tu compra. Escribinos con tu nombre y el detalle del pedido y te respondemos con los pasos.","Solicitar por WhatsApp","Hola NITA. Quiero ejercer el derecho de arrepentimiento de mi compra. Nombre: / Pedido:"],terminos:["Términos y privacidad","Estamos terminando de redactar nuestros términos y la política de privacidad. Mientras tanto, cualquier consulta sobre tus datos o tu compra la respondemos por WhatsApp o mail.","Escribir por WhatsApp","Hola NITA. Tengo una consulta sobre términos o privacidad."]};
+const ldlg=$("#ldlg");$$("[data-legal]").forEach(b=>b.addEventListener("click",()=>{const [t,txt,cta,msg]=LEGAL[b.dataset.legal];$("#lbox").innerHTML=`<button class="x" id="lX" aria-label="Cerrar">×</button><span class="disp" id="lTitle">${t}</span><p>${txt}</p><a class="btn" href="${wa(msg)}">${cta}</a><a href="mailto:hola@nitancaro.com" class="mono">hola@nitancaro.com</a>`;ldlg.showModal();$("#lX").addEventListener("click",()=>ldlg.close())}));
+ldlg.addEventListener("click",e=>{if(e.target===ldlg)ldlg.close()});
+
+/* ===== MESSENGER ===== */
+const log=$("#log"),txt=$("#txt"),send=$("#send"),topic=$("#topic"),msn=$("#msn"),emo=$("#emo");let buzzed=false;
+const line=(w,h)=>{log.insertAdjacentHTML("beforeend",`<p><b>${w}:</b> ${h}</p>`);log.scrollTop=log.scrollHeight};
+line("NITA","Hola. ¿Venís por una lámpara o por una crisis estética? Podemos ayudarte con una de las dos.");
+emo.innerHTML=["😊","😂","😍","😘","😎","🤭","🙄","🥹","💖","✨","🔥","💡","🍝","🧄","🍷","👀","💅","🫶"].map(e=>`<button data-e="${e}" aria-label="${e}">${e}</button>`).join("");
+$("#emoBtn").addEventListener("click",e=>{const v=emo.hidden;emo.hidden=!v;e.currentTarget.setAttribute("aria-expanded",String(v))});
+emo.addEventListener("click",e=>{const b=e.target.closest("[data-e]");if(!b)return;const s=txt.selectionStart??txt.value.length;txt.value=txt.value.slice(0,s)+b.dataset.e+txt.value.slice(txt.selectionEnd??s);txt.focus();upd()});
+$("#buzz").addEventListener("click",()=>{buzzed=true;[660,880,660].forEach((f,i)=>setTimeout(()=>tone(f,.1,"square",.04),i*120));if(!fast){msn.classList.remove("shake");void msn.offsetWidth;msn.classList.add("shake")}line("Vos","mandaste un zumbido.");line("NITA","Bueno, tampoco hacía falta tanta intensidad.");upd()});
+const build=()=>{const {items}=totals();const parts=["Hola NITA."];if(buzzed)parts.push("📳 Zumbido");if(topic.value)parts.push("Tema: "+topic.value);if(txt.value.trim())parts.push(txt.value.trim());if(items.length)parts.push("En mi carrito: "+items.map(({p,q})=>`${q} x ${p.n}`).join(", "));return parts.join("\n\n")};
+const upd=()=>{send.href=wa(build())};txt.addEventListener("input",upd);topic.addEventListener("change",upd);
+send.addEventListener("click",()=>{upd();if(txt.value.trim())line("Vos",esc(txt.value.trim()));line("NITA","Te abrimos WhatsApp con el mensaje listo. Nos vemos del otro lado de la pantalla.")});upd();
+
+/* arranque */
+paintLight();drawChips();draw();drawCart();watch();
+try{console.log("%cNITA. Ni tan caro.","font:700 18px sans-serif;color:#C8161D")}catch(_){}
+}
+</script>
+</body>
+</html>

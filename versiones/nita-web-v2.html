@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NITA objetos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Delius+Unicase:wght@700&family=DM+Sans:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: tienda con humor, Y2K, "life is too short to buy boring shit"
+   IDEA un escritorio de Windows 98 sobre un fondo rosa tornasolado: ventanitas que se arrastran, se cierran y te hablan
+   PICTURE fondo iridiscente a pantalla completa con pop-ups arrastrables encima
+   COLOUR crema #FDF0D8, rojo #C8161D, rosa #F5B3DD, lila/durazno/amarillo pastel en la cinta ondulada, gris Windows #C0C0C0
+   TYPE Delius Unicase (letra a mano, como la web actual) + DM Sans + VT323 para lo pixelado
+   LAYOUT cinta roja · cinta ondulada · nav · escritorio · tienda · know how · contacto en ventana · pie */
+:root{color-scheme:light;--crema:#FDF0D8;--rojo:#C8161D;--rosa:#F5B3DD;--ink:#1b1416;--gris:#C0C0C0;--osc:#808080}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--crema);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.hand{font-family:"Delius Unicase",cursive;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.band{padding-block:clamp(36px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.promo{background:var(--rojo);color:#fff;font-weight:800;font-size:14px;overflow:hidden;white-space:nowrap;padding:8px 0}
+.promo div,.wave div{display:inline-block;animation:run 30s linear infinite}
+.promo span{margin:0 48px}
+@keyframes run{to{transform:translateX(-50%)}}
+.wave{position:relative;background:linear-gradient(90deg,#f6a9dc,#d9b6f2,#f8c7b4,#fbe7a0,#f6a9dc);color:#fff;font-family:"Delius Unicase",cursive;font-size:clamp(20px,3vw,34px);white-space:nowrap;overflow:hidden;padding:10px 0 22px;text-shadow:0 1px 0 rgba(0,0,0,.08)}
+.wave div{animation-duration:40s}
+.wave span{margin:0 40px}
+.wave::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;background:var(--crema);-webkit-mask:radial-gradient(14px 10px at 50% 0,transparent 98%,#000) 0 0/28px 14px repeat-x;mask:radial-gradient(14px 10px at 50% 0,transparent 98%,#000) 0 0/28px 14px repeat-x}
+nav{position:sticky;top:0;z-index:40;background:var(--crema);display:flex;align-items:center;gap:clamp(12px,3vw,32px);flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid #0001}
+.logo{margin-right:auto;display:block;width:96px;height:36px}
+nav .links{display:flex;gap:clamp(12px,3vw,28px);flex-wrap:wrap;font-family:"Delius Unicase",cursive;font-size:15px}
+nav .links a{text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
+nav .links a:hover{border-color:var(--ink)}
+.cartbtn{position:relative;background:none;border:0;width:44px;height:44px;display:grid;place-items:center}
+.cartbtn b{position:absolute;top:2px;right:0;background:var(--rojo);color:#fff;border-radius:99px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.cartbtn b:empty{display:none}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border-radius:99px;background:var(--rosa);color:#fff;font-family:"Delius Unicase",cursive;font-size:14px;text-decoration:none;border:0;transition:transform .2s,background .2s}
+.pill:hover{transform:rotate(-2deg) scale(1.04);background:#ee8fcb}
+.pill.red{background:var(--rojo)}
+.pill.red:hover{background:#a51016}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+/* escritorio */
+.desk{position:relative;min-height:min(86svh,760px);overflow:hidden;background:#f3c6dd}
+.iri{position:absolute;inset:-30%;background:radial-gradient(40% 35% at 30% 40%,#ffd9a8 0,transparent 70%),radial-gradient(35% 40% at 70% 55%,#d7b4ff 0,transparent 70%),radial-gradient(30% 30% at 55% 25%,#fff3 0,transparent 70%),repeating-conic-gradient(from 10deg at 45% 55%,#f7a1cf 0 8deg,#ffc6e4 14deg,#f28bb8 22deg,#ffe0ef 30deg,#f7a1cf 38deg);animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.desk h1{position:absolute;left:max(5vw,16px);bottom:clamp(24px,5vw,56px);z-index:3;color:#fff;font-size:clamp(46px,8vw,112px);max-width:9ch;text-shadow:0 3px 0 var(--rojo)}
+.desk .cta{position:absolute;right:max(5vw,16px);bottom:clamp(24px,5vw,56px);z-index:3;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.win{position:absolute;z-index:5;background:var(--gris);border:2px solid;border-color:#fff var(--osc) var(--osc) #fff;box-shadow:1px 1px 0 #000;font-family:Tahoma,"MS Sans Serif",Arial,sans-serif;font-size:14px;color:#000;user-select:none;touch-action:none}
+.win.gone{display:none}
+.tb{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 3px 3px 8px;background:linear-gradient(90deg,#f7a8d0,#ffd2e8);cursor:grab;font-weight:700}
+.tb.blue{background:linear-gradient(90deg,#000080,#1084d0);color:#fff}
+.x{width:22px;height:20px;padding:0;background:var(--gris);border:2px solid;border-color:#fff var(--osc) var(--osc) #fff;font-weight:700;line-height:1;font-size:13px}
+.x:active,.ok:active{border-color:var(--osc) #fff #fff var(--osc)}
+.wb{padding:16px 18px;display:flex;gap:14px;align-items:center}
+.wb .px{font-family:VT323,monospace;font-size:clamp(24px,2.6vw,32px);line-height:1}
+.ok{min-width:90px;min-height:32px;background:var(--gris);border:2px solid;border-color:#fff var(--osc) var(--osc) #fff;outline:1px solid #000;font-family:inherit}
+.big .px{font-size:clamp(48px,7vw,92px);color:#fff}
+.big{background:#a8a8a8}
+.big .wb{background:#b9b9b9}
+.restore{position:absolute;left:max(5vw,16px);top:16px;z-index:4;background:#fff8;border:1px dashed #fff;border-radius:8px;padding:8px 12px;font-family:VT323,monospace;font-size:20px;color:#000}
+/* tienda */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head h2,.sec h2{font-size:clamp(32px,4.6vw,56px);color:var(--rojo)}
+.sort{font-size:16px;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;font-family:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.card{display:flex;flex-direction:column}
+.art{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--c)}
+.art svg{position:absolute;inset:10%;width:80%;height:80%;transition:transform .4s}
+.card:hover .art svg{transform:scale(1.07) rotate(-3deg)}
+.badge{position:absolute;left:10px;top:10px;z-index:2;background:var(--gris);border:2px solid;border-color:#fff var(--osc) var(--osc) #fff;font-family:VT323,monospace;font-size:18px;padding:0 8px;color:#000}
+.card h3{font-family:"DM Sans",sans-serif;font-weight:800;font-size:18px;text-transform:uppercase;margin-top:14px}
+.price{display:flex;gap:10px;align-items:baseline;white-space:nowrap;margin:2px 0 12px}
+.price s{opacity:.55}
+.price b{color:var(--rojo)}
+.card .pill{align-self:flex-start}
+/* know how */
+.sec .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,64px);align-items:start}
+.faq{display:grid;gap:12px}
+.faq details{background:#fff;border-radius:16px;border:1.5px solid #0002}
+.faq summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:800;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+.faq summary::after{content:"+";font-family:VT323,monospace;font-size:28px;line-height:.8;color:var(--rojo)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0;padding:0 20px 18px;max-width:62ch}
+.sec .side p{font-size:18px;max-width:30ch}
+/* contacto */
+.contact{background:linear-gradient(160deg,#f6a9dc,#d9b6f2 50%,#fbe7a0)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center}
+.contact h2{color:#fff;font-size:clamp(36px,5.4vw,68px);text-shadow:0 3px 0 var(--rojo)}
+.contact .lead{font-size:18px;max-width:34ch}
+.chan{display:grid;gap:8px;margin-top:22px;font-weight:600}
+.chan a{display:flex;justify-content:space-between;gap:12px;background:#fff8;border-radius:14px;padding:12px 16px;text-decoration:none;min-height:44px}
+.chan a span{white-space:nowrap}
+.msn{background:#fdf2f8;border:1px solid #d77bb0;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px #a0306a33;font-family:Tahoma,"DM Sans",sans-serif;color:#2a1020}
+.msn.shake{animation:buzz .5s linear 2}
+@keyframes buzz{10%,50%,90%{transform:translate(-6px,2px)}30%,70%{transform:translate(6px,-2px)}100%{transform:none}}
+.msn-tb{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:linear-gradient(#f9c7e3,#ee8fc4);font-weight:700;font-size:18px;color:#3a0d25}
+.msn-ctl{display:flex;gap:8px;font-style:normal}
+.msn-ctl i{font-style:normal;font-size:13px}
+.msn-who{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid #efc3dc}
+.av{width:68px;height:54px;flex:none;background:var(--crema);border:1px solid #e3b48f;border-radius:6px;display:grid;place-items:center;padding:8px}
+.av svg{width:100%}
+.av.big{width:100px;height:auto;flex-direction:column;gap:8px;padding:8px 8px 10px;align-self:start;background:#fff;border-color:#efc3dc}
+.av.big svg{background:var(--crema);padding:10px;border-radius:4px}
+.av.big b{font-size:13px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3cc23c;box-shadow:0 0 0 2px #fff}
+.msn-in{padding:12px 14px;display:grid;gap:12px}
+.tip{background:#fffbe0;border:1px solid #efe1a0;padding:8px 10px;font-size:14px}
+.msn-conv{display:flex;gap:12px}
+.log{flex:1;background:#fff;border:1px solid #efc3dc;height:220px;overflow-y:auto;padding:12px 14px;font-size:15px}
+.log p{margin:0 0 8px}
+.log .who{font-weight:700;color:#8a1450;margin:6px 0 2px}
+.log .buzz{color:#b0207a}
+.log .meme{display:block;width:160px;margin:4px 0 8px}
+.topic{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.topic select{flex:1;min-width:200px;font:16px "DM Sans",sans-serif;min-height:44px;padding:0 12px;border:1px solid #d77bb0;border-radius:6px;background:#fff;color:#2a1020}
+.compose{background:#fff;border:1px solid #efc3dc;border-radius:6px;overflow:hidden}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px;background:linear-gradient(#fde6f2,#f7cfe4)}
+.tool{min-height:44px;min-width:48px;padding:0 14px;border:1px solid #d77bb0;border-radius:4px;background:linear-gradient(#fff,#f6c8e1);font-size:16px;color:#2a1020}
+.tool:hover{background:linear-gradient(#fff,#f1b3d6)}
+.panel{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border-bottom:1px solid #efc3dc;background:#fff8fc}
+.panel[hidden]{display:none}
+.panel button{width:44px;height:44px;border:1px solid transparent;border-radius:6px;background:none;font-size:24px}
+.panel button:hover{border-color:#d77bb0;background:#fde6f2}
+.memes button{width:auto;height:auto;padding:4px}
+.memes svg,.log .meme{border-radius:6px}
+.memes svg{width:120px;display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px}
+.chips:empty{display:none}
+.chips span{display:inline-flex;align-items:center;gap:6px;background:#fde6f2;border-radius:99px;padding:4px 6px 4px 12px;font-size:14px;margin-top:8px}
+.chips button{border:0;background:#fff;border-radius:50%;width:28px;height:28px}
+.compose textarea{display:block;width:100%;border:0;border-bottom:1px solid #efc3dc;padding:12px;font:17px "DM Sans",sans-serif;resize:vertical;min-height:100px;color:#2a1020;background:#fff}
+.send{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;flex-wrap:wrap}
+.sendbtn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid #c45e98;border-radius:4px;background:linear-gradient(#fbd3ea,#f09bcb);font-weight:700;text-decoration:none;color:#5a1238}
+.sendbtn:hover{background:linear-gradient(#fde0f0,#ea86c0)}
+.msn-foot{padding:10px 14px;border-top:1px solid #efc3dc;background:#fbe3f0}
+@media(max-width:600px){.av.big{display:none}.log{height:200px}}
+.msgs{background:#fff;margin:8px;border:2px solid;border-color:var(--osc) #fff #fff var(--osc);height:360px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;font-family:"DM Sans",sans-serif;font-size:16px}
+.b{max-width:85%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;animation:pop .3s ease-out both}
+.b.n{background:var(--rosa);border-bottom-left-radius:4px;align-self:flex-start}
+.b.u{background:#e9e4ff;border-bottom-right-radius:4px;align-self:flex-end}
+.b.sum{align-self:stretch;max-width:100%;background:#fffbe8;border:1.5px dashed #c9a400}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.typing{align-self:flex-start;font-family:VT323,monospace;font-size:20px}
+.reply{display:flex;flex-wrap:wrap;gap:8px;padding:0 8px 10px}
+.reply form{display:flex;gap:8px;width:100%}
+.reply input,.reply textarea{flex:1;font:16px "DM Sans",sans-serif;padding:10px 12px;min-height:44px;border:2px solid;border-color:var(--osc) #fff #fff var(--osc);background:#fff;resize:none}
+.reply .ok{min-height:44px}
+.reply a.ok{display:inline-grid;place-items:center;text-decoration:none;padding:0 14px;color:#000}
+/* carrito */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(420px,100%);z-index:60;transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer .body{flex:1;overflow:auto;background:#fff;margin:8px;border:2px solid;border-color:var(--osc) #fff #fff var(--osc);padding:14px;font-family:"DM Sans",sans-serif}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #0001}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:32px;height:32px;background:var(--gris);border:2px solid;border-color:#fff var(--osc) var(--osc) #fff}
+.bar{height:16px;border:2px solid;border-color:var(--osc) #fff #fff var(--osc);background:#fff;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#000080 0 10px,transparent 10px 12px);transition:width .4s}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-top:12px}
+.drawer .foot{padding:0 8px 10px;display:grid;gap:8px}
+.scrim{position:fixed;inset:0;background:#0004;z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);z-index:70;transition:transform .3s;min-width:260px}
+.toast.show{transform:translate(-50%,0)}
+.wa{position:fixed;right:16px;bottom:16px;z-index:50;width:56px;height:56px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;box-shadow:0 0 0 6px #fff}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
+footer .hand{font-size:clamp(22px,3vw,30px);color:var(--rojo);max-width:20ch}
+.small{font-size:13px;opacity:.7}
+@media(max-width:860px){.sec .wrap,.contact .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){nav .links{order:3;width:100%;justify-content:space-between}nav .pill{display:none}.desk{min-height:600px}.desk .cta{left:16px;right:auto;bottom:16px}.desk h1{bottom:84px}.win[data-x=".08"]{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="promo" aria-label="Envíos gratis en AMBA a partir de $100.000"><div id="promo"></div></div>
+<div class="wave" aria-label="No seguimos tendencias. Las encendemos."><div id="wave"></div></div>
+
+<nav>
+  <a href="#inicio" aria-label="NITA, inicio"><svg class="logo" viewBox="0 0 120 44" fill="none" stroke="#C8161D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38V14a10 10 0 0 1 20 0v24"/><path d="M40 38L56 6"/><path d="M68 38h22M79 38V8"/><path d="M98 6l9 32 9-32"/></svg></a>
+  <div class="links"><a href="#inicio">inicio</a><a href="#tienda">tienda</a><a href="#know">k n o w &nbsp;h o w .</a><a href="#contacto">contacto</a></div>
+  <button class="cartbtn" id="cartbtn" aria-label="Abrir carrito"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1 13H6Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="cartn"></b></button>
+  <a class="pill" href="https://wa.me/5491173560686?text=No%20seas%20timido">whatsapp</a>
+</nav>
+
+<header class="desk" id="inicio">
+  <div class="iri" aria-hidden="true"></div>
+  <button class="restore" id="restore" hidden>↺ volver a abrir las ventanitas</button>
+  <div class="win big" data-x=".38" data-y=".52" style="width:min(560px,86vw)">
+    <div class="tb blue"><span>A friendly reminder</span><button class="x" aria-label="Cerrar">×</button></div>
+    <div class="wb"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff" stroke="#000080" stroke-width="2"/><text x="22" y="31" text-anchor="middle" font-family="Georgia" font-weight="700" font-size="26" fill="#000080">i</text></svg><span class="px">iluminajo</span></div>
+  </div>
+  <div class="win" data-x=".56" data-y=".2" style="width:min(330px,80vw)">
+    <div class="tb"><span>&nbsp;</span><button class="x" aria-label="Cerrar">×</button></div>
+    <div class="wb"><svg width="44" height="40" viewBox="0 0 44 40"><path d="M22 3 42 37H2Z" fill="#ffd400" stroke="#000" stroke-width="2" stroke-linejoin="round"/><path d="M22 14v11" stroke="#000" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="31" r="2.4"/></svg><span class="px">life is too short to buy boring shit</span></div>
+    <div style="text-align:center;padding:0 0 14px"><button class="ok">OK</button></div>
+  </div>
+  <div class="win" data-x=".08" data-y=".1" style="width:min(270px,70vw)">
+    <div class="tb"><span>nita.exe</span><button class="x" aria-label="Cerrar">×</button></div>
+    <div class="wb" style="flex-direction:column;align-items:flex-start;gap:8px"><span class="px" style="font-size:24px">Cargando onda...</span><div class="bar" style="width:100%;margin:0"><i id="load" style="width:0"></i></div><span style="font-size:13px">Arrastrame. Cerrame. Hacé lo que quieras.</span></div>
+  </div>
+  <h1>Prendé tu estilo.</h1>
+  <div class="cta"><a class="pill red" href="#tienda">ver la tienda</a><a class="pill" href="#contacto">hablemos</a></div>
+</header>
+
+<section class="band" id="tienda">
+  <div class="wrap">
+    <div class="head">
+      <h2>Objetos que te vuelan la cabeza</h2>
+      <label class="small">Ordenar por <select class="sort" id="sort"><option value="d">Por defecto</option><option value="a">Precio (de menor a mayor)</option><option value="z">Precio (de mayor a menor)</option><option value="n">Más reciente</option></select></label>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="small" style="margin-top:20px">Las ilustraciones ocupan el lugar de tus fotos de producto.</p>
+  </div>
+</section>
+
+<section class="band sec" id="know">
+  <div class="wrap">
+    <div class="side"><h2>k n o w &nbsp;h o w .</h2><p>Si estás acá es porque te aburre lo genérico y querés que tu espacio hable de vos.</p><a class="pill red" href="#contacto">tengo otra duda</a></div>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>Un hola puede cambiar tu living.</h2>
+      <p class="lead">Escribinos por el NITA Messenger: con emoticones, memes y zumbido incluidos. El mensaje te llega listo a WhatsApp y te respondemos al toque, sin contestadores automáticos de cotillón.</p>
+      <div class="chan">
+        <a href="https://wa.me/5491173560686?text=No%20seas%20timido">WhatsApp <span>+54 9 11 7356-0686</span></a>
+        <a href="https://www.instagram.com/nitaestudio">Instagram <span>@nitaestudio</span></a>
+        <a href="mailto:hola@nitancaro.com">Mail <span>hola@nitancaro.com</span></a>
+      </div>
+    </div>
+    <div class="msn" id="msn">
+      <div class="msn-tb"><span>NITA Messenger</span><span class="msn-ctl" aria-hidden="true"><i>_</i><i>□</i></span></div>
+      <div class="msn-who"><div class="av"><svg viewBox="0 0 120 44" fill="none" stroke="#C8161D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38V14a10 10 0 0 1 20 0v24"/><path d="M40 38L56 6"/><path d="M68 38h22M79 38V8"/><path d="M98 6l9 32 9-32"/></svg></div><div><b>NITA · Ni tan caro</b> <span class="dot" title="Conectada"></span><br><span class="small">En una relación complicada con el beige.</span></div></div>
+      <div class="msn-in">
+        <div class="tip">ⓘ Escribí tu consulta, sumale emoticones, memes o un zumbido, y seguimos por WhatsApp.</div>
+        <div class="msn-conv">
+          <div class="log" id="log" aria-live="polite"></div>
+          <div class="av big"><svg viewBox="0 0 120 44" fill="none" stroke="#C8161D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38V14a10 10 0 0 1 20 0v24"/><path d="M40 38L56 6"/><path d="M68 38h22M79 38V8"/><path d="M98 6l9 32 9-32"/></svg><b>NITA</b></div>
+        </div>
+        <label class="topic">¿De qué hablamos? <select id="topic"><option value="">Elegí un tema (opcional)</option><option>Quiero una lámpara de la tienda</option><option>Pedido a medida</option><option>Envíos y retiro en Pilar</option><option>Venta por mayor</option><option>Otra cosa</option></select></label>
+        <div class="compose">
+          <div class="tools">
+            <button class="tool" id="emoBtn" aria-expanded="false" aria-controls="emoPanel" title="Emoticones">😊</button>
+            <button class="tool" id="memeBtn" aria-expanded="false" aria-controls="memePanel" title="Memes">🖼 Memes</button>
+            <button class="tool" id="buzz">♫ Zumbido</button>
+            <span class="small" style="margin-left:auto">Tu mensaje</span>
+          </div>
+          <div class="panel" id="emoPanel" hidden></div>
+          <div class="panel memes" id="memePanel" hidden></div>
+          <div class="chips" id="att"></div>
+          <textarea id="txt" maxlength="2000" rows="4" placeholder="Hola NITA, ¿me ayudás a elegir?"></textarea>
+          <div class="send"><span class="small" id="cnt">0 / 2000</span><a class="sendbtn" id="send" href="#">Enviar por WhatsApp ↗</a></div>
+          <p class="small" style="margin:0;padding:0 12px 12px">Se abre WhatsApp con tu mensaje listo. Vos confirmás el envío.</p>
+        </div>
+      </div>
+      <div class="msn-foot small">Sin respuestas automáticas. Te respondemos por WhatsApp.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div><svg class="logo" style="width:140px;height:52px" viewBox="0 0 120 44" fill="none" stroke="#C8161D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38V14a10 10 0 0 1 20 0v24"/><path d="M40 38L56 6"/><path d="M68 38h22M79 38V8"/><path d="M98 6l9 32 9-32"/></svg><p class="hand">Prendé tu estilo. Diseños que no pasan desapercibidos.</p></div>
+  <div class="small">hola@nitancaro.com · Retiro gratis en nuestro depósito de Pilar</div>
+</footer>
+
+<a class="wa" href="https://wa.me/5491173560686?text=No%20seas%20timido" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg></a>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer win" id="drawer" aria-label="Carrito" style="position:fixed">
+  <div class="tb blue"><span>Tu carrito</span><button class="x" id="closeCart" aria-label="Cerrar carrito">×</button></div>
+  <div class="body" id="cartbody"></div>
+  <div class="foot"><a class="pill red" id="checkout" href="#">Terminar compra por WhatsApp</a></div>
+</aside>
+<div class="win toast" id="toast" role="status"><div class="tb"><span>nita.exe</span></div><div class="wb"><span class="px" style="font-size:22px" id="toastTxt">Agregado. Corta.</span></div></div>
+
+<script>
+{
+const WA="5491173560686";
+const P=[
+ {id:"fiaca",n:"Lámpara Fiaca",p:60000,b:"NUEVO",c:"#F5B3DD",o:7},
+ {id:"aura",n:"Lámpara Aura",p:43500,was:54650,b:"PUCHA QUE OFERTÓN",c:"#d9b6f2",o:2},
+ {id:"rigatoni",n:"Lámpara Rigatoni",p:41000,c:"#fbe7a0",o:3},
+ {id:"esc",n:"Lámpara Tecla Esc",p:50000,b:"NUEVO",c:"#c9e6f5",o:6},
+ {id:"ajo",n:"Lámpara Ajo",p:34800,b:"NUEVO",c:"#f8c7b4",o:5},
+ {id:"ruido",n:"Lámpara Ruido",p:50000,c:"#e5e5e5",o:4},
+ {id:"amante",n:"Lámpara Amante Roja",p:165000,was:180000,b:"PARA QUE ESCRIBAS TU PROPIA HISTORIA",c:"#f6a9a9",o:1}
+];
+const S="stroke='#1b1416' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'";
+const glow="<circle cx='100' cy='70' r='60' fill='#fff' opacity='.45'/>";
+const ART={
+ fiaca:`${glow}<path d='M80 22h40l32 70H48Z' fill='#fff' ${S}/><path d='M64 96c-18 12-18 52 6 62 22 8 52 6 62-10 10-18 2-46-10-52' fill='#F5B3DD' ${S}/><path d='M80 102h10M110 102h10' ${S}/><path d='M66 150l-30 14M134 150l30 14' ${S}/><path d='M30 160c-8 0-12 6-10 12h14Z' fill='#1b1416'/><path d='M170 160c8 0 12 6 10 12h-14Z' fill='#1b1416'/>`,
+ aura:`<circle cx='100' cy='88' r='58' fill='#fff' ${S}/><circle cx='100' cy='88' r='40' fill='#ffe3f3'/><circle cx='100' cy='88' r='22' fill='#fff7d1'/><path d='M64 168h72l-10-22H74Z' fill='#d9b6f2' ${S}/>`,
+ rigatoni:`${glow}<rect x='66' y='26' width='68' height='132' rx='12' fill='#ffd36b' ${S}/>${[42,58,74,90,106,122,138].map(y=>`<path d='M70 ${y}h60' stroke='#c9902a' stroke-width='4'/>`).join('')}<ellipse cx='100' cy='26' rx='34' ry='9' fill='#fff7d1' ${S}/>`,
+ esc:`${glow}<path d='M40 60h120l-12 80H52Z' fill='#f1f1f1' ${S}/><path d='M56 44h88l16 16H40Z' fill='#fff' ${S}/><text x='100' y='112' text-anchor='middle' font-family='DM Sans' font-weight='800' font-size='34' fill='#1b1416'>esc</text><path d='M70 160h60' ${S}/>`,
+ ajo:`${glow}<path d='M100 22c-6 14-10 20-26 34-26 20-28 64-6 86 18 18 46 18 64 0 22-22 20-66-6-86-16-14-20-20-26-34Z' fill='#fff8ee' ${S}/><path d='M100 60c-14 22-14 64 0 92M100 60c14 22 14 64 0 92M78 70c-14 22-12 58 4 78M122 70c14 22 12 58-4 78' stroke='#d8c3a8' stroke-width='4' fill='none'/><path d='M84 160l-6 10M100 162v12M116 160l6 10' ${S}/>`,
+ ruido:`${glow}<rect x='38' y='40' width='124' height='92' rx='14' fill='#fff' ${S}/>${Array.from({length:60},(_,i)=>`<rect x='${48+(i*37)%100}' y='${50+(i*53)%70}' width='6' height='6' fill='#1b1416' opacity='${(i%3+1)/4}'/>`).join('')}<path d='M80 132l-10 30M120 132l10 30M60 162h80' ${S}/>`,
+ amante:`<rect x='86' y='10' width='28' height='150' rx='14' fill='#C8161D' ${S}/><rect x='92' y='20' width='8' height='120' rx='4' fill='#ff8a8a'/><path d='M68 168h64' ${S}/><path d='M60 50l-20-8M140 50l20-8M60 100H36M140 100h24' stroke='#fff' stroke-width='5' stroke-linecap='round'/>`
+};
+const ars=n=>"$"+n.toLocaleString("es-AR");
+const grid=document.getElementById("grid");
+let order="d";
+const draw=()=>{const L=[...P];if(order==="a")L.sort((a,b)=>a.p-b.p);if(order==="z")L.sort((a,b)=>b.p-a.p);if(order==="n")L.sort((a,b)=>b.o-a.o);
+ grid.innerHTML=L.map(p=>`<article class="card"><div class="art" style="--c:${p.c}">${p.b?`<span class="badge">${p.b}</span>`:""}<svg viewBox="0 0 200 180" aria-hidden="true">${ART[p.id]}</svg></div><h3>${p.n}</h3><div class="price">${p.was?`<s>AR${ars(p.was)}</s><b>AR${ars(p.p)}</b>`:`<span>AR${ars(p.p)}</span>`}</div><button class="pill red" data-id="${p.id}">agregar al carrito</button></article>`).join("")};
+document.getElementById("sort").addEventListener("change",e=>{order=e.target.value;draw()});
+draw();
+
+const loop=(id,txt,n)=>{document.getElementById(id).innerHTML=txt.repeat(n)};
+loop("promo","<span>ENVÍOS GRATIS EN AMBA A PARTIR DE $100.000</span>",8);
+loop("wave","<span>No seguimos tendencias. Las encendemos.</span>",6);
+
+/* ventanitas arrastrables */
+const desk=document.getElementById("inicio"),restore=document.getElementById("restore");
+const wins=[...desk.querySelectorAll(".win")];
+let z=10;
+const place=()=>{const W=desk.clientWidth,H=desk.clientHeight;wins.forEach(w=>{if(w.dataset.moved)return;const x=Math.min(+w.dataset.x*W,W-w.offsetWidth-8),y=Math.min(+w.dataset.y*H,H-w.offsetHeight-140);w.style.left=Math.max(8,x)+"px";w.style.top=Math.max(8,y)+"px"})};
+const ro=new ResizeObserver(place);ro.observe(desk);
+wins.forEach(w=>{
+ const tb=w.querySelector(".tb");
+ tb.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;w.style.zIndex=++z;const sx=e.clientX-w.offsetLeft,sy=e.clientY-w.offsetTop;tb.setPointerCapture(e.pointerId);
+  const mv=ev=>{w.dataset.moved=1;w.style.left=Math.max(-w.offsetWidth+60,Math.min(desk.clientWidth-60,ev.clientX-sx))+"px";w.style.top=Math.max(0,Math.min(desk.clientHeight-40,ev.clientY-sy))+"px"};
+  const up=()=>{tb.removeEventListener("pointermove",mv);tb.removeEventListener("pointerup",up)};
+  tb.addEventListener("pointermove",mv);tb.addEventListener("pointerup",up)});
+ w.addEventListener("pointerdown",()=>w.style.zIndex=++z);
+ w.querySelectorAll(".x,.ok").forEach(b=>b.addEventListener("click",()=>{w.classList.add("gone");restore.hidden=!wins.every(v=>v.classList.contains("gone"))}))
+});
+restore.addEventListener("click",()=>{wins.forEach(w=>{w.classList.remove("gone");delete w.dataset.moved});restore.hidden=true;place()});
+let pct=0;const ld=document.getElementById("load");const tick=setInterval(()=>{pct=pct>=100?0:pct+4;ld.style.width=pct+"%"},180);
+
+/* FAQ con sus textos */
+const F=[
+ ["¿Cómo comprar aquí?","Elegís lo que te vuele la cabeza, lo mandás al carrito y seguís los pasos. Corta. No te duermas porque vuela todo."],
+ ["¿Cuánto tarda el envío?","Si estás en BA, te llega al toque (entre 24 y 48 hs hábiles después de que impacte el pago). Para el resto del país, bancanos de 3 a 5 días y tenés los productos en la puerta de tu casa."],
+ ["¿Cuándo es gratis el envío?","Si te armás un buen carrito y pasás los $100.000, el envío va por nuestra cuenta. Aprovechá a meter facha. Recordá que siempre podés retirar de manera gratuita por nuestro depósito en Pilar."],
+ ["¿Puedo devolver un producto?","Obvio, no te vamos a clavar. Si el producto tiene alguna falla, tenés 10 días desde que te llegó para avisarnos y lo resolvemos en un toque."],
+ ["¿Qué métodos de pago hay?","Tenemos todas las tarjetas y plataformas digitales. Pero escuchá esto: si transferís, te regalamos un 10% de descuento de una."],
+ ["¿Cómo contacto al servicio al cliente?","Mandanos un WhatsApp directo al +54 9 11 7356-0686. Respondemos al toque, sin vueltas ni contestadores automáticos de cotillón."]
+];
+document.getElementById("faq").innerHTML=F.map(([q,a],i)=>`<details${i?"":" open"}><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+/* carrito */
+const cart={};const FREE=100000;
+const drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim"),body=document.getElementById("cartbody"),cartn=document.getElementById("cartn"),checkout=document.getElementById("checkout");
+const open=v=>{drawer.classList.toggle("open",v);scrim.classList.toggle("open",v)};
+const cartText=()=>{const L=Object.entries(cart).map(([id,q])=>{const p=P.find(x=>x.id===id);return `${q} x ${p.n} (AR${ars(p.p*q)})`});const t=Object.entries(cart).reduce((s,[id,q])=>s+P.find(x=>x.id===id).p*q,0);return {L,t}};
+const drawCart=()=>{const {L,t}=cartText();const n=Object.values(cart).reduce((a,b)=>a+b,0);cartn.textContent=n||"";
+ if(!n){body.innerHTML=`<p class="px" style="font-family:VT323,monospace;font-size:26px">El carrito está vacío.</p><p>Life is too short. Andá a la tienda y elegí algo que te vuele la cabeza.</p>`;checkout.style.display="none";return}
+ checkout.style.display="";
+ const falta=FREE-t;
+ body.innerHTML=Object.entries(cart).map(([id,q])=>{const p=P.find(x=>x.id===id);return `<div class="line"><span><b>${p.n}</b><br><span class="small">AR${ars(p.p)} c/u</span></span><span class="qty"><button data-d="-1" data-id="${id}" aria-label="Quitar uno">−</button>${q}<button data-d="1" data-id="${id}" aria-label="Sumar uno">+</button></span><b style="white-space:nowrap">AR${ars(p.p*q)}</b></div>`}).join("")+
+ `<p style="margin:16px 0 0">${falta>0?`Te faltan <b>AR${ars(falta)}</b> para el envío gratis en AMBA.`:`Envío gratis en AMBA. Metiste facha.`}</p><div class="bar"><i style="width:${Math.min(100,t/FREE*100)}%"></i></div>`+
+ `<div class="tot"><span>Total</span><span>AR${ars(t)}</span></div><p class="small" style="margin:4px 0 0">Pagando por transferencia: <b>AR${ars(Math.round(t*.9))}</b> (10% off).</p>`;
+ checkout.href=`https://wa.me/${WA}?text=${encodeURIComponent("Hola NITA! Quiero comprar:\n"+L.join("\n")+`\nTotal: AR${ars(t)}`)}`;
+};
+const toast=document.getElementById("toast"),toastTxt=document.getElementById("toastTxt");let tt;
+const say=t=>{toastTxt.textContent=t;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("show"),1800)};
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;drawCart();say("Agregado. Corta.")});
+body.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;const id=b.dataset.id;cart[id]+=+b.dataset.d;if(cart[id]<=0)delete cart[id];drawCart()});
+document.getElementById("cartbtn").addEventListener("click",()=>open(true));
+document.getElementById("closeCart").addEventListener("click",()=>open(false));
+scrim.addEventListener("click",()=>open(false));
+addEventListener("keydown",e=>{if(e.key==="Escape")open(false)});
+drawCart();
+
+/* NITA Messenger */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const log=document.getElementById("log"),txt=document.getElementById("txt"),cnt=document.getElementById("cnt"),send=document.getElementById("send"),topic=document.getElementById("topic"),att=document.getElementById("att"),msn=document.getElementById("msn");
+const EMO=["😊","😂","😍","😘","😎","😜","🤭","🤔","😭","😡","🙄","🥹","💖","💔","✨","🔥","💡","🌈","🦋","🍝","🧄","🍷","👀","💅","🫶","👋"];
+const MEMES=[
+ {k:"boring",cap:"life is too short to buy boring shit",svg:`<rect width='240' height='150' fill='#f5b3dd'/><rect x='20' y='28' width='200' height='96' fill='#c0c0c0' stroke='#000'/><rect x='22' y='30' width='196' height='16' fill='#f7a8d0'/><path d='M44 62l14 26H30Z' fill='#ffd400' stroke='#000'/><text x='70' y='74' font-family='VT323,monospace' font-size='17'>life is too short</text><text x='70' y='92' font-family='VT323,monospace' font-size='17'>to buy boring shit</text><rect x='96' y='100' width='48' height='16' fill='#c0c0c0' stroke='#000'/><text x='120' y='112' text-anchor='middle' font-size='10' font-family='Tahoma'>OK</text>`},
+ {k:"beige",cap:"mi living antes de NITA vs después",svg:`<rect width='120' height='150' fill='#d8cfc2'/><rect x='120' width='120' height='150' fill='#f5b3dd'/><text x='60' y='22' text-anchor='middle' font-family='DM Sans' font-weight='800' font-size='12' fill='#6b625a'>antes</text><text x='180' y='22' text-anchor='middle' font-family='DM Sans' font-weight='800' font-size='12' fill='#C8161D'>después</text><path d='M48 60h24l10 40H38Z' fill='#bfb5a8' stroke='#6b625a' stroke-width='3'/><path d='M60 100v24M46 124h28' stroke='#6b625a' stroke-width='3'/><circle cx='180' cy='86' r='40' fill='#fff8' /><path d='M166 50h28l16 44h-60Z' fill='#fff' stroke='#1b1416' stroke-width='3'/><rect x='172' y='94' width='16' height='30' rx='6' fill='#C8161D'/><path d='M150 40l-8-8M210 40l8-8M180 34V22' stroke='#C8161D' stroke-width='3' stroke-linecap='round'/>`},
+ {k:"caro",cap:"¿caro? ni tan caro",svg:`<rect width='240' height='150' fill='#fbe7a0'/><text x='120' y='56' text-anchor='middle' font-family='DM Sans' font-weight='800' font-size='22' fill='#1b1416'>¿caro?</text><g transform='rotate(-8 120 100)'><rect x='42' y='72' width='156' height='50' rx='8' fill='none' stroke='#C8161D' stroke-width='5'/><text x='120' y='106' text-anchor='middle' font-family='Delius Unicase,cursive' font-weight='700' font-size='24' fill='#C8161D'>ni tan caro</text></g>`},
+ {k:"compro",cap:"yo: no necesito otra lámpara / también yo:",svg:`<rect width='240' height='150' fill='#fff'/><rect width='240' height='75' fill='#e9e4ff'/><text x='12' y='30' font-family='DM Sans' font-size='14' fill='#1b1416'>yo: no necesito</text><text x='12' y='50' font-family='DM Sans' font-size='14' fill='#1b1416'>otra lámpara</text><text x='12' y='104' font-family='DM Sans' font-weight='800' font-size='14' fill='#1b1416'>también yo:</text><rect x='120' y='86' width='110' height='24' rx='12' fill='#C8161D'/><text x='175' y='102' text-anchor='middle' font-family='DM Sans' font-weight='800' font-size='11' fill='#fff'>agregar al carrito</text><path d='M196 118l8 18 4-8 8-2Z' fill='#1b1416'/>`},
+ {k:"prende",cap:"prendé tu estilo",svg:`<rect width='240' height='150' fill='#1b1416'/><circle cx='120' cy='70' r='56' fill='#f5b3dd' opacity='.35'/><path d='M100 30h40l20 50H80Z' fill='#f5b3dd'/><path d='M96 84h48' stroke='#F4EBDA' stroke-width='3'/><text x='120' y='134' text-anchor='middle' font-family='Delius Unicase,cursive' font-weight='700' font-size='20' fill='#F4EBDA'>prendé tu estilo</text>`},
+ {k:"esc",cap:"cuando ves el precio de la competencia: esc",svg:`<rect width='240' height='150' fill='#c9e6f5'/><text x='120' y='30' text-anchor='middle' font-family='DM Sans' font-size='13' fill='#1b1416'>cuando ves otra tienda beige:</text><rect x='80' y='50' width='80' height='72' rx='10' fill='#fff' stroke='#1b1416' stroke-width='3'/><rect x='80' y='112' width='80' height='10' rx='4' fill='#ccc'/><text x='120' y='98' text-anchor='middle' font-family='DM Sans' font-weight='800' font-size='30' fill='#1b1416'>esc</text>`}
+];
+const sel=[];let buzzed=false;
+const mSvg=m=>`<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">${m.svg}</svg>`;
+const line=(who,html)=>{log.insertAdjacentHTML("beforeend",`<p class="who">${who} dice:</p>${html}`);log.scrollTop=log.scrollHeight};
+line("NITA","<p>Hola 💖 ¿Qué lámpara te está haciendo ojitos?</p><p class='buzz'>Probá el zumbido. Un guiño al MSN de antes :)</p>");
+const emoP=document.getElementById("emoPanel"),memeP=document.getElementById("memePanel"),emoB=document.getElementById("emoBtn"),memeB=document.getElementById("memeBtn");
+emoP.innerHTML=EMO.map(e=>`<button data-e="${e}" aria-label="${e}">${e}</button>`).join("");
+memeP.innerHTML=MEMES.map(m=>`<button data-m="${m.k}" title="${esc(m.cap)}">${mSvg(m)}</button>`).join("");
+const tog=(b,p,other,ob)=>{const v=p.hidden;p.hidden=!v;b.setAttribute("aria-expanded",v);if(v){other.hidden=true;ob.setAttribute("aria-expanded",false)}};
+emoB.addEventListener("click",()=>tog(emoB,emoP,memeP,memeB));
+memeB.addEventListener("click",()=>tog(memeB,memeP,emoP,emoB));
+emoP.addEventListener("click",e=>{const b=e.target.closest("[data-e]");if(!b)return;const p=txt.selectionStart??txt.value.length;txt.value=txt.value.slice(0,p)+b.dataset.e+txt.value.slice(txt.selectionEnd??p);txt.focus();txt.selectionStart=txt.selectionEnd=p+b.dataset.e.length;upd()});
+memeP.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;const m=MEMES.find(x=>x.k===b.dataset.m);if(!sel.includes(m)){sel.push(m);line("Vos",`<span class="meme">${mSvg(m)}</span>`)}memeP.hidden=true;memeB.setAttribute("aria-expanded",false);upd()});
+att.addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;if(b.dataset.rm==="buzz")buzzed=false;else sel.splice(sel.findIndex(m=>m.k===b.dataset.rm),1);upd()});
+let ac;
+const beep=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.12,.24].forEach((t,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type="square";o.frequency.value=[660,880,660][i];g.gain.setValueAtTime(.06,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.1);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.11)})}catch(_){}};
+document.getElementById("buzz").addEventListener("click",()=>{buzzed=true;beep();msn.classList.remove("shake");void msn.offsetWidth;msn.classList.add("shake");line("Vos","<p class='buzz'><b>¡Mandaste un zumbido!</b></p>");upd()});
+const build=()=>{const {L}=cartText();const parts=["Hola NITA!"];if(buzzed)parts.push("📳 ¡ZUMBIDO! 📳");if(topic.value)parts.push("Tema: "+topic.value);if(txt.value.trim())parts.push(txt.value.trim());if(sel.length)parts.push(sel.map(m=>"🖼 Meme: \""+m.cap+"\"").join("\n"));if(L.length)parts.push("En mi carrito tengo:\n"+L.join("\n"));return parts.join("\n\n")};
+const upd=()=>{cnt.textContent=txt.value.length+" / 2000";att.innerHTML=(buzzed?[`<span>📳 Zumbido<button data-rm="buzz" aria-label="Quitar zumbido">×</button></span>`]:[]).concat(sel.map(m=>`<span>🖼 ${esc(m.cap)}<button data-rm="${m.k}" aria-label="Quitar meme">×</button></span>`)).join("");send.href=`https://wa.me/${WA}?text=${encodeURIComponent(build())}`};
+txt.addEventListener("input",upd);topic.addEventListener("change",upd);
+send.addEventListener("click",()=>{upd();if(txt.value.trim())line("Vos",`<p>${esc(txt.value.trim())}</p>`);line("NITA","<p>Te abrimos WhatsApp con todo listo. Mandalo y te contestamos al toque 💖</p>")});
+upd();
+}
+</script>
+</body>
+</html>
